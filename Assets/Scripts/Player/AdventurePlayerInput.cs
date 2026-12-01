@@ -11,11 +11,19 @@ namespace HoAndTheBells.Player
         public bool Sprint { get; private set; }
         public bool JumpPressed { get; private set; }
         public bool DropPressed { get; private set; }
-        public bool HasControl => controlEnabled && captured && Application.isFocused;
+        public bool HasControl => controlEnabled && !DialogueActive && captured && Application.isFocused;
+        public bool DialogueActive { get; private set; }
         private bool controlEnabled = true;
         private bool captured;
 
         private void Start() => Capture();
+
+        public void SetDialogueActive(bool active)
+        {
+            DialogueActive = active;
+            if (active) Release();
+            else if (controlEnabled) Capture();
+        }
 
         public void SetControlEnabled(bool enabled)
         {
@@ -29,7 +37,7 @@ namespace HoAndTheBells.Player
             Clear();
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
-            if (!Application.isFocused || !controlEnabled || keyboard == null || mouse == null)
+            if (!Application.isFocused || !controlEnabled || DialogueActive || keyboard == null || mouse == null)
             {
                 Release();
                 return;
@@ -52,7 +60,7 @@ namespace HoAndTheBells.Player
 
         private void Capture()
         {
-            if (!controlEnabled || !Application.isFocused || Keyboard.current == null || Mouse.current == null) return;
+            if (!controlEnabled || DialogueActive || !Application.isFocused || Keyboard.current == null || Mouse.current == null) return;
             captured = true;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;

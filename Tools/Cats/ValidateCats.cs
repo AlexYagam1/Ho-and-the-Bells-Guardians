@@ -19,11 +19,14 @@ public static class ValidateCats
         var report = cats.Select(c => {
             var agent = c.GetComponent<NavMeshAgent>();
             var animator = c.GetComponentInChildren<Animator>();
+            if (c.GetComponentsInChildren<Transform>(true).Any(t => GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject) > 0))
+                throw new InvalidOperationException("Missing component script: " + c.name);
             var serialized = new SerializedObject(c);
             var stairs = serialized.FindProperty("stairs");
             if (agent.agentTypeID != surface.agentTypeID || stairs.arraySize != 2
                 || serialized.FindProperty("destinations").arraySize != 12
                 || c.GetComponentsInChildren<SkinnedMeshRenderer>().Length != 3
+                || serialized.FindProperty("parkour").arraySize != 2
                 || !animator.avatar.isValid || animator.applyRootMotion
                 || c.Ascents.Any(n => n != 0) || c.Descents.Any(n => n != 0))
                 throw new InvalidOperationException("Invalid saved configuration: " + c.name);
@@ -54,7 +57,7 @@ public static class ValidateCats
         try
         {
             string[] models = HoAndTheBells.Editor.CatNpcAssets.Models;
-            var idle = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Cats/ProtaCat.fbx").OfType<AnimationClip>().First(c => c.name == "Idle");
+            var idle = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Cats/ProtaCat.fbx").OfType<AnimationClip>().First(c => c.name == "01_Idle");
             for (int i = 0; i < models.Length; i++)
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Cats/" + models[i] + ".prefab");

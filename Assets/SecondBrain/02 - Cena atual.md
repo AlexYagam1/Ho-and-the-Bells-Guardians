@@ -2,8 +2,9 @@
 
 ## Configuração
 
-- `Assets/Scenes/SampleScene.unity` é a única cena encontrada em `Assets/Scenes`.
-- Ela está habilitada em `ProjectSettings/EditorBuildSettings.asset`, portanto é a cena atualmente listada para o build.
+- `Assets/Scenes/MainMenu.unity` é a primeira cena habilitada no build; `Assets/Scenes/SampleScene.unity` é a segunda e contém o mapa de testes.
+- O fluxo inicial é menu → Jogar → Modo teste → SampleScene. Modo normal permanece desativado até existirem mapas prontos. Ver [[10 - Menu inicial]].
+- `Pause Menu Canvas` e `Gameplay EventSystem` acrescentam pausa por Esc, retomada, retorno ao spawn e ao menu inicial. Ver [[11 - Menu de pausa]].
 - Os objetos principais são `Main Camera`, `Directional Light`, `Global Volume`, `MCP Test Cube`, `Adventure Player` e `Adventure Test Area`.
 - Um cubo de teste chamado `MCP Test Cube` foi inserido via Unity CLI e salvo em `SampleScene.unity`; ele valida a conexão do Pipeline e não representa conteúdo de gameplay confirmado.
 - `Adventure Player` é a única instância jogável na cena. Instancia `Assets/Prefabs/Player/AdventurePlayer.prefab` em (0, 0.05, -7), olhando para +Z. Ver a validação de spawn e câmera em [[06 - Player e câmera]].
@@ -25,6 +26,8 @@ Na Game View, capture o cursor, siga para o norte do pátio inicial (+Z) e passe
 | Pulo duplo | Pistas niveladas com vãos de 2 m e 3,5 m. Use Espaço no vão curto e pressione Espaço novamente no ar no longo. A rampa de entrada dá acesso ao início de cada pista. |
 
 As duas peças de escalada são editáveis no ProBuilder. Cada peça usa um único MeshCollider estático. Para reproduções e resultados em Play Mode, veja [[07 - Escalada e estamina]].
+
+Ao norte, entre Z=48 e Z=84, `Elevated Cat Parkour` tem dois circuitos com partida a 6 m: pulo simples em X=-7, vão de 2,4 m e chegada a 3,5 m; pulo duplo em X=7, vão de 5,5 m e chegada a 3,2 m. As chegadas abaixo da partida prolongam as animações de queda. Rampas dão acesso e retorno, e há piso de recuperação sob os vãos. Os gatos os visitam durante o passeio. Ver [[09 - Pulos e parkour elevado]].
 
 ## Relações
 

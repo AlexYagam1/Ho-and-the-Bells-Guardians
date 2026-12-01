@@ -1,4 +1,5 @@
 using UnityEngine;
+using HoAndTheBells.Movement;
 
 namespace HoAndTheBells.Player
 {
@@ -11,7 +12,7 @@ namespace HoAndTheBells.Player
         [SerializeField, Min(0f)] private float sprintSpeed = 6.5f;
         [SerializeField, Min(0f)] private float jumpHeight = 1.2f;
         [SerializeField, Min(0.1f)] private float gravity = 20f;
-        [SerializeField, Min(0f)] private float airJumpHeight = 1.2f;
+        [SerializeField] private AirImpulseSettings airSettings;
         [SerializeField, Min(0f)] private float climbSpeed = 1.2f;
         [SerializeField, Min(0f)] private float lateralClimbSpeed = 1f;
         [SerializeField, Min(0f)] private float descendSpeed = 1.5f;
@@ -35,6 +36,13 @@ namespace HoAndTheBells.Player
         private Vector3 wallNormal, mantleStart, mantleLift, mantleEnd, push;
         private float mantleTime, regrabTimer, pushTime;
         private bool requireForwardRelease;
+        private Vector3 impulseDirection;
+        private bool airImpulse;
+        private float slideRemaining;
+        private float Gravity => airSettings ? Mathf.Max(0.1f, airSettings.gravity) : gravity;
+        private float JumpHeight => airSettings ? airSettings.jumpHeight : jumpHeight;
+        public bool IsAirImpulsing => airImpulse;
+        public bool IsSliding => slideRemaining > 0f;
         public bool IsGrounded => controller != null && controller.isGrounded && verticalSpeed <= 0f && State == MovementState.Locomotion;
 
         private void Awake()
@@ -45,7 +53,11 @@ namespace HoAndTheBells.Player
             probe = GetComponent<PlayerTraversalProbe>();
         }
 
-        private void Update() => Simulate(input.Move, input.Sprint, input.JumpPressed, Time.deltaTime, input.DropPressed, input.HasControl);
+        private void Update()
+        {
+            if (Time.timeScale > 0f && !input.DialogueActive)
+                Simulate(input.Move, input.Sprint, input.JumpPressed, Time.deltaTime, input.DropPressed, input.HasControl);
+        }
 
         // Explicit intent keeps locomotion independent from devices and camera mode.
         public void Simulate(Vector2 move, bool sprint, bool jumpPressed, float deltaTime, bool dropPressed = false, bool controlEnabled = true)
@@ -57,6 +69,7 @@ namespace HoAndTheBells.Player
             if (!controlEnabled)
             {
                 move = Vector2.zero; jumpPressed = false;
+                ClearImpulse();
                 if (State != MovementState.Locomotion) Detach();
             }
             bool grounded = IsGrounded;
@@ -75,7 +88,7 @@ namespace HoAndTheBells.Player
                     if (stamina.Current <= 0f) ExhaustionLocked = true;
                     if (canJump)
                     {
-                        verticalSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
+                        verticalSpeed = Mathf.Sqrt(2f * Gravity * JumpHeight);
                         push = away * wallJumpPush; pushTime = pushDuration;
                     }
                     MoveNormally(Vector2.zero, false, deltaTime); return;
@@ -102,13 +115,19 @@ namespace HoAndTheBells.Player
             }
 
             if (dropPressed) { regrabTimer = regrabDelay; requireForwardRelease = true; }
-            bool canGrab = controlEnabled && move.y > 0f && !requireForwardRelease && regrabTimer <= 0f;
+            bool canGrab = controlEnabled && !airImpulse && !IsSliding && move.y > 0f && !requireForwardRelease && regrabTimer <= 0f;
             var approach = transform.right * move.x + transform.forward * move.y;
             if (jumpPressed)
             {
-                if (grounded) verticalSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
+                if (grounded)
+                { ClearImpulse(); verticalSpeed = Mathf.Sqrt(2f * Gravity * JumpHeight); }
                 else if (AirJumpAvailable)
-                { verticalSpeed = Mathf.Sqrt(2f * gravity * airJumpHeight); AirJumpAvailable = false; }
+                {
+                    verticalSpeed = Mathf.Sqrt(2f * Gravity * (airSettings ? airSettings.doubleJumpHeight : 0.35f));
+                    AirJumpAvailable = false; airImpulse = true; canGrab = false;
+                    impulseDirection = Vector3.zero;
+                    pushTime = 0f;
+                }
             }
             else if (canGrab)
             {
@@ -142,18 +161,40 @@ namespace HoAndTheBells.Player
 
         private void MoveNormally(Vector2 move, bool sprint, float deltaTime)
         {
-            var horizontal = (transform.right * move.x + transform.forward * move.y)
-                * (sprint ? sprintSpeed : walkSpeed);
+            var intent = transform.right * move.x + transform.forward * move.y;
+            var horizontal = intent * (sprint ? sprintSpeed : walkSpeed);
             if (pushTime > 0f)
             {
                 horizontal += push * (pushTime / pushDuration);
                 pushTime = Mathf.Max(0f, pushTime - deltaTime);
             }
-            float verticalDisplacement = verticalSpeed * deltaTime - 0.5f * gravity * deltaTime * deltaTime;
-            verticalSpeed = Mathf.Max(verticalSpeed - gravity * deltaTime, -50f);
+            if (airImpulse)
+            {
+                horizontal = intent * (airSettings ? airSettings.playerAirSpeed : 8f);
+                if (intent.sqrMagnitude > 0f) impulseDirection = intent.normalized;
+            }
+            if (IsSliding)
+            {
+                if (intent.sqrMagnitude > 0f) impulseDirection = intent.normalized;
+                float duration = airSettings ? Mathf.Max(0.01f, airSettings.slideDuration) : 0.35f;
+                float next = Mathf.Max(0f, slideRemaining - deltaTime);
+                // Integrate the decay over this frame, including the final partial frame.
+                float distance = (airSettings ? airSettings.slideSpeed : 4f)
+                    * (slideRemaining * slideRemaining - next * next) / (2f * duration);
+                horizontal = impulseDirection * (distance / deltaTime);
+                slideRemaining = next;
+            }
+            float verticalDisplacement = verticalSpeed * deltaTime - 0.5f * Gravity * deltaTime * deltaTime;
+            verticalSpeed = Mathf.Max(verticalSpeed - Gravity * deltaTime, -50f);
             var flags = controller.Move(horizontal * deltaTime + Vector3.up * verticalDisplacement);
             if ((flags & CollisionFlags.Above) != 0 && verticalSpeed > 0f) verticalSpeed = 0f;
-            if ((flags & CollisionFlags.Below) != 0 && verticalSpeed < 0f) verticalSpeed = -2f;
+            if ((flags & CollisionFlags.Sides) != 0 && (airImpulse || IsSliding)) ClearImpulse();
+            if ((flags & CollisionFlags.Below) != 0 && verticalSpeed < 0f)
+            {
+                verticalSpeed = -2f;
+                if (airImpulse)
+                { airImpulse = false; slideRemaining = airSettings ? airSettings.slideDuration : 0.35f; }
+            }
         }
 
         private bool TryMantle(Vector3 direction)
@@ -207,15 +248,36 @@ namespace HoAndTheBells.Player
             verticalSpeed = 0f; regrabTimer = regrabDelay; requireForwardRelease = true;
             SetState(MovementState.Locomotion);
         }
+        public void ResetToPose(Vector3 position, Quaternion rotation)
+        {
+            // Disable the capsule while teleporting so collision resolution cannot keep the old pose.
+            bool wasEnabled = controller.enabled;
+            controller.enabled = false;
+            transform.SetPositionAndRotation(position, rotation);
+            controller.enabled = wasEnabled;
+            verticalSpeed = mantleTime = regrabTimer = pushTime = 0f;
+            wallNormal = mantleStart = mantleLift = mantleEnd = push = Vector3.zero;
+            requireForwardRelease = ExhaustionLocked = false;
+            AirJumpAvailable = true;
+            ClearImpulse();
+            SetState(MovementState.Locomotion);
+            stamina.Restore(stamina.Maximum);
+            if (TryGetComponent<AdventurePlayerLook>(out var look)) look.ResetLook();
+            Physics.SyncTransforms();
+        }
+
         public void SetControlEnabled(bool enabled)
         {
             input.SetControlEnabled(enabled);
+            if (!enabled) ClearImpulse();
             if (!enabled && State != MovementState.Locomotion) Detach();
         }
         private void OnDisable()
         {
             verticalSpeed = 0f; pushTime = 0f;
+            ClearImpulse(); AirJumpAvailable = true;
             SetState(MovementState.Locomotion);
         }
+        private void ClearImpulse() { airImpulse = false; slideRemaining = 0f; impulseDirection = Vector3.zero; }
     }
 }

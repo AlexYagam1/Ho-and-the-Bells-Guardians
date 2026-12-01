@@ -52,13 +52,79 @@ namespace HoAndTheBells.Editor
                     var delta = go.transform.position-start; delta.y=0;
                     Check(Mathf.Abs(delta.magnitude-4f)<0.03f,"normalized diagonal at " + fps + " Hz");
                     Reset(new Vector3(1,0.05f,-8)); start=go.transform.position;
-                    float highest=start.y;
+                    float singleApex=start.y;
+                    for(int i=0;i<fps;i++)
+                    {
+                        motor.Simulate(Vector2.zero,false,i==0,1f/fps);
+                        singleApex=Mathf.Max(singleApex,go.transform.position.y);
+                    }
+                    Check(Mathf.Abs(singleApex-start.y-1.2f)<0.05f && motor.IsGrounded && !motor.IsSliding,
+                        "ordinary jump keeps 1.2 m height without slide at " + fps + " Hz");
+                    Reset(new Vector3(1,0.05f,-8)); start=go.transform.position;
+                    float highest=start.y, slideDistance=0;
+                    bool sawSlide=false;
                     for (int i=0;i<fps*2;i++)
                     {
-                        motor.Simulate(Vector2.zero,false,i==0 || i==fps/4,1f/fps);
+                        bool sliding=motor.IsSliding;
+                        var before=go.transform.position;
+                        var command=i>=fps/4 && !motor.IsGrounded ? Vector2.up : Vector2.zero;
+                        motor.Simulate(command,false,i==0 || i==fps/4,1f/fps);
                         highest=Mathf.Max(highest,go.transform.position.y);
+                        if(sliding) {slideDistance+=go.transform.position.z-before.z; sawSlide=true;}
                     }
-                    Check(highest-start.y>1.8f && motor.IsGrounded,"double jump and landing at " + fps + " Hz");
+                    Check(highest-start.y>1.25f && highest-start.y<1.65f && motor.IsGrounded,
+                        "double jump gives small extra lift and lands at " + fps + " Hz");
+                    Check(go.transform.position.z-start.z>3.5f,"forward input moves during double jump at " + fps + " Hz");
+                    Check(sawSlide && Mathf.Abs(slideDistance-0.7f)<0.035f && !motor.IsSliding,
+                        "landing slide decays over 0.35 s and covers 0.7 m at " + fps + " Hz");
+                    var baseline=go.transform.position;
+                    Reset(new Vector3(1,0.05f,-8));
+                    for(int i=0;i<fps*2;i++)
+                        motor.Simulate(i>=fps/4 && !motor.IsGrounded ? Vector2.up : Vector2.zero,
+                            false,i==0 || i==fps/4 || i==fps/2,1f/fps);
+                    Check(Vector3.Distance(go.transform.position,baseline)<0.015f,
+                        "third airborne press does not add an impulse at " + fps + " Hz");
+                    Reset(new Vector3(1,0.05f,-8));
+                    start=go.transform.position;
+                    for(int i=0;i<fps*2;i++) motor.Simulate(Vector2.zero,false,i==0 || i==fps/4,1f/fps);
+                    Check(Vector2.Distance(new Vector2(start.x,start.z),new Vector2(go.transform.position.x,go.transform.position.z))<0.01f,
+                        "vertical double jump and landing do not invent a forward dash at " + fps + " Hz");
+                    Reset(new Vector3(1,0.05f,-8));
+                    motor.Simulate(Vector2.zero,false,true,1f/fps);
+                    for(int i=0;i<fps/4;i++) motor.Simulate(Vector2.zero,false,false,1f/fps);
+                    motor.Simulate(Vector2.right,true,true,1f/fps);
+                    Check(motor.IsAirImpulsing && !motor.AirJumpAvailable,"single available airborne impulse at " + fps + " Hz");
+                    go.transform.rotation=Quaternion.Euler(0,90,0); start=go.transform.position;
+                    motor.Simulate(Vector2.right,true,false,1f/fps);
+                    var impulseDelta=go.transform.position-start;
+                    Check(Mathf.Abs(impulseDelta.x)<0.01f && Mathf.Abs(impulseDelta.z+8f/fps)<0.015f,
+                        "air direction follows current yaw and right input without adding sprint at " + fps + " Hz");
+                    start=go.transform.position;
+                    motor.Simulate(Vector2.down,false,false,1f/fps);
+                    impulseDelta=go.transform.position-start;
+                    Check(Mathf.Abs(impulseDelta.x+8f/fps)<0.015f && Mathf.Abs(impulseDelta.z)<0.01f,
+                        "changing WASD changes airborne direction at " + fps + " Hz");
+                    start=go.transform.position;
+                    motor.Simulate(Vector2.zero,true,false,1f/fps);
+                    impulseDelta=go.transform.position-start; impulseDelta.y=0;
+                    Check(impulseDelta.magnitude<0.01f,"releasing input stops airborne horizontal motion at " + fps + " Hz");
+                    start=go.transform.position;
+                    motor.Simulate(Vector2.one,true,false,1f/fps);
+                    impulseDelta=go.transform.position-start; impulseDelta.y=0;
+                    Check(Mathf.Abs(impulseDelta.magnitude-8f/fps)<0.015f,"air diagonal is normalized at " + fps + " Hz");
+                    motor.SetControlEnabled(false);
+                    Check(!motor.IsAirImpulsing && !motor.IsSliding,"control lock clears impulse at " + fps + " Hz");
+                    Reset(new Vector3(1,0.05f,-8));
+                    for(int i=0;i<fps && !motor.IsSliding;i++)
+                        motor.Simulate(i>=fps/4 ? Vector2.up : Vector2.zero,false,i==0 || i==fps/4,1f/fps);
+                    Check(motor.IsSliding,"double jump reaches steerable landing slide at " + fps + " Hz");
+                    start=go.transform.position; motor.Simulate(Vector2.right,false,false,1f/fps);
+                    impulseDelta=go.transform.position-start;
+                    Check(impulseDelta.x>0.01f && Mathf.Abs(impulseDelta.z)<0.01f,"input steers landing slide at " + fps + " Hz");
+                    start=go.transform.position; motor.Simulate(Vector2.zero,false,false,1f/fps);
+                    impulseDelta=go.transform.position-start;
+                    Check(impulseDelta.x>0.01f && Mathf.Abs(impulseDelta.z)<0.01f,"slide keeps last direction when input is released at " + fps + " Hz");
+                    Reset(new Vector3(1,0.05f,-8));
                     go.transform.rotation=Quaternion.identity;
                     for(int i=0;i<fps;i++) look.ApplyLook(new Vector2(600f/fps,0));
                     Check(Mathf.Abs(Mathf.DeltaAngle(go.transform.eulerAngles.y,72f))<0.05f,"mouse displacement independent of " + fps + " Hz");
@@ -66,6 +132,10 @@ namespace HoAndTheBells.Editor
                 Reset(new Vector3(10,0.05f,-8));
                 for(int i=0;i<120;i++) motor.Simulate(Vector2.right,true,false,1f/60);
                 Check(go.transform.position.x<11.5f,"wall blocks controller");
+                Reset(new Vector3(10,0.05f,-8)); go.transform.rotation=Quaternion.Euler(0,90,0);
+                for(int i=0;i<120;i++) motor.Simulate(i>=15 && !motor.IsGrounded ? Vector2.up : Vector2.zero,false,i==0 || i==15,1f/60);
+                Check(go.transform.position.x<11.5f && !motor.IsAirImpulsing && !motor.IsSliding,
+                    "wall interrupts input-directed air motion without tunnelling or residual slide");
                 Reset(new Vector3(-5,0.05f,-4)); float ceilingMax=go.transform.position.y;
                 for(int i=0;i<120;i++) {motor.Simulate(Vector2.zero,false,i==0,1f/60);ceilingMax=Mathf.Max(ceilingMax,go.transform.position.y);}
                 Check(ceilingMax<2.2f-(cc.center.y+cc.height/2f)+0.06f && motor.IsGrounded,"ceiling cancels upward velocity and player lands");

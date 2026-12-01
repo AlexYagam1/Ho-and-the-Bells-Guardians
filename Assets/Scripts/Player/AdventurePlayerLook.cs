@@ -22,6 +22,12 @@ namespace HoAndTheBells.Player
             ApplyLook(input.Look);
         }
 
+        public void ResetLook()
+        {
+            pitch = 0f;
+            if (eyeTarget != null) eyeTarget.localRotation = Quaternion.identity;
+        }
+
         public void ApplyLook(Vector2 delta)
         {
             if (eyeTarget == null) return;

@@ -444,7 +444,7 @@ MonoBehaviour:
   sprintSpeed: 6.5
   jumpHeight: 1.2
   gravity: 20
-  airJumpHeight: 1.2
+  airSettings: {fileID: 11400000, guid: c44d040a678d6ea4e8da408d894c064e, type: 2}
   climbSpeed: 1.2
   lateralClimbSpeed: 1
   descendSpeed: 1.5

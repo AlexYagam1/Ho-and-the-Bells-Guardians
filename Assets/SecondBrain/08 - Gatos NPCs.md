@@ -4,20 +4,23 @@
 
 - A `SampleScene` contém `Cat NPC Demo`, com um NPC para cada modelo: `G.Calda Fina`, `G.Calda Grossa`, `G.Calda Grossa-Gordo` e `G.Calda Reta`.
 - A origem é `ProtaCat.blend`, na pasta externa `1-Projetos Blender/Projetos-Blender/Gatos`. O projeto usa uma exportação independente em `Assets/Art/Cats/ProtaCat.fbx`; não depende da importação direta de `.blend`.
-- O arquivo contém um esqueleto compartilhado de 23 ossos e os clipes `Idle`, `Walk` e `Run`, a 24 FPS. A importação usa rig Generic, loops e root motion desativado.
+- O arquivo contém um esqueleto compartilhado de 23 ossos e sete clips a 24 FPS: Idle, Walk, Run, pulo, queda, pulo duplo e queda após pulo duplo. Os nomes autorados, intervalos e loops estão em [[09 - Pulos e parkour elevado]]. A importação usa rig Generic e root motion desativado.
 - O gordinho usa `Bolsa.001` e `AlçaBolsa.001`. Os demais usam `Bolsa` e `AlçaBolsa`. Mochilas e alças são malhas com pesos no mesmo esqueleto.
 - A origem não contém materiais nem texturas. Os materiais URP/Lit do projeto usam cores simples para distinguir os modelos; não representam uma textura final de personagem.
-- A exportação corrige oito vértices sem pesos (um por gato e dois por alça), copiando e normalizando os pesos do vértice ponderado mais próximo na mesma malha. Isso evita a associação automática ao osso zero pelo importador. As correções ficam no FBX e no manifesto; o `.blend` original não é salvo.
+- A primeira exportação corrigiu oito vértices sem pesos. A versão atual do arquivo já vem com pesos válidos: o manifesto registra `weight_repairs: {}`. O exportador mantém a correção por vizinho ponderado como proteção, sem salvar o `.blend` original.
 
 ## Comportamento e navegação
 
+- Cada NPC tem personalidade editável, tag de nome e interação por E. Durante a conversa, suspende o passeio, usa Idle e se vira para o jogador; depois retoma o destino anterior. Veja autoria, câmera e progresso em [[12 - Personalidade e diálogos dos gatos]].
+
 - `CatNpcWander` alterna caminhada a 1,2 m/s, corrida a 2,8 m/s e pausas de 2–5 s. A chance de corrida por deslocamento é 25%.
-- Todos passeiam entre destinos no pátio e nos distritos. Após três destinos comuns, visitam uma escada, sobem até o topo e retornam à base; as visitas alternam entre as duas escadas.
+- Todos passeiam entre destinos no pátio e nos distritos. Após três destinos comuns, alternam visitas às duas escadas e aos dois circuitos elevados. A sequência começa em pontos diferentes para distribuir os gatos. Detalhes em [[09 - Pulos e parkour elevado]].
 - Cada gato possui sua faixa de aproximação nas escadas. Caminhos incompletos são rejeitados; ausência de progresso por 8 s faz o NPC abandonar o destino e tentar outro após uma pausa.
 - O Animator é orientado pela velocidade real do NavMeshAgent. O Inspector expõe o estado e os contadores de subida/descida; selecionar o NPC mostra gizmos dos destinos e das rotas.
 - `Cat Navigation` usa AI Navigation 2.0.15, agente `Cat NPC` com raio 0,28 m, altura 1,35 m, degrau máximo 0,3 m e inclinação de 45°. A superfície usa colliders, voxel de 0,045 m e HeightMesh.
 - A escala visual é 0,25, com cerca de 1,3 m de altura. Um raycast apoia a raiz visual nos degraus reais e compensa o pequeno deslocamento vertical dos clipes de locomoção. Não há IK individual das patas nem colisão física de interação com o jogador; os gatos usam avoidance entre agentes.
 - Estes testes verificam os NPCs com NavMeshAgent. O jogador usa CharacterController e continua com sua validação própria em [[06 - Player e câmera]].
+- Nos circuitos elevados, os gatos suspendem o NavMeshAgent e usam temporariamente CharacterController para saltar, cair e deslizar; retomam o NavMesh depois do pouso. O apoio visual ao chão fica suspenso durante essa travessia. Ver [[09 - Pulos e parkour elevado]].
 
 ```mermaid
 flowchart TD
@@ -54,3 +57,4 @@ flowchart TD
 - [[02 - Cena atual]] — mapa e escadas usadas pelos NPCs.
 - [[04 - Base técnica]] — versão do Unity e pacotes.
 - [[00 - MOC]] — índice do projeto.
+- [[09 - Pulos e parkour elevado]] — movimento aéreo, novos circuitos e validações atuais.

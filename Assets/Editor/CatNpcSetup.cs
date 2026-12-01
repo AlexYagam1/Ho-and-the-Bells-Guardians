@@ -20,19 +20,21 @@ namespace HoAndTheBells.Editor
                 throw new InvalidOperationException("Open SampleScene first.");
             foreach (string folder in new[] {"Assets/Animations/Cats", "Assets/Materials/Cats", "Assets/Prefabs/Cats", "Assets/Navigation/Cats"})
                 EnsureFolder(folder);
+            CatParkourSetup.PrepareSettings();
             var controller = CatNpcAssets.Prepare();
             var previous = GameObject.Find("Cat NPC Demo");
             if (previous) UnityEngine.Object.DestroyImmediate(previous);
             var root = new GameObject("Cat NPC Demo");
             Undo.RegisterCreatedObjectUndo(root, "Configure cat NPCs");
+            var parkour = CatParkourSetup.Build(root.transform);
             int agentType = CatAgentType();
             var navigation = new GameObject("Cat Navigation");
             navigation.transform.SetParent(root.transform, false);
             var surface = navigation.AddComponent<NavMeshSurface>();
             surface.agentTypeID = agentType;
             surface.collectObjects = CollectObjects.Volume;
-            surface.center = new Vector3(0, 2, 18);
-            surface.size = new Vector3(42, 10, 64);
+            surface.center = new Vector3(0, 3, 36);
+            surface.size = new Vector3(42, 12, 100);
             surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
             surface.overrideVoxelSize = true;
             surface.voxelSize = 0.045f;
@@ -101,6 +103,7 @@ namespace HoAndTheBells.Editor
                     top = Marker(points, $"Cat {i + 1} stairs {stairIndex + 1} top", route.top.position + Vector3.right * lane, agentType)
                 }).ToArray();
                 behaviour.Configure(animator, animator.transform, destinations, personalStairs, i);
+                behaviour.ConfigureParkour(parkour);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(behaviour);
             }
             AssetDatabase.SaveAssets();

@@ -243,48 +243,55 @@
   ],
   "actions": [
     {
-      "name": "Idle",
-      "range": [
-        0.0,
-        48.0
-      ]
-    },
-    {
-      "name": "Run",
+      "name": "01_Idle",
       "range": [
         1.0,
         48.0
       ]
     },
     {
-      "name": "Walk",
+      "name": "02_Walk",
       "range": [
-        0.0,
+        1.0,
         48.0
+      ]
+    },
+    {
+      "name": "03_Run",
+      "range": [
+        1.0,
+        48.0
+      ]
+    },
+    {
+      "name": "04.0_Jump",
+      "range": [
+        1.0,
+        16.0
+      ]
+    },
+    {
+      "name": "04.1_FallJump",
+      "range": [
+        1.0,
+        24.0
+      ]
+    },
+    {
+      "name": "05.0_DoubleJump",
+      "range": [
+        1.0,
+        16.0
+      ]
+    },
+    {
+      "name": "05.1_FallDoubleJump",
+      "range": [
+        1.0,
+        18.0
       ]
     }
   ],
   "fps": 24,
-  "weight_repairs": {
-    "AlçaBolsa": [
-      59,
-      64
-    ],
-    "AlçaBolsa.001": [
-      59,
-      64
-    ],
-    "G.Calda Fina": [
-      77
-    ],
-    "G.Calda Grossa": [
-      77
-    ],
-    "G.Calda Grossa-Gordo": [
-      77
-    ],
-    "G.Calda Reta": [
-      77
-    ]
-  }
+  "weight_repairs": {}
 }

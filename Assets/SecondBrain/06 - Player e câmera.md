@@ -8,11 +8,11 @@ Base jogável desktop de primeira pessoa em `Assets/Prefabs/Player/AdventurePlay
 
 - `AdventurePlayerInput` lê dispositivos em Update (ordem -200), normaliza diagonais e gerencia cursor/foco. `HasControl`, `Move`, `Look`, `Sprint`, `JumpPressed` e `DropPressed` expõem intenção; `SetControlEnabled(bool)` permite bloqueio externo.
 - `AdventurePlayerLook` (ordem -150) aplica yaw na raiz e pitch no `Eye Target`. Sensibilidade 0.12 grau/pixel, pitch limitado a ±80 graus. Delta do mouse não é multiplicado por deltaTime.
-- `AdventurePlayerMotor` (ordem -100) usa `CharacterController.Move`, caminhada 4 m/s, corrida 6.5 m/s, salto e pulo extra 1.2 m, gravidade 20 m/s² e velocidade vertical limitada a 50 m/s. `Simulate` mantém os quatro parâmetros originais e acrescenta `dropPressed` e `controlEnabled` opcionais; `SetControlEnabled(bool)` bloqueia input e interrompe travessia. Estados e regras em [[07 - Escalada e estamina]].
+- `AdventurePlayerMotor` (ordem -100) usa `CharacterController.Move`, caminhada 4 m/s, corrida 6.5 m/s, salto de 1.2 m, gravidade 20 m/s² e velocidade vertical limitada a 50 m/s. O segundo acionamento no ar dá ganho vertical de 0,35 m e movimento aéreo de até 8 m/s, controlado continuamente pelo input e pela orientação atual; não é dash frontal fixo. Soltar WASD interrompe o movimento horizontal no ar. O deslize no pouso aceita mudança de direção e conserva a última direção ao soltar. O asset compartilhado e os testes estão em [[09 - Pulos e parkour elevado]]. `Simulate` preserva os parâmetros de intenção; `SetControlEnabled(bool)` bloqueia input e interrompe travessia/impulso. Estados e regras em [[07 - Escalada e estamina]].
 - CharacterController ajustado pelo autor: altura 1.42 m, raio 0.3 m, centro Y 0.9, stepOffset 0.3, slopeLimit 45 graus e skinWidth 0.03. Sem Rigidbody.
 - `Eye Target` em Y 1.32 e `Body Target` em Y 0.9. O segundo é um ponto de extensão; não há terceira pessoa jogável.
 - `First Person Cinemachine` usa CinemachineCamera, HardLockToTarget e RotateWithFollowTarget, sem damping, mais ruído rotacional de cansaço controlado pela estamina. Brain na câmera de saída atualiza em LateUpdate; FOV 70, near clip 0.05 e far clip 300.
-- Prefab não inclui a câmera de saída: requer uma câmera com CinemachineBrain na cena. Não há corpo visível nem animações.
+- Prefab não inclui a câmera de saída: requer uma câmera com CinemachineBrain na cena. Na primeira pessoa não há corpo ou mãos visíveis. A SampleScene acrescenta um visual provisório exclusivo da conversa e uma câmera de ombro elevada; ver [[12 - Personalidade e diálogos dos gatos]].
 
 ## Visual
 
@@ -44,9 +44,13 @@ A aura de estamina é um overlay uGUI independente do perfil URP: a reserva atua
 - A checagem completa de arquivos encontrou quatro GUIDs de scripts não resolvidos no `DefaultVolumeProfile.asset` antigo: `60f3b30c03e6ba64d9a27dc9dba8f28d`, `0fd9ee276a1023e439cf7a9c393195fa`, `5a00a63fdd6bd2a45ab1f2d869305ffd` e `74955a4b0b4243bc87231e8b59ed9140`. Todos já constam no HEAD anterior à tarefa. O asset original foi preservado; essa dívida preexistente permanece pendente. A cena e o novo perfil não têm essas referências.
 - Avaliação subjetiva prolongada de conforto e desempenho em hardware-alvo permanece pendente; não foi medido jitter sob carga ou FPS sustentado de 120.
 
+## Pausa e retorno à base
+
+O [[11 - Menu de pausa]] captura a posição/rotação inicial do jogador em Awake e permite retornar a esse spawn sem recarregar o mapa. `AdventurePlayerMotor.ResetToPose` reposiciona a cápsula, zera velocidades/estados de travessia, restaura estamina e chama `AdventurePlayerLook.ResetLook` para nivelar a visão. O motor não simula quando `Time.timeScale` é zero, inclusive no frame de abertura da pausa.
+
 ## Pendente
 
-Terceira pessoa, transições, puzzles, interação, inventário, gamepad, remapeamento, personagem animado e shader toon. A estrutura atual permite evolução, mas não implementa esses sistemas.
+Terceira pessoa fora do diálogo, puzzles, interações além de conversar com gatos, inventário, gamepad, remapeamento, mãos de primeira pessoa e shader toon. A conversa já inclui modelo provisório com Idle e transições de câmera, documentados em [[12 - Personalidade e diálogos dos gatos]].
 
 ## Relações
 

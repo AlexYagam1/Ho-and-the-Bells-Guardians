@@ -1,4 +1,4 @@
-"""Export the shared cat rig and its three actions without saving the source blend."""
+"""Export the shared cat rig and authored action ranges without saving the source blend."""
 import bpy
 import json
 import os

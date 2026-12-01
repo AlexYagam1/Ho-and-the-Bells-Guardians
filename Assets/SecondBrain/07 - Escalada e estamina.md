@@ -21,7 +21,7 @@ Implementado no prefab `AdventurePlayer` e na `SampleScene` via Unity CLI/Pipeli
 - Exige topo dentro do slopeLimit, apoio suficiente, cápsula livre no destino e percurso livre. Usa queries com triggers ignorados e filtra o próprio player.
 - Segurar W perto de uma borda válida inicia Mantle sem custo de estamina. Se o último passo pago zerar a reserva, o motor ainda verifica e inicia o Mantle se o topo já for alcançável; sem topo válido, desprende e cai. Não permite continuar escalando normalmente sem reserva.
 - Mantle leva 0.3 s e verifica a elevação e o avanço em trechos separados, mesmo quando executados no mesmo frame. Antes de começar, falta de apoio ou de folga impede a transição. Um bloqueio no percurso cancela a transição. Ao assentar a cápsula no topo, o motor recupera o salto extra. Uma transição iniciada termina mesmo se a reserva se esgotar.
-- Um salto no chão e um extra no ar; sair andando de uma borda também deixa um salto aéreo disponível. O salto extra redefine velocidade vertical para altura 1.2 m, sem acumular velocidade. Só aterrissagem ou fim de mantle recarregam; contato com parede não recarrega.
+- Um salto no chão e um impulso no ar; sair andando de uma borda também deixa um impulso disponível. O segundo acionamento redefine a velocidade vertical para ganho de 0,35 m e permite movimento aéreo de até 8 m/s na direção atual de WASD/orientação, sem dash automático. O deslize breve no pouso também é direcionável. Durante impulso/deslize não inicia agarre nem mantle. Só aterrissagem ou fim de mantle recarregam; contato com parede não recarrega. Parâmetros e validação em [[09 - Pulos e parkour elevado]].
 
 ## Reserva e API para itens futuros
 

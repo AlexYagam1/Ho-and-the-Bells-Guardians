@@ -10,11 +10,15 @@
 
 ## Conteúdo do jogo
 
+- [[10 - Menu inicial]] — cenário diurno, título Ho & Grão, seleção de modo e entrada no mapa de testes.
+- [[11 - Menu de pausa]] — Esc, retomada, retorno ao spawn e ao menu inicial.
+- [[12 - Personalidade e diálogos dos gatos]] — nomes editáveis, interação por proximidade, câmera de ombro e instruções salvas.
 - [[02 - Cena atual]] — SampleScene e acesso aos distritos de escalada, parkour, escadas e pulo duplo.
 - [[03 - Input e controles]] — mapas, ações e bindings configurados.
 - [[06 - Player e câmera]] — ponto de spawn, câmera em primeira pessoa e validação.
 - [[07 - Escalada e estamina]] — agarre com W durante saltos, transição para patamares e testes em peças de faces mistas.
 - [[08 - Gatos NPCs]] — quatro modelos animados com mochilas, passeio autônomo e visitas às escadas.
+- [[09 - Pulos e parkour elevado]] — controle aéreo livre do jogador, dash frontal dos NPCs e circuitos com vãos ampliados e quedas longas.
 
 ## Grafo
 
@@ -24,12 +28,27 @@ graph TD
     MOC --> TEC[ Base técnica ]
     MOC --> SKILLS[ Skills de desenvolvimento ]
     MOC --> CENA[ Cena atual ]
+    MOC --> MENU[ Menu inicial ]
+    MENU --> CENA
+    MENU --> INPUT
+    MOC --> PAUSA[ Menu de pausa ]
+    PAUSA --> MENU
+    PAUSA --> PLAYER
+    PAUSA --> INPUT
+    MOC --> DIALOGO[ Personalidade e diálogos dos gatos ]
+    DIALOGO --> GATOS
+    DIALOGO --> PLAYER
+    DIALOGO --> PAUSA
     MOC --> INPUT[ Input e controles ]
     MOC --> PLAYER[ Player e câmera ]
     MOC --> CLIMB[ Escalada e estamina ]
     MOC --> GATOS[ Gatos NPCs ]
     GATOS --> CENA
     GATOS --> TEC
+    MOC --> PULOS[ Pulos e parkour elevado ]
+    PULOS --> GATOS
+    PULOS --> PLAYER
+    PULOS --> CENA
     CLIMB --> PLAYER
     CLIMB --> INPUT
     CLIMB --> CENA

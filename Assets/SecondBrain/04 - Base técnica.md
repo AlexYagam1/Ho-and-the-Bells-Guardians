@@ -17,6 +17,8 @@
 
 ## Notas de manutenção
 
+A checagem `check_unity_project.py` durante a atualização de [[09 - Pulos e parkour elevado]] encontrou quatro referências de scripts ausentes no perfil antigo `Assets/Settings/DefaultVolumeProfile.asset`: GUIDs `60f3b30c03e6ba64d9a27dc9dba8f28d`, `0fd9ee276a1023e439cf7a9c393195fa`, `5a00a63fdd6bd2a45ab1f2d869305ffd` e `74955a4b0b4243bc87231e8b59ed9140`. O perfil e os manifests de pacotes estavam idênticos ao HEAD anterior; trata-se de uma pendência preexistente, não corrigida nesta tarefa. Não houve GUID duplicado ou referência de script ausente nos novos componentes dos NPCs.
+
 Verifique `Packages/manifest.json` e `ProjectSettings/ProjectVersion.txt` antes de atualizar estas versões. Não documente um pacote como usado em gameplay só porque está instalado.
 
 O servidor Pipeline só inicia depois que o Editor importa o pacote; se adicionado enquanto o Editor está aberto, pode ser necessário alternar para a janela do Unity e aguardar a importação.

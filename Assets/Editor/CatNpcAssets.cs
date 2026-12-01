@@ -5,6 +5,7 @@ using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.AI;
 using HoAndTheBells.NPC;
+using HoAndTheBells.Movement;
 
 namespace HoAndTheBells.Editor
 {
@@ -25,8 +26,8 @@ namespace HoAndTheBells.Editor
             var clips = importer.defaultClipAnimations;
             foreach (var clip in clips)
             {
-                clip.loopTime = true;
-                clip.loopPose = true;
+                clip.loopTime = !clip.name.EndsWith("_Jump") && !clip.name.EndsWith("_DoubleJump");
+                clip.loopPose = clip.loopTime;
                 clip.lockRootRotation = true;
                 clip.lockRootHeightY = true;
                 clip.lockRootPositionXZ = true;
@@ -36,23 +37,26 @@ namespace HoAndTheBells.Editor
             importer.SaveAndReimport();
             var animations = AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<AnimationClip>()
                 .Where(c => !c.name.StartsWith("__preview__")).ToDictionary(c => c.name);
-            foreach (string name in new[] {"Idle", "Walk", "Run"})
+            string[] sourceNames = {"01_Idle", "02_Walk", "03_Run", "04.0_Jump", "04.1_FallJump", "05.0_DoubleJump", "05.1_FallDoubleJump"};
+            foreach (string name in sourceNames)
                 if (!animations.ContainsKey(name)) throw new InvalidOperationException($"Missing clip {name}.");
 
             const string path = "Assets/Animations/Cats/CatLocomotion.controller";
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
-            if (controller != null) return controller;
-            controller = AnimatorController.CreateAnimatorControllerAtPath(path);
-            controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+            if (controller == null) controller = AnimatorController.CreateAnimatorControllerAtPath(path);
+            if (!controller.parameters.Any(p => p.name == "Speed")) controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+            if (!controller.parameters.Any(p => p.name == "Airborne")) controller.AddParameter("Airborne", AnimatorControllerParameterType.Bool);
             var machine = controller.layers[0].stateMachine;
-            var idle = machine.AddState("Idle"); idle.motion = animations["Idle"];
-            var walk = machine.AddState("Walk"); walk.motion = animations["Walk"];
-            var run = machine.AddState("Run"); run.motion = animations["Run"];
+            foreach (var old in machine.states) machine.RemoveState(old.state);
+            string[] stateNames = {"Idle", "Walk", "Run", "Jump", "FallJump", "DoubleJump", "FallDoubleJump"};
+            var states = stateNames.Select((n,i) => {var state = machine.AddState(n); state.motion = animations[sourceNames[i]]; return state;}).ToArray();
+            var idle = states[0]; var walk = states[1]; var run = states[2];
             machine.defaultState = idle;
             Transition(idle, walk, AnimatorConditionMode.Greater, 0.1f);
             Transition(walk, idle, AnimatorConditionMode.Less, 0.08f);
             Transition(walk, run, AnimatorConditionMode.Greater, 1.7f);
             Transition(run, walk, AnimatorConditionMode.Less, 1.6f);
+            EditorUtility.SetDirty(controller);
             return controller;
         }
 
@@ -63,6 +67,7 @@ namespace HoAndTheBells.Editor
             transition.hasFixedDuration = true;
             transition.duration = 0.15f;
             transition.AddCondition(mode, threshold, "Speed");
+            transition.AddCondition(AnimatorConditionMode.IfNot, 0, "Airborne");
         }
 
         public static GameObject CreatePrefab(int index, int agentType, AnimatorController controller)
@@ -101,8 +106,15 @@ namespace HoAndTheBells.Editor
             agent.angularSpeed = 360f;
             agent.stoppingDistance = 0.18f;
             agent.avoidancePriority = 40 + index * 10;
+            var capsule = root.AddComponent<CharacterController>();
+            capsule.height = 1.35f; capsule.radius = 0.28f;
+            capsule.center = Vector3.up * 0.675f;
+            capsule.skinWidth = 0.015f; capsule.stepOffset = 0; capsule.minMoveDistance = 0;
+            var air = root.AddComponent<CatNpcAirTraversal>();
+            air.Configure(AssetDatabase.LoadAssetAtPath<AirImpulseSettings>("Assets/Settings/AirImpulse.asset"), animator);
             root.AddComponent<CatNpcWander>().Configure(animator, model.transform, Array.Empty<Transform>(), Array.Empty<CatStairRoute>(), index);
             string path = "Assets/Prefabs/Cats/" + Models[index] + ".prefab";
+            CatDialogueSetup.AttachPersonality(root, index);
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
             UnityEngine.Object.DestroyImmediate(root);
             return prefab;

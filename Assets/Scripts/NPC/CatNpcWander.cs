@@ -23,6 +23,10 @@ namespace HoAndTheBells.NPC
         [SerializeField, Range(0, 1)] private float runChance = 0.25f;
         [SerializeField] private Vector2 pauseSeconds = new Vector2(2, 5);
         [SerializeField] private int identity;
+        [SerializeField] private CatParkourRoute[] parkour = Array.Empty<CatParkourRoute>();
+        private CatNpcAirTraversal air;
+        private CatParkourRoute activeParkour;
+        private int nextActivity;
         [SerializeField] private string currentState;
         [SerializeField] private int[] ascents = new int[2];
         [SerializeField] private int[] descents = new int[2];
@@ -40,6 +44,9 @@ namespace HoAndTheBells.NPC
         private int activeStair = -1;
         private int stairStage;
         private bool moving;
+        private CatDialogueActor dialogue;
+
+        public void ShiftDialogueTimers(float duration) { waitUntil += duration; progressAt += duration; }
 
         public string CurrentState => currentState;
         public int[] Ascents => ascents;
@@ -48,6 +55,8 @@ namespace HoAndTheBells.NPC
         public bool SawWalk { get; private set; }
         public bool SawRun { get; private set; }
         public int FailedPaths { get; private set; }
+
+        public void ConfigureParkour(CatParkourRoute[] routes) => parkour = routes;
 
         public void Configure(Animator animation, Transform model, Transform[] points, CatStairRoute[] routes, int index)
         {
@@ -62,7 +71,10 @@ namespace HoAndTheBells.NPC
 
         private void Start()
         {
+            dialogue = GetComponent<CatDialogueActor>();
             agent = GetComponent<NavMeshAgent>();
+            air = GetComponent<CatNpcAirTraversal>();
+            nextActivity = identity;
             path = new NavMeshPath();
             random = new System.Random(713 + identity * 101);
             nextStair = stairs.Length > 0 ? identity % stairs.Length : 0;
@@ -81,6 +93,13 @@ namespace HoAndTheBells.NPC
 
         private void Update()
         {
+            if (dialogue != null && dialogue.IsTalking) return;
+            if (air && air.Active) return;
+            if (activeParkour && !moving)
+            {
+                activeParkour.Release(this); activeParkour = null;
+                Wait();
+            }
             if (!agent.isOnNavMesh) return;
             float speed = Vector3.ProjectOnPlane(agent.velocity, Vector3.up).magnitude;
             animator.SetFloat(Speed, speed, 0.12f, Time.deltaTime);
@@ -113,6 +132,7 @@ namespace HoAndTheBells.NPC
 
         private void LateUpdate()
         {
+            if (air && air.Active) return;
             // HeightMesh describes the path; the collider keeps the visual on the actual treads.
             if (Physics.Raycast(transform.position + Vector3.up * 0.4f, Vector3.down,
                 out var hit, 0.9f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
@@ -132,12 +152,28 @@ namespace HoAndTheBells.NPC
         {
             if (stairs.Length > 0 && ordinaryTrips >= 3)
             {
-                activeStair = nextStair;
-                nextStair = (nextStair + 1) % stairs.Length;
-                stairStage = 0;
-                ordinaryTrips = 0;
-                if (Travel(stairs[activeStair].bottom.position)) return;
-                activeStair = -1;
+                if (parkour.Length > 0 && nextActivity % 2 == 1)
+                {
+                    var circuit = parkour[(nextActivity / 2) % parkour.Length];
+                    if (circuit.Reserve(this))
+                    {
+                        activeParkour = circuit;
+                        if (Travel(circuit.takeoff.position))
+                        {
+                            ordinaryTrips = 0; nextActivity++; return;
+                        }
+                        circuit.Release(this); activeParkour = null;
+                    }
+                }
+                else
+                {
+                    activeStair = nextStair;
+                    nextStair = (nextStair + 1) % stairs.Length;
+                    stairStage = 0;
+                    ordinaryTrips = 0;
+                    if (Travel(stairs[activeStair].bottom.position)) { nextActivity++; return; }
+                    activeStair = -1;
+                }
             }
             for (int attempt = 0; attempt < destinations.Length; attempt++)
             {
@@ -163,6 +199,7 @@ namespace HoAndTheBells.NPC
             }
             agent.speed = random.NextDouble() < runChance ? runSpeed : walkSpeed;
             agent.isStopped = false;
+            agent.stoppingDistance = activeParkour ? 0.02f : 0.18f;
             if (!agent.SetPath(path))
             {
                 FailedPaths++;
@@ -177,6 +214,13 @@ namespace HoAndTheBells.NPC
 
         private void Arrive()
         {
+            if (activeParkour)
+            {
+                moving = false;
+                if (air.Begin(activeParkour)) { currentState = "Parkour"; return; }
+                activeParkour.Release(this); activeParkour = null;
+                Wait(); return;
+            }
             if (activeStair >= 0)
             {
                 if (stairStage == 0)
@@ -207,9 +251,17 @@ namespace HoAndTheBells.NPC
 
         private void AbandonPath()
         {
+            if (activeParkour) { activeParkour.Release(this); activeParkour = null; }
             FailedPaths++;
             activeStair = -1;
             Wait();
+        }
+
+        private void OnDisable()
+        {
+            if (air && air.Active) air.CancelTraversal();
+            if (activeParkour) activeParkour.Release(this);
+            activeParkour = null;
         }
 
         private void OnDrawGizmosSelected()
