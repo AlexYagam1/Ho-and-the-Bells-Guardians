@@ -55,7 +55,7 @@ namespace HoAndTheBells.Player
 
         private void Update()
         {
-            if (Time.timeScale > 0f && !input.DialogueActive)
+            if (Time.timeScale > 0f && !input.DialogueActive && !input.RecoverySuspendsMotor && !input.PortalActive)
                 Simulate(input.Move, input.Sprint, input.JumpPressed, Time.deltaTime, input.DropPressed, input.HasControl);
         }
 

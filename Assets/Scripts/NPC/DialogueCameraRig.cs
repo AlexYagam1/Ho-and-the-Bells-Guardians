@@ -18,6 +18,7 @@ namespace HoAndTheBells.NPC
         private bool active;
         public bool IsReturning => active && returnTime > 0;
         public bool VisualVisible => playerVisual != null && playerVisual.activeSelf;
+        public GameObject PlayerVisual => playerVisual;
 
         private void Awake()
         {

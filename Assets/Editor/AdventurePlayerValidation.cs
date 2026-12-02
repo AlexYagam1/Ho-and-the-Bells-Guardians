@@ -178,6 +178,17 @@ namespace HoAndTheBells.Editor
                 Check(Mathf.Abs(input.Move.magnitude-1)<0.001f && input.Sprint && input.JumpPressed && input.Look.x==20,"direct device polling");
                 Tick(new KeyboardState(Key.W,Key.Space),new MouseState());
                 Check(!input.JumpPressed,"holding jump does not repeat the press edge");
+                input.SetRecoveryActive(true, true);
+                Tick(new KeyboardState(Key.W),new MouseState());
+                Check(!input.HasControl && input.Move==Vector2.zero,"respawn still blocks movement before blinking");
+                input.SetRecoveryActive(true, false, true);
+                Tick(new KeyboardState(Key.W,Key.LeftShift),new MouseState {delta=new Vector2(12,0)});
+                Check(input.HasControl && input.Move.y==1 && input.Sprint && input.Look.x==12,
+                    "blinking accepts movement and camera input");
+                input.SetControlEnabled(false);
+                Tick(new KeyboardState(Key.W),new MouseState());
+                Check(!input.HasControl && input.Move==Vector2.zero,"pause lock overrides blinking movement");
+                input.SetControlEnabled(true); input.SetRecoveryActive(false);
                 Tick(new KeyboardState(Key.Escape),new MouseState());
                 Check(!input.HasControl && input.Move==Vector2.zero && Cursor.visible,"Escape releases controls");
                 Tick(new KeyboardState(),new MouseState());
@@ -204,7 +215,7 @@ namespace HoAndTheBells.Editor
             finally
             {
                 InputSystem.RemoveDevice(keyboard); InputSystem.RemoveDevice(mouse);
-                originalKeyboard?.MakeCurrent(); originalMouse?.MakeCurrent(); input.SetControlEnabled(true);
+                originalKeyboard?.MakeCurrent(); originalMouse?.MakeCurrent(); input.SetRecoveryActive(false); input.SetControlEnabled(true);
             }
         }
     }

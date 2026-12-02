@@ -349,6 +349,7 @@ GameObject:
   - component: {fileID: 3719696302724077717}
   - component: {fileID: 6934632799071062673}
   - component: {fileID: 6289086208047581653}
+  - component: {fileID: 2640972034817033656}
   m_Layer: 0
   m_Name: AdventurePlayer
   m_TagString: Player
@@ -511,3 +512,16 @@ MonoBehaviour:
   green: {r: 0.2, g: 1, b: 0.3, a: 1}
   orange: {r: 1, g: 0.4, b: 0.03, a: 1}
   red: {r: 1, g: 0.04, b: 0.03, a: 1}
+--- !u!114 &2640972034817033656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8119880350421740696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4913597337039e64ea6b23890df3ed80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.Player.CatHealth
+  invulnerable: 0

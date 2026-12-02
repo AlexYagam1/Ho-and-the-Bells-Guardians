@@ -1,0 +1,45 @@
+using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace HoAndTheBells.World
+{
+    [CreateAssetMenu(menuName = "Ho and the Bells/Island Destinations")]
+    public sealed class IslandDestinations : ScriptableObject
+    {
+        [Serializable] public sealed class Destination
+        {
+            public string id, displayName, scenePath;
+            public bool unlocked;
+            [Range(1, 3)] public int relicCubes = 1;
+            public Color relicColor = Color.cyan;
+            public string lockedMessage = "Relíquia ainda não encontrada";
+            public bool CanTravel => unlocked && !string.IsNullOrEmpty(scenePath) && Application.CanStreamedLevelBeLoaded(scenePath);
+        }
+        public Destination[] destinations = new Destination[0];
+    }
+
+    public static class IslandTravel
+    {
+        public const string BaseScene = "Assets/Scenes/BaseIsland.unity";
+        public const string TestScene = "Assets/Scenes/SampleScene.unity";
+        private static string pendingScene;
+        private static int pendingLives = 7;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Reset() { pendingScene = null; pendingLives = 7; }
+        public static bool IsArriving => pendingScene == SceneManager.GetActiveScene().path;
+        public static bool Load(string scenePath, int lives = 7)
+        {
+            if (string.IsNullOrEmpty(scenePath) || !Application.CanStreamedLevelBeLoaded(scenePath)) return false;
+            pendingScene = scenePath; pendingLives = lives;
+            Time.timeScale = 1; AudioListener.pause = false;
+            SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Single);
+            return true;
+        }
+        public static int ConsumeArrival()
+        {
+            int lives = pendingLives; pendingScene = null; pendingLives = 7;
+            return lives;
+        }
+    }
+}

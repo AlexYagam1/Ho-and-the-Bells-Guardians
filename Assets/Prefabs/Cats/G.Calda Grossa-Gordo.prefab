@@ -1353,6 +1353,7 @@ GameObject:
   - component: {fileID: 6349395004987154671}
   - component: {fileID: 7682433680482268233}
   - component: {fileID: 1501070639415868025}
+  - component: {fileID: 5773542801250064715}
   m_Layer: 0
   m_Name: G.Calda Grossa-Gordo
   m_TagString: Untagged
@@ -1477,6 +1478,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatDialogueActor
   personality: {fileID: 11400000, guid: 63d4024817747944aac4cf9090d8643d, type: 2}
   headOffset: {x: 0, y: 1.5, z: 0}
+--- !u!114 &5773542801250064715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7920368353421722779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4913597337039e64ea6b23890df3ed80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.Player.CatHealth
+  invulnerable: 1
 --- !u!1 &8071189395922525670
 GameObject:
   m_ObjectHideFlags: 0

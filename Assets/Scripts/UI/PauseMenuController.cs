@@ -46,6 +46,8 @@ namespace HoAndTheBells.UI
         public void Pause()
         {
             if (IsPaused || loading) return;
+            if (input.PortalActive) return;
+            if (player.TryGetComponent<PlayerVoidRecovery>(out var recovery) && recovery.ContinueShowing) return;
             previousTimeScale = Time.timeScale;
             previousAudioPause = AudioListener.pause;
             IsPaused = true;
@@ -71,6 +73,13 @@ namespace HoAndTheBells.UI
         {
             if (!IsPaused || loading) return;
             FindAnyObjectByType<HoAndTheBells.NPC.CatDialogueController>()?.Abort();
+            player.GetComponent<PlayerVoidRecovery>()?.CancelRecovery();
+            if (SceneManager.GetActiveScene().path != HoAndTheBells.World.IslandTravel.BaseScene)
+            {
+                RestorePauseState(); input.SetControlEnabled(false);
+                HoAndTheBells.World.IslandTravel.Load(HoAndTheBells.World.IslandTravel.BaseScene, player.GetComponent<CatHealth>().Current);
+                return;
+            }
             player.ResetToPose(spawnPosition, spawnRotation);
             Resume();
         }
@@ -85,6 +94,7 @@ namespace HoAndTheBells.UI
             }
             loading = true;
             FindAnyObjectByType<HoAndTheBells.NPC.CatDialogueController>()?.Abort();
+            player.GetComponent<PlayerVoidRecovery>()?.CancelRecovery();
             foreach (var button in pausePanel.GetComponentsInChildren<Button>()) button.interactable = false;
             statusText.text = "Voltando ao menu inicial…";
             RestorePauseState();

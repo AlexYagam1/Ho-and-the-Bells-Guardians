@@ -10,6 +10,8 @@
 
 ## Conteúdo do jogo
 
+- [[14 - Ilha base e portais]] — ilha do Blender, casas atualizadas com faces corrigidas, vila no topo com rampa livre, quatro NPCs e portal na cavidade da árvore com seis relíquias/destinos.
+- [[13 - Void, vidas e mira]] — queda por ilha, retorno seguro com piscar translúcido e movimento em terceira pessoa, sete vidas com corações contornados, Continuar e ponto de mira.
 - [[10 - Menu inicial]] — cenário diurno, título Ho & Grão, seleção de modo e entrada no mapa de testes.
 - [[11 - Menu de pausa]] — Esc, retomada, retorno ao spawn e ao menu inicial.
 - [[12 - Personalidade e diálogos dos gatos]] — nomes editáveis, interação por proximidade, câmera de ombro e instruções salvas.
@@ -41,6 +43,15 @@ graph TD
     DIALOGO --> PAUSA
     MOC --> INPUT[ Input e controles ]
     MOC --> PLAYER[ Player e câmera ]
+    MOC --> VOID[ Void, vidas e mira ]
+    MOC --> BASE[ Ilha base e portais ]
+    BASE --> CENA
+    BASE --> PLAYER
+    BASE --> GATOS
+    BASE --> VOID
+    VOID --> PLAYER
+    VOID --> PAUSA
+    VOID --> GATOS
     MOC --> CLIMB[ Escalada e estamina ]
     MOC --> GATOS[ Gatos NPCs ]
     GATOS --> CENA

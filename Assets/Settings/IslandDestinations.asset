@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 128cd0e3330cbfd4aa27a49ef4ab02d7, type: 3}
+  m_Name: IslandDestinations
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.World.IslandDestinations
+  destinations:
+  - id: base
+    displayName: Ilha Base
+    scenePath: Assets/Scenes/BaseIsland.unity
+    unlocked: 1
+    relicCubes: 1
+    relicColor: {r: 0.15, g: 0.85, b: 0.65, a: 1}
+    lockedMessage: "Rel\xEDquia ainda n\xE3o encontrada"
+  - id: test
+    displayName: Zona de Testes
+    scenePath: Assets/Scenes/SampleScene.unity
+    unlocked: 1
+    relicCubes: 1
+    relicColor: {r: 1, g: 0.6, b: 0.1, a: 1}
+    lockedMessage: "Rel\xEDquia ainda n\xE3o encontrada"
+  - id: island1
+    displayName: Ilha 1
+    scenePath: 
+    unlocked: 0
+    relicCubes: 1
+    relicColor: {r: 0, g: 0, b: 0, a: 1}
+    lockedMessage: "Rel\xEDquia ainda n\xE3o encontrada"
+  - id: island2
+    displayName: Ilha 2
+    scenePath: 
+    unlocked: 0
+    relicCubes: 1
+    relicColor: {r: 0, g: 0, b: 0, a: 1}
+    lockedMessage: "Rel\xEDquia ainda n\xE3o encontrada"
+  - id: island3
+    displayName: Ilha 3
+    scenePath: 
+    unlocked: 0
+    relicCubes: 1
+    relicColor: {r: 0, g: 0, b: 0, a: 1}
+    lockedMessage: "Rel\xEDquia ainda n\xE3o encontrada"
+  - id: final
+    displayName: Ilha Final
+    scenePath: 
+    unlocked: 0
+    relicCubes: 3
+    relicColor: {r: 0, g: 0, b: 0, a: 1}
+    lockedMessage: "Re\xFAna os tr\xEAs guizos das outras ilhas"

@@ -12,7 +12,7 @@ Base jogável desktop de primeira pessoa em `Assets/Prefabs/Player/AdventurePlay
 - CharacterController ajustado pelo autor: altura 1.42 m, raio 0.3 m, centro Y 0.9, stepOffset 0.3, slopeLimit 45 graus e skinWidth 0.03. Sem Rigidbody.
 - `Eye Target` em Y 1.32 e `Body Target` em Y 0.9. O segundo é um ponto de extensão; não há terceira pessoa jogável.
 - `First Person Cinemachine` usa CinemachineCamera, HardLockToTarget e RotateWithFollowTarget, sem damping, mais ruído rotacional de cansaço controlado pela estamina. Brain na câmera de saída atualiza em LateUpdate; FOV 70, near clip 0.05 e far clip 300.
-- Prefab não inclui a câmera de saída: requer uma câmera com CinemachineBrain na cena. Na primeira pessoa não há corpo ou mãos visíveis. A SampleScene acrescenta um visual provisório exclusivo da conversa e uma câmera de ombro elevada; ver [[12 - Personalidade e diálogos dos gatos]].
+- Prefab não inclui a câmera de saída: requer uma câmera com CinemachineBrain na cena. Na primeira pessoa não há corpo ou mãos visíveis. As cenas acrescentam um visual provisório compartilhado pela conversa, recuperação do void e entrada no portal, cada uma com sua câmera; ver [[12 - Personalidade e diálogos dos gatos]], [[13 - Void, vidas e mira]] e [[14 - Ilha base e portais]].
 
 ## Visual
 
@@ -50,7 +50,7 @@ O [[11 - Menu de pausa]] captura a posição/rotação inicial do jogador em Awa
 
 ## Pendente
 
-Terceira pessoa fora do diálogo, puzzles, interações além de conversar com gatos, inventário, gamepad, remapeamento, mãos de primeira pessoa e shader toon. A conversa já inclui modelo provisório com Idle e transições de câmera, documentados em [[12 - Personalidade e diálogos dos gatos]].
+Terceira pessoa jogável livre, puzzles, interações além de conversar com gatos, inventário, gamepad, remapeamento, mãos de primeira pessoa e shader toon. A conversa inclui modelo provisório com Idle e transições de câmera, documentados em [[12 - Personalidade e diálogos dos gatos]]. A recuperação de void também usa terceira pessoa temporária, sete vidas e um zoom de retorno; a primeira pessoa agora tem ponto de mira. Ver [[13 - Void, vidas e mira]].
 
 ## Relações
 

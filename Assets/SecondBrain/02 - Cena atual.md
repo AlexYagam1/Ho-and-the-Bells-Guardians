@@ -2,8 +2,10 @@
 
 ## Configuração
 
+- `Assets/Scenes/BaseIsland.unity` acrescenta a ilha base importada do Blender, vila elevada com seis casas, quatro NPCs e Grande Árvore. Os portais de Base e SampleScene dão acesso ao carrossel de seis destinos; apenas Base e Teste estão liberados. Ver [[14 - Ilha base e portais]].
+- `Void and Life System` acrescenta limite de void Y=-5, retorno seguro, câmera de recuperação, HUD de sete vidas, menu Continuar e mira. Ver [[13 - Void, vidas e mira]].
 - `Assets/Scenes/MainMenu.unity` é a primeira cena habilitada no build; `Assets/Scenes/SampleScene.unity` é a segunda e contém o mapa de testes.
-- O fluxo inicial é menu → Jogar → Modo teste → SampleScene. Modo normal permanece desativado até existirem mapas prontos. Ver [[10 - Menu inicial]].
+- O fluxo inicial é menu → Jogar → Modo teste → SampleScene. Modo normal permanece desativado; a ilha base é acessível pelo portal do modo teste. Ver [[10 - Menu inicial]] e [[14 - Ilha base e portais]].
 - `Pause Menu Canvas` e `Gameplay EventSystem` acrescentam pausa por Esc, retomada, retorno ao spawn e ao menu inicial. Ver [[11 - Menu de pausa]].
 - Os objetos principais são `Main Camera`, `Directional Light`, `Global Volume`, `MCP Test Cube`, `Adventure Player` e `Adventure Test Area`.
 - Um cubo de teste chamado `MCP Test Cube` foi inserido via Unity CLI e salvo em `SampleScene.unity`; ele valida a conexão do Pipeline e não representa conteúdo de gameplay confirmado.

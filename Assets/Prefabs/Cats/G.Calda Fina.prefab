@@ -404,6 +404,7 @@ GameObject:
   - component: {fileID: 5080045429620993064}
   - component: {fileID: 2186380244625874075}
   - component: {fileID: 8032389428735326953}
+  - component: {fileID: 8381360255249303805}
   m_Layer: 0
   m_Name: G.Calda Fina
   m_TagString: Untagged
@@ -528,6 +529,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatDialogueActor
   personality: {fileID: 11400000, guid: 381c3000b17196f4ca415187858d55b7, type: 2}
   headOffset: {x: 0, y: 1.5, z: 0}
+--- !u!114 &8381360255249303805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2299681796746635358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4913597337039e64ea6b23890df3ed80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.Player.CatHealth
+  invulnerable: 1
 --- !u!1 &2384350212185104238
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,7 @@
 # Personalidade e diálogos dos gatos
 
+O visual do jogador também é compartilhado com a recuperação de void e a entrada no portal. `PortalActive` impede começar conversas durante a sequência e o carrossel. Ver [[13 - Void, vidas e mira]] e [[14 - Ilha base e portais]].
+
 ## Autoria no Inspector
 
 Selecione um NPC em `Cat NPC Demo`. O componente **Cat Dialogue Actor** mostra a referência da personalidade e, abaixo, o editor **Personalidade — nome e falas**. Também é possível abrir os quatro assets em `Assets/Settings/CatPersonalities`.

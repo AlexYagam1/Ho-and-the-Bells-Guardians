@@ -1,5 +1,13 @@
 # Menu de pausa
 
+## Ilha base real — 02/12/2026
+
+Voltar à base agora carrega `BaseIsland` ao sair de outra cena, preservando vidas. Na própria base, retorna ao spawn local. A pausa não abre durante a sequência/carrossel do portal; Esc cancela essa interação pelo próprio portal. Ver [[14 - Ilha base e portais]].
+
+## Integração com recuperação de void — 01/12/2026
+
+Pausa congela a recuperação e retomar preserva seu bloqueio de comandos. Voltar à base cancela câmera, piscar e fades, preservando vidas. O menu Continuar ao zerar vidas tem prioridade sobre a pausa. Ver [[13 - Void, vidas e mira]].
+
 ## Uso confirmado
 
 Na `SampleScene`, **Esc** abre e fecha a pausa. O overlay escurece o cenário e apresenta:

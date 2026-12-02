@@ -44,6 +44,7 @@ namespace HoAndTheBells.NPC
         private void Update()
         {
             if (Progress == null) return;
+            if (input.RecoveryActive || input.PortalActive) { view.SetPrompt(null); return; }
             bool paused = pause != null && pause.IsPaused;
             view.SetDialoguePaused(paused);
             if (paused || Time.timeScale <= 0) return;
@@ -102,7 +103,7 @@ namespace HoAndTheBells.NPC
         }
         public bool Begin(CatDialogueActor cat)
         {
-            if (HasConversation || cat == null || !cat.CanTalk || !player.IsGrounded || (pause != null && pause.IsPaused)) return false;
+            if (input.RecoveryActive || input.PortalActive || HasConversation || cat == null || !cat.CanTalk || !player.IsGrounded || (pause != null && pause.IsPaused)) return false;
             var data = cat.Personality;
             block = data.Instructions.FirstOrDefault(b => b != null && !string.IsNullOrEmpty(b.id) &&
                 (b.initiallyAvailable || Progress.IsUnlocked(data.CatId, b.id)) && !Progress.IsComplete(data.CatId, b.id) &&

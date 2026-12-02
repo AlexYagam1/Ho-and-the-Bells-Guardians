@@ -1,5 +1,11 @@
 # Gatos NPCs
 
+## Vidas — 01/12/2026
+
+Em 02/12/2026, os mesmos quatro prefabs também foram colocados na vila da ilha base, com NavMesh e 12 destinos próprios, mantendo os NPCs do mapa de testes. Ver [[14 - Ilha base e portais]].
+
+Todos os quatro prefabs recebem `CatHealth` com sete vidas e invulnerabilidade permanente. Não sofrem dano comum nem de void e não morrem. A recuperação existente de parkour permanece independente da vida. Ver [[13 - Void, vidas e mira]].
+
 ## Conteúdo confirmado
 
 - A `SampleScene` contém `Cat NPC Demo`, com um NPC para cada modelo: `G.Calda Fina`, `G.Calda Grossa`, `G.Calda Grossa-Gordo` e `G.Calda Reta`.

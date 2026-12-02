@@ -11,12 +11,33 @@ namespace HoAndTheBells.Player
         public bool Sprint { get; private set; }
         public bool JumpPressed { get; private set; }
         public bool DropPressed { get; private set; }
-        public bool HasControl => controlEnabled && !DialogueActive && captured && Application.isFocused;
+        public bool HasControl => controlEnabled && !DialogueActive && (!RecoveryActive || RecoveryAllowsMovement) && !PortalActive && captured && Application.isFocused;
+        public bool PortalActive { get; private set; }
+        private bool portalCursor;
+        public bool RecoveryActive { get; private set; }
+        public bool RecoverySuspendsMotor { get; private set; }
+        public bool RecoveryAllowsMovement { get; private set; }
         public bool DialogueActive { get; private set; }
         private bool controlEnabled = true;
         private bool captured;
 
         private void Start() => Capture();
+
+        public void SetPortalActive(bool active, bool showCursor = false)
+        {
+            PortalActive = active; portalCursor = active && showCursor;
+            Clear();
+            if (portalCursor) Release(); else Capture();
+        }
+
+        public void SetRecoveryActive(bool active, bool suspendMotor = false, bool allowMovement = false)
+        {
+            RecoveryActive = active;
+            RecoverySuspendsMotor = active && suspendMotor;
+            RecoveryAllowsMovement = active && !suspendMotor && allowMovement;
+            Clear();
+            Capture();
+        }
 
         public void SetDialogueActive(bool active)
         {
@@ -43,6 +64,8 @@ namespace HoAndTheBells.Player
                 return;
             }
             if (keyboard.escapeKey.wasPressedThisFrame) { Release(); return; }
+            if (RecoveryActive && !RecoveryAllowsMovement) return;
+            if (PortalActive) { if (portalCursor) Release(); return; }
             if (captured && Cursor.lockState != CursorLockMode.Locked) Release();
             if (!captured)
             {
