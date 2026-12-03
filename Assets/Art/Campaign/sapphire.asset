@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fded1c8d426cef541bb6b63dc09ae2bf, type: 3}
+  m_Name: sapphire
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.World.NarrativeSequence
+  id: sapphire
+  title: "A safira e a amea\xE7a"
+  seconds: 20
+  lines:
+  - speaker: Ho
+    text: "Um caminho escondido atr\xE1s de outro\u2026"
+  - speaker: "Gr\xE3o"
+    text: "E marcas de l\xE3 negra. Algu\xE9m chegou antes."
+  - speaker: Ho
+    text: "Vamos voltar \xE0 vila. Precisamos saber quem deixou isso aqui."
+  timeline: {fileID: 11400000, guid: 1aaf3e8541f1e2f429411ad4eeb056ab, type: 2}

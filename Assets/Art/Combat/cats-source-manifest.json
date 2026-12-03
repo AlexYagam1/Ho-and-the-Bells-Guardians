@@ -1,0 +1,36 @@
+[
+  {
+    "file": "ProtaCat.fbx",
+    "source": "C:\\Users\\alexa\\OneDrive\\Documentos\\1-Projetos Blender\\Projetos-Blender\\Gatos\\ProtaCat_ComMochila.blend",
+    "bones": 23,
+    "actions": [
+      "01_Idle",
+      "02_Walk",
+      "03_Run",
+      "04.0_Jump",
+      "04.1_FallJump",
+      "05.0_DoubleJump",
+      "05.1_FallDoubleJump",
+      "Hit",
+      "Die"
+    ],
+    "uv0": "UVMap"
+  },
+  {
+    "file": "ProtaCatNeedle.fbx",
+    "source": "C:\\Users\\alexa\\OneDrive\\Documentos\\1-Projetos Blender\\Projetos-Blender\\Gatos\\ProtaCat_ComAgulha.blend",
+    "bones": 26,
+    "actions": [
+      "01_Idle",
+      "02_Walk",
+      "03_Run",
+      "04.0_Jump",
+      "04.1_FallJump",
+      "05.0_DoubleJump",
+      "05.1_FallDoubleJump",
+      "Hit",
+      "Die"
+    ],
+    "uv0": "UVMap"
+  }
+]

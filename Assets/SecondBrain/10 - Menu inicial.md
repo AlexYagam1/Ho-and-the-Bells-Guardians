@@ -7,7 +7,7 @@
 - Título central superior: **Ho & Grão**.
 - Subtítulo: **e os guardiões dos guizos**.
 - **Jogar** abre a seleção de modo; **Modo teste** carrega `Assets/Scenes/SampleScene.unity` de forma assíncrona.
-- **Opções**, **Créditos** e **Modo normal** ficam desativados, com indicação “em breve”.
+- **Configurações** abre o painel de conforto da câmera, linhas de velocidade e cor da mira. **Créditos** e **Modo normal** permanecem desativados. O fundo agora usa a skybox com ilhas; a imagem anterior foi preservada no projeto. Ver [[16 - Apresentação, cabine e configurações]].
 - **Voltar**, Esc e B do controle retornam da seleção ao menu principal.
 - **Sair** fecha o aplicativo no player; no Editor, encerra o Play Mode.
 - Durante o modo teste, Esc abre o [[11 - Menu de pausa]], de onde é possível carregar MainMenu novamente. A transição restaura o tempo e o áudio antes de abrir o menu inicial.
@@ -54,3 +54,7 @@ flowchart TD
 - [[02 - Cena atual]]
 - [[03 - Input e controles]]
 - [[04 - Base técnica]]
+
+## Integração da campanha
+
+Veja [[21 - Campanha e livro]] para o fluxo atual de Ho/Grão, livro, tutorial, save de campanha, âncoras, range e chefe. A nota registra a integração posterior e os resultados verificados; detalhes anteriores desta página podem descrever o modo de testes.

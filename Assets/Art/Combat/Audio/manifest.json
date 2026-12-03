@@ -1,0 +1,27 @@
+[
+  {
+    "file": "Attack.wav",
+    "seconds": 0.24,
+    "peakDbFS": -5.192746210115122
+  },
+  {
+    "file": "Impact.wav",
+    "seconds": 0.17,
+    "peakDbFS": -5.192746210115122
+  },
+  {
+    "file": "Yarn.wav",
+    "seconds": 0.5,
+    "peakDbFS": -5.192746210115122
+  },
+  {
+    "file": "Break.wav",
+    "seconds": 0.42,
+    "peakDbFS": -5.192746210115122
+  },
+  {
+    "file": "Pickup.wav",
+    "seconds": 0.37,
+    "peakDbFS": -5.192746210115122
+  }
+]

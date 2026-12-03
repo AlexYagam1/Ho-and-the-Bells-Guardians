@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatPersonality
   catId: cat-1
   displayName: Gato de cauda grossa
+  palette: {fileID: 11400000, guid: 7aab4ac217987df42ada0a418f2b8a8d, type: 2}
   instructions:
   - id: introduction
     initiallyAvailable: 1

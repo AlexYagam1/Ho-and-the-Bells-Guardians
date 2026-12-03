@@ -2,7 +2,7 @@
 
 ## Comportamento implementado — 01/12/2026
 
-O jogador começa cada carregamento de fase com sete vidas. Apenas atravessar a altura de void da ilha retira uma vida; aterrissagens altas não causam dano. Os quatro prefabs de gatos NPCs também têm sete vidas, mas são invulneráveis a qualquer causa. A recuperação de parkour deles permanece independente. Ver [[08 - Gatos NPCs]] e [[09 - Pulos e parkour elevado]].
+Cada integrante da party começa a sessão com sete corações próprios, preservados entre cenas. Void retira um coração do controlado; aterrissagens altas não causam dano. Ataques inimigos também retiram um coração. Ao zerar, o gato fica indisponível por 30 segundos e o controle passa a outro disponível; derrota coletiva abre Continuar. Cura reservada, áreas seguras e composição estão em [[18 - Combate e party]]. Os quatro gatos da vila continuam invulneráveis e com recuperação de parkour independente; ver [[08 - Gatos NPCs]] e [[09 - Pulos e parkour elevado]].
 
 Na `SampleScene`, `Void and Life System` reúne a ilha de teste, câmera e HUD. `Test Island Void` tem limite inicial Y = -5, lista de colliders de apoio e `Safe Island Spawn`. Novas ilhas precisam de um `VoidIsland`, seus próprios apoios, spawn seguro e altura de void. O jogador troca de ilha ao apoiar-se em um collider pertencente a ela; mantém a referência durante saltos e quedas.
 
@@ -40,7 +40,7 @@ Desde 02/12/2026, Voltar à base carrega a cena real `BaseIsland`, com sete vida
 
 Ao perder a última vida, termina a apresentação do dano e abre `Continue Menu Canvas`: Reiniciar fase, Voltar à base ou Menu principal. O menu pausa gameplay e áudio, libera cursor e seleciona o primeiro botão. Reiniciar recarrega a fase atual; voltar à base usa `BaseIsland`. Ambos começam uma nova tentativa com sete vidas. O destino da base é configurável. O menu principal usa `MainMenu`. Ver [[02 - Cena atual]] e [[10 - Menu inicial]].
 
-`PlayerCrosshair` desenha um ponto branco central de diâmetro 5 na referência 1920×1080. Só aparece com controle em primeira pessoa; desaparece em diálogos, pausa, recuperação e Continuar. `SetAppearance` permite integrar visibilidade, cor e tamanho à futura tela de configurações. Não há persistência de vidas nem tela de configurações nesta versão.
+`PlayerCrosshair` desenha um ponto central de diâmetro 5 na referência 1920×1080, branco por padrão. Só aparece com controle em primeira pessoa; desaparece em diálogos, pausa, recuperação e Continuar. A cor é escolhida nas configurações e persistida por `GamePreferences`; `SetAppearance` continua disponível para visibilidade e tamanho. Não há persistência de vidas. Ver [[16 - Apresentação, cabine e configurações]].
 
 ```mermaid
 flowchart TD

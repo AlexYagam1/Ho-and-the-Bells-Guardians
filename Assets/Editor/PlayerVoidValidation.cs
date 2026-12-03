@@ -28,6 +28,7 @@ namespace HoAndTheBells.Editor
         public static void Begin(bool preview = false)
         {
             if (!Application.isPlaying) throw new InvalidOperationException("Play Mode required");
+            if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name!="SampleScene")throw new InvalidOperationException("Open SampleScene before this validation; the base is covered by IslandPortalValidation.");
             var runner = new PlayerVoidValidation();
             Result = "Running";
             runner.routines.Push(preview ? runner.Preview() : runner.Run());
@@ -185,6 +186,9 @@ namespace HoAndTheBells.Editor
             Check(ground.SampleCount == 0 && ground.TryGetReturnPose(out pose), "Island spawn fallback valid without history");
             yield return Settle(new Vector3(0, .05f, -7));
             // Exercise all remaining lives, alternating sides of the island.
+            // Isolate the last-survivor path; automatic party succession is covered by ValidatePartyWorld.
+            foreach(string id in HoAndTheBells.Party.PartySession.Team)
+                if(id!=HoAndTheBells.Party.PartySession.ActiveId){var member=HoAndTheBells.Party.PartySession.Member(id);member.lives=0;member.unavailable=600;}
             while (health.Current > 0)
             {
                 int before = health.Current;

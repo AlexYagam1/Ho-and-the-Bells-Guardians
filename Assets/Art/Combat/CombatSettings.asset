@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d801d5d0acea13b41aa895c6255faa1e, type: 3}
+  m_Name: CombatSettings
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.Combat.CombatSettings
+  bagDamage: 1.5
+  bagReach: 1.6
+  needleDamage: 1
+  needleReach: 2.8
+  hitMoment: 0.45
+  yarnMinRange: 2
+  yarnMaxRange: 25
+  yarnChargeSeconds: 2
+  yarnCooldown: 1
+  attackClip: {fileID: 8300000, guid: 02e83129c1506f64eaf556172d70ea4b, type: 3}
+  impactClip: {fileID: 8300000, guid: 6afdee9d6303e514eb26fd66965c47e7, type: 3}
+  yarnClip: {fileID: 8300000, guid: 45fc52b86c4288f49835c9e17be6f2c2, type: 3}
+  breakClip: {fileID: 8300000, guid: ee2c90a83c3c8f04eb4da5a57a4132af, type: 3}
+  pickupClip: {fileID: 8300000, guid: 0cfe4e7ce0a8480469e5b47be1474682, type: 3}
+  audioOutput: {fileID: 370123429408271441, guid: e0e668b5f42247a41a1ea658da123020, type: 2}

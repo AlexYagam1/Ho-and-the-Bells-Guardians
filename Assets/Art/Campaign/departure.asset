@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fded1c8d426cef541bb6b63dc09ae2bf, type: 3}
+  m_Name: departure
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.World.NarrativeSequence
+  id: departure
+  title: O fio da aventura
+  seconds: 20
+  lines:
+  - speaker: "Gr\xE3o"
+    text: Primeiro aprendemos a voltar inteiros. Depois viramos lenda.
+  - speaker: Ho
+    text: "Combinado. Voc\xEA abre caminho, eu seguro a ponta."
+  - speaker: Morador
+    text: "O rubi abrir\xE1 a primeira ilha. Os mecanismos respondem \xE0 l\xE3 e \xE0 for\xE7a. Procurem a safira!"
+  timeline: {fileID: 11400000, guid: 6e66e656e27e8e248a99baa165d360e8, type: 2}

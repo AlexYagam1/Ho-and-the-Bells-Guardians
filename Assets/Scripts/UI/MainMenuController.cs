@@ -20,6 +20,7 @@ namespace HoAndTheBells.UI
 
         private void Start()
         {
+            HoAndTheBells.Party.PartySession.EndRun();
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -28,6 +29,7 @@ namespace HoAndTheBells.UI
 
         private void Update()
         {
+            if(SettingsMenu.IsOpen)return;
             if (safeArea != null && lastSafeArea != Screen.safeArea)
             {
                 lastSafeArea = Screen.safeArea;

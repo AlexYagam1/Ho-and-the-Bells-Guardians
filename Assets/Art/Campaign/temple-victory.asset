@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fded1c8d426cef541bb6b63dc09ae2bf, type: 3}
+  m_Name: temple-victory
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.World.NarrativeSequence
+  id: temple-victory
+  title: O novelo dourado
+  seconds: 16
+  lines:
+  - speaker: Desfiador
+    text: "Eu\u2026 ainda consigo ouvir os guizos. H\xE1 quanto tempo n\xE3o descansava?"
+  - speaker: Ho
+    text: "Os fios escuros se foram. Voc\xEA est\xE1 livre."
+  - speaker: "Gr\xE3o"
+    text: "Os tr\xEAs guizos abriram o templo!"
+  - speaker: Ho
+    text: "O novelo dourado\u2026 Vamos lev\xE1-lo para casa."
+  timeline: {fileID: 11400000, guid: a105b03781fd81c47abe851ad8e94752, type: 2}

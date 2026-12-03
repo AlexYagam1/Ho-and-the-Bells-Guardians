@@ -22,6 +22,7 @@ namespace HoAndTheBells.NPC
         public int CompletedDoubleJumps { get; private set; }
         public int FailedTraversals { get; private set; }
         public string Phase => phase;
+        public event System.Action<HoAndTheBells.Audio.MovementCue> MovementSound;
 
         public void Configure(AirImpulseSettings config, Animator animation)
         {
@@ -47,6 +48,7 @@ namespace HoAndTheBells.NPC
             Active = true; LastSucceeded = false;
             animator.SetBool("Airborne", true);
             Play("Jump");
+            MovementSound?.Invoke(HoAndTheBells.Audio.MovementCue.Jump);
             return true;
         }
 
@@ -73,6 +75,8 @@ namespace HoAndTheBells.NPC
                 vertical = settings.VerticalLaunch(settings.doubleJumpHeight);
                 horizontal = settings.npcForwardSpeed;
                 Play("DoubleJump");
+                MovementSound?.Invoke(HoAndTheBells.Audio.MovementCue.DoubleJump);
+                MovementSound?.Invoke(HoAndTheBells.Audio.MovementCue.Dash);
             }
             float dy = vertical * dt - 0.5f * settings.gravity * dt * dt;
             vertical = Mathf.Max(-50, vertical - settings.gravity * dt);

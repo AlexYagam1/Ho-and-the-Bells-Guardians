@@ -1,5 +1,7 @@
 # Menu de pausa
 
+Em 02/12/2026, **Configurações** passou a abrir o painel de conforto da câmera e cor da mira. Voltar/Esc nesse painel preserva a pausa. Ver [[16 - Apresentação, cabine e configurações]].
+
 ## Ilha base real — 02/12/2026
 
 Voltar à base agora carrega `BaseIsland` ao sair de outra cena, preservando vidas. Na própria base, retorna ao spawn local. A pausa não abre durante a sequência/carrossel do portal; Esc cancela essa interação pelo próprio portal. Ver [[14 - Ilha base e portais]].
@@ -13,7 +15,7 @@ Pausa congela a recuperação e retomar preserva seu bloqueio de comandos. Volta
 Na `SampleScene`, **Esc** abre e fecha a pausa. O overlay escurece o cenário e apresenta:
 
 - **Continuar**: retoma o jogo, também acessível por Esc.
-- **Configurações · em breve**: desativado, como as opções do menu inicial.
+- **Configurações**: abre conforto da câmera, linhas de velocidade e cor da mira, preservando a pausa.
 - **Voltar para base**: retorna ao spawn inicial do jogador e retoma o jogo.
 - **Menu inicial**: carrega `Assets/Scenes/MainMenu.unity`.
 

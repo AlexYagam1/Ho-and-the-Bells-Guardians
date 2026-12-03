@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa37f375dc5d374fb097d445338437d, type: 3}
+  m_Name: HoDeepBlue
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatPalette
+  paletteId: 02_Petroleo
+  displayName: Cinza azul profundo
+  bodies:
+  - {fileID: 2100000, guid: 52b0a325bec3aa24a8c9a7736ea18572, type: 2}
+  - {fileID: 2100000, guid: 1c3159d36a7e2e840adb6736b2ee23ca, type: 2}
+  - {fileID: 2100000, guid: 0e83f9ad7e7422b439da256975409394, type: 2}
+  - {fileID: 2100000, guid: e7b52bac00c4bcf44b90e56fcc4f81de, type: 2}
+  backpacks:
+  - {fileID: 2100000, guid: 83a37857236bb4e4884e2168a5ec43e9, type: 2}
+  - {fileID: 2100000, guid: d0cb882a9f5b8f64bb450f231f67479a, type: 2}
+  straps:
+  - {fileID: 2100000, guid: 597718b837a1b5945b6849c36881bb99, type: 2}
+  - {fileID: 2100000, guid: 2a76cb216d74d5048b99d32216f3d3b0, type: 2}
+  needle: {fileID: 2100000, guid: 199461b03b0f3d949a5e15c267598059, type: 2}

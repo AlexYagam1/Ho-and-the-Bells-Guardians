@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fded1c8d426cef541bb6b63dc09ae2bf, type: 3}
+  m_Name: boss-intro
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.World.NarrativeSequence
+  id: boss-intro
+  title: O Desfiador
+  seconds: 30
+  lines:
+  - speaker: Desfiador
+    text: "Tr\xEAs guizos. Nenhum rival. Tudo preso ao meu fio."
+  - speaker: Ho
+    text: "Voc\xEA guardou tudo\u2026 e ficou sem ningu\xE9m."
+  - speaker: "Gr\xE3o"
+    text: Ho, conversa depois. Olha o tamanho da agulha!
+  timeline: {fileID: 11400000, guid: c60ee2998b533884ba62e44bdb3fddcc, type: 2}

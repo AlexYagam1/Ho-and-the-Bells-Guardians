@@ -17,6 +17,7 @@ MonoBehaviour:
     displayName: Ilha Base
     scenePath: Assets/Scenes/BaseIsland.unity
     unlocked: 1
+    requiredGem: 
     relicCubes: 1
     relicColor: {r: 0.15, g: 0.85, b: 0.65, a: 1}
     lockedMessage: "Rel\xEDquia ainda n\xE3o encontrada"
@@ -24,34 +25,39 @@ MonoBehaviour:
     displayName: Zona de Testes
     scenePath: Assets/Scenes/SampleScene.unity
     unlocked: 1
+    requiredGem: 
     relicCubes: 1
     relicColor: {r: 1, g: 0.6, b: 0.1, a: 1}
     lockedMessage: "Rel\xEDquia ainda n\xE3o encontrada"
   - id: island1
-    displayName: Ilha 1
-    scenePath: 
+    displayName: "Fase 1 \xB7 Ilha dos mecanismos"
+    scenePath: Assets/Scenes/IslandOne.unity
     unlocked: 0
+    requiredGem: ruby
     relicCubes: 1
-    relicColor: {r: 0, g: 0, b: 0, a: 1}
-    lockedMessage: "Rel\xEDquia ainda n\xE3o encontrada"
+    relicColor: {r: 0.95, g: 0.08, b: 0.15, a: 1}
+    lockedMessage: Converse com o morador que guarda o rubi na vila
   - id: island2
-    displayName: Ilha 2
-    scenePath: 
+    displayName: "Ru\xEDnas dos fios"
+    scenePath: Assets/Scenes/IslandTwo.unity
     unlocked: 0
+    requiredGem: sapphire
     relicCubes: 1
-    relicColor: {r: 0, g: 0, b: 0, a: 1}
-    lockedMessage: "Rel\xEDquia ainda n\xE3o encontrada"
+    relicColor: {r: 0.08, g: 0.4, b: 1, a: 1}
+    lockedMessage: Encontre a safira na ilha vizinha da fase 1
   - id: island3
     displayName: Ilha 3
     scenePath: 
     unlocked: 0
+    requiredGem: 
     relicCubes: 1
     relicColor: {r: 0, g: 0, b: 0, a: 1}
     lockedMessage: "Rel\xEDquia ainda n\xE3o encontrada"
   - id: final
-    displayName: Ilha Final
-    scenePath: 
+    displayName: "Templo dos tr\xEAs guizos"
+    scenePath: Assets/Scenes/Temple.unity
     unlocked: 0
+    requiredGem: emerald
     relicCubes: 3
     relicColor: {r: 0, g: 0, b: 0, a: 1}
-    lockedMessage: "Re\xFAna os tr\xEAs guizos das outras ilhas"
+    lockedMessage: "Recupere a esmeralda nas Ru\xEDnas dos fios"

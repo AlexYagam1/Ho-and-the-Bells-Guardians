@@ -1,0 +1,19 @@
+[
+  {
+    "file": "ProtaCatNeedle.fbx",
+    "source": "ProtaCat_ComAgulha.blend",
+    "bones": 26,
+    "actions": [
+      "01_Idle",
+      "02_Walk",
+      "03_Run",
+      "04.0_Jump",
+      "04.1_FallJump",
+      "05.0_DoubleJump",
+      "05.1_FallDoubleJump"
+    ],
+    "excluded": [
+      "Hit"
+    ]
+  }
+]

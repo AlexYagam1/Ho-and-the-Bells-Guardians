@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa37f375dc5d374fb097d445338437d, type: 3}
+  m_Name: 05_Alien
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatPalette
+  paletteId: 05_Alien
+  displayName: Verde alien
+  bodies:
+  - {fileID: 2100000, guid: 5de5605c6c3851542b41e7e39eaea3ed, type: 2}
+  - {fileID: 2100000, guid: 54589e7b5a3cb874f90df58e79f7d87e, type: 2}
+  - {fileID: 2100000, guid: a9525d05b6a247c44a2bdeff5c8d370d, type: 2}
+  - {fileID: 2100000, guid: 76290aafd95d0364bbe04bfaaefdade4, type: 2}
+  backpacks:
+  - {fileID: 2100000, guid: 721874b4560dcb74097afb8accc2e464, type: 2}
+  - {fileID: 2100000, guid: ce09be44cc3b35d48adce0e1b651e0ea, type: 2}
+  straps:
+  - {fileID: 2100000, guid: baba10e58acd0bd4a9a5a0342ee1647e, type: 2}
+  - {fileID: 2100000, guid: 35de2c8730a444b4a9dd033294a747d1, type: 2}
+  needle: {fileID: 2100000, guid: e729e2af28f2c1b48b251406c9adf2eb, type: 2}

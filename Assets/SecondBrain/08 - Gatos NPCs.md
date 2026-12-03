@@ -8,11 +8,13 @@ Todos os quatro prefabs recebem `CatHealth` com sete vidas e invulnerabilidade p
 
 ## Conteúdo confirmado
 
+- Saltos e segundos impulsos dos NPCs/cabine emitem sons 3D com alcance de 28 m; os efeitos continuam funcionando com mochila ou agulha. Ver [[17 - Sons e ambientação]].
+- Em 02/12/2026, as cópias com mochila e agulha da revisão 2 foram integradas ao Unity, incluindo UV0 corrigido e cinco paletas por formato. NPCs da base e do teste e o visual do jogador usam os novos materiais. A cabine permite conferir as 40 combinações. Ver [[15 - Texturas cartoon dos gatos]] e [[16 - Apresentação, cabine e configurações]].
 - A `SampleScene` contém `Cat NPC Demo`, com um NPC para cada modelo: `G.Calda Fina`, `G.Calda Grossa`, `G.Calda Grossa-Gordo` e `G.Calda Reta`.
-- A origem é `ProtaCat.blend`, na pasta externa `1-Projetos Blender/Projetos-Blender/Gatos`. O projeto usa uma exportação independente em `Assets/Art/Cats/ProtaCat.fbx`; não depende da importação direta de `.blend`.
-- O arquivo contém um esqueleto compartilhado de 23 ossos e sete clips a 24 FPS: Idle, Walk, Run, pulo, queda, pulo duplo e queda após pulo duplo. Os nomes autorados, intervalos e loops estão em [[09 - Pulos e parkour elevado]]. A importação usa rig Generic e root motion desativado.
+- A origem atual são as cópias texturizadas em `Gatos/ProtaCats_Texturizados`; `ProtaCat.blend` era a origem histórica. O projeto usa `Assets/Art/Cats/ProtaCat.fbx`, sem importação direta de `.blend`.
+- A mochila usa esqueleto de 23 ossos e a agulha usa seu rig de 26 ossos. Ambos têm nove clipes a 24 FPS: Idle, Walk, Run, pulo, queda, pulo duplo, queda após pulo duplo, Hit e Die. `CatEquipmentAnimation` troca rig/Avatar/controlador, mantendo o componente Animator. A importação usa rig Generic e root motion desativado. Os quatro moradores continuam invulneráveis; companheiros e inimigos usam os sistemas e as animações de morte de [[18 - Combate e party]].
 - O gordinho usa `Bolsa.001` e `AlçaBolsa.001`. Os demais usam `Bolsa` e `AlçaBolsa`. Mochilas e alças são malhas com pesos no mesmo esqueleto.
-- A origem não contém materiais nem texturas. Os materiais URP/Lit do projeto usam cores simples para distinguir os modelos; não representam uma textura final de personagem.
+- Materiais URP/Lit foscos usam as texturas Base Color em sRGB. `CatPalette` relaciona os materiais e `CatAppearance` aplica a seleção usando o rig correspondente ao equipamento. A paleta dos NPCs é editável na personalidade.
 - A primeira exportação corrigiu oito vértices sem pesos. A versão atual do arquivo já vem com pesos válidos: o manifesto registra `weight_repairs: {}`. O exportador mantém a correção por vizinho ponderado como proteção, sem salvar o `.blend` original.
 
 ## Comportamento e navegação

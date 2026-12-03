@@ -1,0 +1,34 @@
+[
+  {
+    "body": "G.Calda Fina",
+    "texture": "CaudaFina_Enemy_BaseColor.png",
+    "degenerate_uv_triangles": 0,
+    "overlap_pixels": 0,
+    "coverage": 0.37526893615722656,
+    "whisker_vertices": 40
+  },
+  {
+    "body": "G.Calda Grossa",
+    "texture": "CaudaGrossa_Enemy_BaseColor.png",
+    "degenerate_uv_triangles": 0,
+    "overlap_pixels": 0,
+    "coverage": 0.3703651428222656,
+    "whisker_vertices": 40
+  },
+  {
+    "body": "G.Calda Grossa-Gordo",
+    "texture": "Gordo_Enemy_BaseColor.png",
+    "degenerate_uv_triangles": 0,
+    "overlap_pixels": 0,
+    "coverage": 0.34689998626708984,
+    "whisker_vertices": 40
+  },
+  {
+    "body": "G.Calda Reta",
+    "texture": "CaudaReta_Enemy_BaseColor.png",
+    "degenerate_uv_triangles": 0,
+    "overlap_pixels": 0,
+    "coverage": 0.3645591735839844,
+    "whisker_vertices": 40
+  }
+]

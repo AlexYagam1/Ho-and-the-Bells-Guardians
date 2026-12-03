@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fded1c8d426cef541bb6b63dc09ae2bf, type: 3}
+  m_Name: opening
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.World.NarrativeSequence
+  id: opening
+  title: O presente
+  seconds: 40
+  lines:
+  - speaker: Ho
+    text: "Queria dar \xE0 Lia uma coisa que durasse mais que um buqu\xEA."
+  - speaker: "Gr\xE3o"
+    text: "Voc\xEA j\xE1 desmanchou esse cachecol tr\xEAs vezes."
+  - speaker: Ho
+    text: "Ent\xE3o ele j\xE1 tem bastante hist\xF3ria."
+  - speaker: Morador
+    text: "Seu antepassado deixou um novelo dourado. Mas o templo s\xF3 desperta ao ouvir os tr\xEAs guizos."
+  timeline: {fileID: 11400000, guid: da3b1873f2c407c4bab8073c00a3c263, type: 2}

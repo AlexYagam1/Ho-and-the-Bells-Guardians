@@ -22,7 +22,9 @@ Inclui `Navigate`, `Submit`, `Cancel`, `Point`, `Click`, `RightClick`, `MiddleCl
 
 ## Controles implementados do player
 
-- **E**: conversar com o gato próximo sob a mira e avançar/encerrar suas falas. O mouse pode clicar em **Pular diálogo**. Esc pausa preservando a conversa. Regras e controles bloqueados em [[12 - Personalidade e diálogos dos gatos]].
+- **Estilingue com agulha:** botão direito mirando no meio da corda a até 2,5 m inicia; mouse livre escolhe destino e clique esquerdo lança. Esc ou botão direito cancelam antes do voo; durante o voo Esc pausa. Troca de gato e comandos de movimento ficam bloqueados até encerrar. Ver [[19 - Estilingue]].
+- **E**: conversar com o gato sob a mira, usar portal ou console de recrutamento, respeitando alcance e obstáculos. **E ou clique esquerdo** avançam o diálogo; botões da interface não disparam ataque nem avanço duplo. O botão **Pular diálogo** continua disponível. Esc pausa preservando a conversa. Regras em [[12 - Personalidade e diálogos dos gatos]].
+- **Clique esquerdo** fora de menus/conversa: um Hit por clique. Bolsa causa 1,5 de dano a 1,6 m; agulha causa 1 a 2,8 m. **Botão direito** com bolsa: segurar para carregar a lã e mirar, soltar para puxar o inimigo visível. **1–4**: controlar o integrante do respectivo slot na posição onde estava. **E** mirando no console da área segura edita/ordena uma equipe de dois a quatro gatos; **Esc** fecha o recrutamento. Ver [[18 - Combate e party]].
 
 - `AdventurePlayerInput` lê `Keyboard.current` e `Mouse.current` diretamente. O asset de ações acima continua preservado, mas não dirige o player atual.
 - WASD: andar; Shift esquerdo: correr; Espaço: salto no chão e um impulso no ar, com pequena elevação e deslize breve no pouso; movimento do mouse: olhar. Durante o segundo impulso o jogador continua dirigindo com WASD e a orientação atual, sem somar sprint nem avançar automaticamente sem input. O deslize também aceita direção. O dash frontal fixo é exclusivo dos NPCs. Ver [[09 - Pulos e parkour elevado]].

@@ -1,5 +1,9 @@
 # Ilha base e portais
 
+Vento, pássaros, folhas junto à árvore e ressonância na entrada do portal compõem o ambiente sonoro, com fontes 3D para os elementos locais. Ver [[17 - Sons e ambientação]].
+
+Em 02/12/2026, a base recebeu 40 pedras e 180 matinhos entre vila e árvore, NPCs texturizados, skybox com ilhas ao horizonte e portais com redemoinho/partículas. As viagens e os destinos foram preservados. Ver [[16 - Apresentação, cabine e configurações]].
+
 ## Origem e escala — 02/12/2026
 
 Origem: `C:\Users\alexa\OneDrive\Documentos\1-Projetos Blender\Projetos-Blender\Gatos\Mapa.blend`, lido com Blender 5.1.2. O arquivo não tem bibliotecas vinculadas. `Tools/World/export_base_island.py` exporta somente `Ilha Inicial`, `Arvore Gigante(Ilha Inicial)` e `Casa_01` a `Casa_06`, sem salvar o Blender original. A outra ilha, equipamentos e o gato de referência não entram como objetos de gameplay.
@@ -36,9 +40,9 @@ O carrossel dá a volta entre seis entradas:
 
 O destino atual fica identificado e não aceita viagem. Destinos bloqueados não carregam cenas. `Assets/Settings/IslandDestinations.asset` concentra nomes, cenas, disponibilidade, cores e quantidade de cubos. A Ilha Final informa a necessidade dos três guizos; coleta dos guizos e desbloqueio das futuras ilhas ainda não foram implementados.
 
-Ao viajar, há fade de 0,45 s, carregamento assíncrono da outra cena e chegada fora do portal, voltada para a ilha. As viagens restauram sete vidas. A interação exige E novamente, impedindo viagens automáticas em ciclo.
+Ao viajar, há fade de 0,45 s, carregamento assíncrono da outra cena e chegada fora do portal, voltada para a ilha. As viagens preservam a vida do controlado e o estado da party. A interação exige mirar no portal e pressionar E novamente, impedindo viagens automáticas em ciclo. Ver [[18 - Combate e party]].
 
-`IslandTravel` transmite apenas a intenção de chegada e as vidas entre cenas. Os objetos de gameplay são recriados pela cena de destino. `AdventurePlayerInput.PortalActive` mantém o bloqueio separado de pausa, conversa e recuperação; a pausa não toma o controle do carrossel.
+`IslandTravel` transmite a intenção de chegada e as vidas do controlado; `PartySession` conserva as vidas, reservas e timers de todos os integrantes entre cenas. Os objetos de gameplay são recriados no destino. `AdventurePlayerInput.PortalActive` mantém o bloqueio separado de pausa, conversa e recuperação; a pausa não toma o controle do carrossel. `SceneTransitionActive` protege o retorno à base durante carregamento para não perder uma vida adicional no mapa que está sendo descarregado.
 
 ## Integração dos menus
 
@@ -93,3 +97,11 @@ As seis casas `Casa_01` a `Casa_06` foram reexportadas da versão do `Mapa.blend
 - [[11 - Menu de pausa]]
 - [[12 - Personalidade e diálogos dos gatos]]
 - [[13 - Void, vidas e mira]]
+
+## Integração da fase 1
+
+Veja [[20 - Fase 1 e joias]] para a implementação e os resultados focados. A fase usa pedras autoradas, receptores neutros de puzzle, rubi/safira e dois estilingues disponíveis independentemente das derrotas. O jogador permanece vulnerável durante a seleção do estilingue.
+
+### Casas adicionais corrigidas
+
+As quatro casas da campanha agora preservam a orientação do FBX e ficam apoiadas no platô com fundações, colisores e navegação atualizados. Veja [[21 - Campanha e livro]] para o procedimento e a correção do menu nas páginas do livro.

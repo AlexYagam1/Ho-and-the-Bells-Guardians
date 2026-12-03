@@ -6,6 +6,8 @@ Base jogável desktop de primeira pessoa em `Assets/Prefabs/Player/AdventurePlay
 
 ## Arquitetura e parâmetros
 
+- `MovementSound` emite efeitos somente nos impulsos aceitos; salto duplo inclui o sopro de dash. `MovementAudio` reproduz efeitos 2D no jogador. Ver [[17 - Sons e ambientação]].
+- `PlayerCameraMotion` acrescenta balanço suave a um filho do Eye Target, neutraliza em câmeras especiais/menus e reseta ao teleportar. As opções de conforto e cor da mira estão no menu inicial e na pausa. Ver [[16 - Apresentação, cabine e configurações]].
 - `AdventurePlayerInput` lê dispositivos em Update (ordem -200), normaliza diagonais e gerencia cursor/foco. `HasControl`, `Move`, `Look`, `Sprint`, `JumpPressed` e `DropPressed` expõem intenção; `SetControlEnabled(bool)` permite bloqueio externo.
 - `AdventurePlayerLook` (ordem -150) aplica yaw na raiz e pitch no `Eye Target`. Sensibilidade 0.12 grau/pixel, pitch limitado a ±80 graus. Delta do mouse não é multiplicado por deltaTime.
 - `AdventurePlayerMotor` (ordem -100) usa `CharacterController.Move`, caminhada 4 m/s, corrida 6.5 m/s, salto de 1.2 m, gravidade 20 m/s² e velocidade vertical limitada a 50 m/s. O segundo acionamento no ar dá ganho vertical de 0,35 m e movimento aéreo de até 8 m/s, controlado continuamente pelo input e pela orientação atual; não é dash frontal fixo. Soltar WASD interrompe o movimento horizontal no ar. O deslize no pouso aceita mudança de direção e conserva a última direção ao soltar. O asset compartilhado e os testes estão em [[09 - Pulos e parkour elevado]]. `Simulate` preserva os parâmetros de intenção; `SetControlEnabled(bool)` bloqueia input e interrompe travessia/impulso. Estados e regras em [[07 - Escalada e estamina]].
@@ -50,7 +52,7 @@ O [[11 - Menu de pausa]] captura a posição/rotação inicial do jogador em Awa
 
 ## Pendente
 
-Terceira pessoa jogável livre, puzzles, interações além de conversar com gatos, inventário, gamepad, remapeamento, mãos de primeira pessoa e shader toon. A conversa inclui modelo provisório com Idle e transições de câmera, documentados em [[12 - Personalidade e diálogos dos gatos]]. A recuperação de void também usa terceira pessoa temporária, sete vidas e um zoom de retorno; a primeira pessoa agora tem ponto de mira. Ver [[13 - Void, vidas e mira]].
+Terceira pessoa jogável livre, puzzles, inventário, gamepad, remapeamento e shader toon continuam pendentes. Corpo, braços, mãos, equipamento e combate em primeira pessoa estão implementados em [[18 - Combate e party]], com malhas derivadas sem cabeça e sombra completa. A conversa e a recuperação de void usam câmeras externas com o modelo completo; ver [[12 - Personalidade e diálogos dos gatos]] e [[13 - Void, vidas e mira]].
 
 ## Relações
 

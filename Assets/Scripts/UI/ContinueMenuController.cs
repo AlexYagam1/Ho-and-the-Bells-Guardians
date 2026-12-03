@@ -41,6 +41,8 @@ namespace HoAndTheBells.UI
             if (!Application.CanStreamedLevelBeLoaded(path))
             { status.text = "Este destino não está disponível no build."; return; }
             loading = true;
+            input.SetSceneTransitionActive();
+            HoAndTheBells.Party.PartySession.RestoreTeam();
             foreach (var button in panel.GetComponentsInChildren<Button>()) button.interactable = false;
             status.text = "Carregando…";
             RestoreTime();

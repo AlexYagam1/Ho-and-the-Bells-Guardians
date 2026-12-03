@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f80e9de0d31d0524ea40a9a084eb11cd, type: 3}
+  m_Name: nimbo
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.Party.PartyCharacter
+  id: nimbo
+  displayName: Nimbo
+  model: 0
+  palette: {fileID: 11400000, guid: d80338f5a5e95be4bafc4627289f0c9d, type: 2}
+  needle: 0
+  portrait: {fileID: -1890735409786505739, guid: 8d3c90fc30437a14cac08b3283e39ee5, type: 3}

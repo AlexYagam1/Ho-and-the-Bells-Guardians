@@ -46,7 +46,7 @@ namespace HoAndTheBells.Player
         }
         private void Update()
         {
-            if (Active || Time.timeScale <= 0) return;
+            if (Active || input.SceneTransitionActive || Time.timeScale <= 0 || (GetComponent<HoAndTheBells.Party.PartyController>()?.Busy??false)) return;
             ground.TrackGround();
             if (ground.Island != null && transform.position.y < ground.Island.VoidHeight)
                 StartCoroutine(Recover());
@@ -57,6 +57,8 @@ namespace HoAndTheBells.Player
             hud.Present(damage);
             if (damage.After == 0)
             {
+                var party=GetComponent<HoAndTheBells.Party.PartyController>();
+                if(party && party.HandleControlledDefeat())return;
                 BeginRecovery(true);
                 StartCoroutine(CommonDefeat());
             }
@@ -72,6 +74,8 @@ namespace HoAndTheBells.Player
         {
             int before = health.Current;
             if (!health.TakeDamage(DamageCause.Void)) yield break;
+            var party=GetComponent<HoAndTheBells.Party.PartyController>();
+            if(health.Current==0 && party && party.HandleControlledDefeat())yield break;
             BeginRecovery(false);
             Phase = "Falling"; rig.BeginFall(fallingSeconds);
             yield return Wait(fallingSeconds);

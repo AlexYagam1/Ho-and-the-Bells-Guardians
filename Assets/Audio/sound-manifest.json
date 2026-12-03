@@ -1,0 +1,134 @@
+{
+  "sampleRate": 48000,
+  "authorship": "Original procedural synthesis, seed 6132026",
+  "clips": [
+    {
+      "file": "Assets\\Audio\\SFX\\Jump_1.wav",
+      "seconds": 0.23,
+      "peakDbFS": -5.608799595261643,
+      "rmsDbFS": -17.264847804008497,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\SFX\\DoubleJump_1.wav",
+      "seconds": 0.3,
+      "peakDbFS": -6.691407233334324,
+      "rmsDbFS": -16.091087764180042,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\SFX\\Dash_1.wav",
+      "seconds": 0.3,
+      "peakDbFS": -3.349821745875273,
+      "rmsDbFS": -16.766222135623863,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\SFX\\Jump_2.wav",
+      "seconds": 0.248,
+      "peakDbFS": -5.29896832732584,
+      "rmsDbFS": -17.0618959240715,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\SFX\\DoubleJump_2.wav",
+      "seconds": 0.3,
+      "peakDbFS": -6.657391003826415,
+      "rmsDbFS": -16.093830459619777,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\SFX\\Dash_2.wav",
+      "seconds": 0.325,
+      "peakDbFS": -3.349821745875273,
+      "rmsDbFS": -17.807984218688027,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\SFX\\Jump_3.wav",
+      "seconds": 0.266,
+      "peakDbFS": -5.401309158421923,
+      "rmsDbFS": -17.496387424697847,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\SFX\\DoubleJump_3.wav",
+      "seconds": 0.3,
+      "peakDbFS": -6.62091888621579,
+      "rmsDbFS": -16.094858767341805,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\SFX\\Dash_3.wav",
+      "seconds": 0.35,
+      "peakDbFS": -3.349821745875273,
+      "rmsDbFS": -18.50600715905466,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\Ambience\\IslandWind.wav",
+      "seconds": 24.0,
+      "peakDbFS": -4.436974992327128,
+      "rmsDbFS": -19.836674851441344,
+      "seamStep": 0.01035508046706532,
+      "loop": true
+    },
+    {
+      "file": "Assets\\Audio\\Ambience\\TreeLeaves.wav",
+      "seconds": 12.0,
+      "peakDbFS": -6.375175252488256,
+      "rmsDbFS": -24.108127178702482,
+      "seamStep": 0.01934845470518582,
+      "loop": true
+    },
+    {
+      "file": "Assets\\Audio\\Ambience\\PortalHum.wav",
+      "seconds": 8.0,
+      "peakDbFS": -8.404328067663796,
+      "rmsDbFS": -17.818582516349185,
+      "seamStep": 0.005120520817356179,
+      "loop": true
+    },
+    {
+      "file": "Assets\\Audio\\Ambience\\Bird_1.wav",
+      "seconds": 1.1,
+      "peakDbFS": -6.935749724493126,
+      "rmsDbFS": -18.086359675911233,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\Ambience\\Bird_2.wav",
+      "seconds": 1.25,
+      "peakDbFS": -6.935749724493126,
+      "rmsDbFS": -17.392665269024896,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\Ambience\\Bird_3.wav",
+      "seconds": 1.4,
+      "peakDbFS": -6.935749724493126,
+      "rmsDbFS": -19.13381749453965,
+      "seamStep": null,
+      "loop": false
+    },
+    {
+      "file": "Assets\\Audio\\Ambience\\Bird_4.wav",
+      "seconds": 1.55,
+      "peakDbFS": -6.935749724493126,
+      "rmsDbFS": -18.324487239726434,
+      "seamStep": null,
+      "loop": false
+    }
+  ]
+}

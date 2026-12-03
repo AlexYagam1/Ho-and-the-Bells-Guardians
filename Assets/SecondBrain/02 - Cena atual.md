@@ -2,6 +2,7 @@
 
 ## Configuração
 
+- Em 02/12/2026, a zona de testes recebeu uma cabine lateral com um gato em circuito e seletor das 40 aparências. As duas cenas jogáveis têm os gatos texturizados, portais com efeitos, skybox e configurações de conforto/mira. Ver [[16 - Apresentação, cabine e configurações]].
 - `Assets/Scenes/BaseIsland.unity` acrescenta a ilha base importada do Blender, vila elevada com seis casas, quatro NPCs e Grande Árvore. Os portais de Base e SampleScene dão acesso ao carrossel de seis destinos; apenas Base e Teste estão liberados. Ver [[14 - Ilha base e portais]].
 - `Void and Life System` acrescenta limite de void Y=-5, retorno seguro, câmera de recuperação, HUD de sete vidas, menu Continuar e mira. Ver [[13 - Void, vidas e mira]].
 - `Assets/Scenes/MainMenu.unity` é a primeira cena habilitada no build; `Assets/Scenes/SampleScene.unity` é a segunda e contém o mapa de testes.

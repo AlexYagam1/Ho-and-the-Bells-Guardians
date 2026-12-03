@@ -17,6 +17,8 @@ namespace HoAndTheBells.NPC
         [SerializeField, Tooltip("Identidade permanente do save. Não altere ao renomear o gato.")]
         private string catId;
         [SerializeField, InspectorName("Nome do gato")] private string displayName;
+        [SerializeField, InspectorName("Paleta do gato")] private CatPalette palette;
+        public CatPalette Palette => palette;
         [SerializeField, InspectorName("Instruções obrigatórias")] private Instruction[] instructions = Array.Empty<Instruction>();
         [SerializeField, InspectorName("Frases aleatórias"), TextArea(2, 5)] private string[] randomLines = Array.Empty<string>();
         public string CatId => catId;

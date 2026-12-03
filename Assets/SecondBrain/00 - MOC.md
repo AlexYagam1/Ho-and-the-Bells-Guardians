@@ -10,11 +10,20 @@
 
 ## Conteúdo do jogo
 
+- [[21 - Campanha e livro]] — campanha linear, Ho e Grão, tutorial, livro com tinta nas páginas, casas adicionais apoiadas no platô, save/checkpoints, ruínas, âncoras, inimigo range e Desfiador com três etapas; 60 verificações focadas aprovadas.
+
+- [[20 - Fase 1 e joias]] — mecanismos de trilho, escadas emergentes, seis inimigos, estilingues livres e progressão persistente por rubi/safira.
+
+- [[19 - Estilingue]] — interação exclusiva da agulha, corda deformável, seleção de destino em setor de 60° e voo de até 40 m; 29 verificações focadas e inspeção visual concluídas.
+- [[18 - Combate e party]] — ataques, mortes próprias de mochila/agulha na equipe e inimigos, grab de 25 m com alcance tracejado, retratos horizontais, recrutamento, arena, barris e corpo em primeira pessoa; ajustes conferidos no Editor.
+- [[17 - Sons e ambientação]] — saltos, salto duplo/dash com variações, vento, pássaros, folhas e portal, mixer, pausa e volumes independentes de Ambiente/Gameplay nas configurações.
+- [[16 - Apresentação, cabine e configurações]] — gatos texturizados no Unity, rigs próprios de mochila e agulha, cabine com circuito e seletor, ambientação, portais, skybox, culling, conforto e mira; Hit integrado ao combate.
+- [[15 - Texturas cartoon dos gatos]] — fontes Blender com UVs corrigidos, cinco paletas com cinzas azulados e pintura simplificada, bigodes uniformes e prévias.
 - [[14 - Ilha base e portais]] — ilha do Blender, casas atualizadas com faces corrigidas, vila no topo com rampa livre, quatro NPCs e portal na cavidade da árvore com seis relíquias/destinos.
 - [[13 - Void, vidas e mira]] — queda por ilha, retorno seguro com piscar translúcido e movimento em terceira pessoa, sete vidas com corações contornados, Continuar e ponto de mira.
 - [[10 - Menu inicial]] — cenário diurno, título Ho & Grão, seleção de modo e entrada no mapa de testes.
 - [[11 - Menu de pausa]] — Esc, retomada, retorno ao spawn e ao menu inicial.
-- [[12 - Personalidade e diálogos dos gatos]] — nomes editáveis, interação por proximidade, câmera de ombro e instruções salvas.
+- [[12 - Personalidade e diálogos dos gatos]] — nomes editáveis, interação pela mira com alcance/obstáculos, câmera de ombro e instruções salvas.
 - [[02 - Cena atual]] — SampleScene e acesso aos distritos de escalada, parkour, escadas e pulo duplo.
 - [[03 - Input e controles]] — mapas, ações e bindings configurados.
 - [[06 - Player e câmera]] — ponto de spawn, câmera em primeira pessoa e validação.
@@ -54,6 +63,22 @@ graph TD
     VOID --> GATOS
     MOC --> CLIMB[ Escalada e estamina ]
     MOC --> GATOS[ Gatos NPCs ]
+    MOC --> TEXTURAS[ Texturas cartoon dos gatos ]
+    MOC --> APRESENTACAO[ Apresentação e configurações ]
+    APRESENTACAO --> TEXTURAS
+    APRESENTACAO --> BASE
+    APRESENTACAO --> PLAYER
+    MOC --> AUDIO[ Sons e ambientação ]
+    MOC --> COMBATE[ Combate e party ]
+    COMBATE --> AUDIO
+    COMBATE --> PLAYER
+    COMBATE --> BASE
+    AUDIO --> PLAYER
+    AUDIO --> PULOS
+    AUDIO --> BASE
+    AUDIO --> PAUSA
+    TEXTURAS --> GATOS
+    TEXTURAS --> DIALOGO
     GATOS --> CENA
     GATOS --> TEC
     MOC --> PULOS[ Pulos e parkour elevado ]

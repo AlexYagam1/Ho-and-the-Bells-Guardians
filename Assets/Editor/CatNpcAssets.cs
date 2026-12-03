@@ -26,7 +26,7 @@ namespace HoAndTheBells.Editor
             var clips = importer.defaultClipAnimations;
             foreach (var clip in clips)
             {
-                clip.loopTime = !clip.name.EndsWith("_Jump") && !clip.name.EndsWith("_DoubleJump");
+                clip.loopTime = clip.name!="Hit" && clip.name!="Die" && !clip.name.EndsWith("_Jump") && !clip.name.EndsWith("_DoubleJump");
                 clip.loopPose = clip.loopTime;
                 clip.lockRootRotation = true;
                 clip.lockRootHeightY = true;
@@ -37,7 +37,7 @@ namespace HoAndTheBells.Editor
             importer.SaveAndReimport();
             var animations = AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<AnimationClip>()
                 .Where(c => !c.name.StartsWith("__preview__")).ToDictionary(c => c.name);
-            string[] sourceNames = {"01_Idle", "02_Walk", "03_Run", "04.0_Jump", "04.1_FallJump", "05.0_DoubleJump", "05.1_FallDoubleJump"};
+            string[] sourceNames = {"01_Idle", "02_Walk", "03_Run", "04.0_Jump", "04.1_FallJump", "05.0_DoubleJump", "05.1_FallDoubleJump", "Hit", "Die"};
             foreach (string name in sourceNames)
                 if (!animations.ContainsKey(name)) throw new InvalidOperationException($"Missing clip {name}.");
 
@@ -48,7 +48,7 @@ namespace HoAndTheBells.Editor
             if (!controller.parameters.Any(p => p.name == "Airborne")) controller.AddParameter("Airborne", AnimatorControllerParameterType.Bool);
             var machine = controller.layers[0].stateMachine;
             foreach (var old in machine.states) machine.RemoveState(old.state);
-            string[] stateNames = {"Idle", "Walk", "Run", "Jump", "FallJump", "DoubleJump", "FallDoubleJump"};
+            string[] stateNames = {"Idle", "Walk", "Run", "Jump", "FallJump", "DoubleJump", "FallDoubleJump", "Hit", "Die"};
             var states = stateNames.Select((n,i) => {var state = machine.AddState(n); state.motion = animations[sourceNames[i]]; return state;}).ToArray();
             var idle = states[0]; var walk = states[1]; var run = states[2];
             machine.defaultState = idle;
@@ -56,6 +56,7 @@ namespace HoAndTheBells.Editor
             Transition(walk, idle, AnimatorConditionMode.Less, 0.08f);
             Transition(walk, run, AnimatorConditionMode.Greater, 1.7f);
             Transition(run, walk, AnimatorConditionMode.Less, 1.6f);
+            var recover=states[7].AddTransition(idle);recover.hasExitTime=true;recover.exitTime=.98f;recover.duration=.06f;recover.hasFixedDuration=true;
             EditorUtility.SetDirty(controller);
             return controller;
         }
@@ -88,15 +89,15 @@ namespace HoAndTheBells.Editor
             foreach (var renderer in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 bool body = renderer.name.StartsWith("G.Calda");
-                bool active = body ? renderer.name == Models[index] : renderer.name.EndsWith(".001") == fat;
+                bool active = body ? renderer.name == Models[index] : renderer.name != "Agulha" && renderer.name.EndsWith(".001") == fat;
                 renderer.gameObject.SetActive(active);
                 renderer.sharedMaterial = body ? fur : renderer.name.StartsWith("Bolsa") ? bag : straps;
-                renderer.updateWhenOffscreen = true;
+                renderer.updateWhenOffscreen = false;
             }
             var animator = model.GetComponent<Animator>() ?? model.AddComponent<Animator>();
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
-            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
             var agent = root.AddComponent<NavMeshAgent>();
             agent.agentTypeID = agentType;
             agent.radius = 0.28f;
@@ -115,6 +116,10 @@ namespace HoAndTheBells.Editor
             root.AddComponent<CatNpcWander>().Configure(animator, model.transform, Array.Empty<Transform>(), Array.Empty<CatStairRoute>(), index);
             string path = "Assets/Prefabs/Cats/" + Models[index] + ".prefab";
             CatDialogueSetup.AttachPersonality(root, index);
+            var appearance=model.AddComponent<CatAppearance>();appearance.model=index;
+            appearance.personality=root.GetComponent<CatDialogueActor>().Personality;
+            string[] paletteIds={"01_Ardosia","03_Laranja","02_Petroleo","04_Branco"};
+            appearance.palette=AssetDatabase.LoadAssetAtPath<CatPalette>("Assets/Settings/CatPalettes/"+paletteIds[index]+".asset");NeedleCatAssets.Configure(appearance);appearance.Apply();
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
             UnityEngine.Object.DestroyImmediate(root);
             return prefab;

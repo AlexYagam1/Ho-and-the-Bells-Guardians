@@ -4,6 +4,8 @@ O visual do jogador também é compartilhado com a recuperação de void e a ent
 
 ## Autoria no Inspector
 
+**Aparência integrada:** `CatPersonality` inclui **Paleta do gato**, com cinco assets de paleta; `CatAppearance` aplica a mudança aos NPCs. Os IDs e textos foram preservados. A cabine também permite alternar formato, cor e equipamento para inspeção. Ver [[15 - Texturas cartoon dos gatos]] e [[16 - Apresentação, cabine e configurações]].
+
 Selecione um NPC em `Cat NPC Demo`. O componente **Cat Dialogue Actor** mostra a referência da personalidade e, abaixo, o editor **Personalidade — nome e falas**. Também é possível abrir os quatro assets em `Assets/Settings/CatPersonalities`.
 
 - **Nome do gato**: nome mostrado na tag e, durante a conversa, num painel no canto superior esquerdo da tela.
@@ -66,7 +68,7 @@ flowchart TD
 - No Unity 6000.6.5f1, os três roteiros passaram. O diálogo foi inspecionado em 1920 × 1080 e 960 × 720; a ponta do balão gera três vértices e o NPC fica voltado para o jogador. Capturas temporárias ficam em `Temp/DialogueValidation`.
 - Retorno ao menu pela pausa foi validado com instrução em andamento: o bloco permaneceu não lido, a cena MainMenu abriu e tempo/áudio foram restaurados.
 - Regressões: 66 verificações de movimento, input por dispositivos virtuais, `ValidateMenu.cs` e `ValidatePause.cs` passaram. A checagem de GUIDs/metas passou em 43 assets alterados. Nenhum build distribuível foi gerado; as verificações foram feitas no Editor.
-- Vozes, escolhas ramificadas, missões reais, mãos de primeira pessoa e gamepad de interação continuam pendentes.
+- Vozes, escolhas ramificadas, missões reais e gamepad de interação continuam pendentes. Corpo e mãos em primeira pessoa estão implementados em [[18 - Combate e party]].
 
 ## Relações
 
@@ -75,3 +77,7 @@ flowchart TD
 - [[06 - Player e câmera]]
 - [[08 - Gatos NPCs]]
 - [[11 - Menu de pausa]]
+
+## Integração da campanha
+
+Veja [[21 - Campanha e livro]] para o fluxo atual de Ho/Grão, livro, tutorial, save de campanha, âncoras, range e chefe. A nota registra a integração posterior e os resultados verificados; detalhes anteriores desta página podem descrever o modo de testes.

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc3c8efb8f208d549bdc7231b9a91927, type: 3}
+  m_Name: MovementSounds
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.Audio.MovementSounds
+  jump:
+  - {fileID: 8300000, guid: cfa5c13b0247ae647b7d90afdd55e306, type: 3}
+  - {fileID: 8300000, guid: 029817e3901c59640ba2b33424d9f44d, type: 3}
+  - {fileID: 8300000, guid: 9883050dfdf295f41a1155ab0d72e939, type: 3}
+  doubleJump:
+  - {fileID: 8300000, guid: 65030f94489572b48b09af1696f8bbef, type: 3}
+  - {fileID: 8300000, guid: d89d69661b72e8348a559d6fc65be442, type: 3}
+  - {fileID: 8300000, guid: e889c3cb6dbe228439c60b87be9cecbe, type: 3}
+  dash:
+  - {fileID: 8300000, guid: e7a24fd63e74eb845b15386c82675fb1, type: 3}
+  - {fileID: 8300000, guid: 80b3340c5dda56d4ab6a49a92d130087, type: 3}
+  - {fileID: 8300000, guid: 661ab2c1f57b06e4ea4a3fd68f235747, type: 3}
+  output: {fileID: 370123429408271441, guid: e0e668b5f42247a41a1ea658da123020, type: 2}

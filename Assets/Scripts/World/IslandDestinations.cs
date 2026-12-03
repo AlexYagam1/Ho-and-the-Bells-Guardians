@@ -11,10 +11,14 @@ namespace HoAndTheBells.World
         {
             public string id, displayName, scenePath;
             public bool unlocked;
+            public string requiredGem;
             [Range(1, 3)] public int relicCubes = 1;
             public Color relicColor = Color.cyan;
             public string lockedMessage = "Relíquia ainda não encontrada";
-            public bool CanTravel => unlocked && !string.IsNullOrEmpty(scenePath) && Application.CanStreamedLevelBeLoaded(scenePath);
+            public bool Visible=>!CampaignStore.Active || (id!="test" && id!="island3");
+            public bool IsUnlocked=>string.IsNullOrEmpty(requiredGem)?unlocked:GemProgress.Has(requiredGem);
+            public string Status=>IsUnlocked && string.IsNullOrEmpty(scenePath)?"Joia obtida · Fase ainda em construção":lockedMessage;
+            public bool CanTravel => IsUnlocked && !string.IsNullOrEmpty(scenePath) && Application.CanStreamedLevelBeLoaded(scenePath);
         }
         public Destination[] destinations = new Destination[0];
     }
@@ -23,6 +27,9 @@ namespace HoAndTheBells.World
     {
         public const string BaseScene = "Assets/Scenes/BaseIsland.unity";
         public const string TestScene = "Assets/Scenes/SampleScene.unity";
+        public const string LevelOneScene = "Assets/Scenes/IslandOne.unity";
+        public const string LevelTwoScene = "Assets/Scenes/IslandTwo.unity";
+        public const string TempleScene = "Assets/Scenes/Temple.unity";
         private static string pendingScene;
         private static int pendingLives = 7;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

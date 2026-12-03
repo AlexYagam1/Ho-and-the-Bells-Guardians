@@ -1,0 +1,32 @@
+[
+  {
+    "equipment": "Mochila",
+    "file": "ProtaCat.fbx",
+    "bones": 23,
+    "actions": [
+      "01_Idle",
+      "02_Walk",
+      "03_Run",
+      "04.0_Jump",
+      "04.1_FallJump",
+      "05.0_DoubleJump",
+      "05.1_FallDoubleJump"
+    ],
+    "uv0": "UVMap"
+  },
+  {
+    "equipment": "Agulha",
+    "file": "ProtaCatNeedle.fbx",
+    "bones": 26,
+    "actions": [
+      "01_Idle",
+      "02_Walk",
+      "03_Run",
+      "04.0_Jump",
+      "04.1_FallJump",
+      "05.0_DoubleJump",
+      "05.1_FallDoubleJump"
+    ],
+    "uv0": "UVMap"
+  }
+]

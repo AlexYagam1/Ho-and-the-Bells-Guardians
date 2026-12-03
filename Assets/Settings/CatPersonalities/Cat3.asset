@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatPersonality
   catId: cat-3
   displayName: Gato de cauda reta
+  palette: {fileID: 11400000, guid: 40b9b3197a4f6ab42a761959c443fc77, type: 2}
   instructions:
   - id: introduction
     initiallyAvailable: 1

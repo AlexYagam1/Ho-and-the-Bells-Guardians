@@ -17,7 +17,7 @@ namespace HoAndTheBells.NPC
         private float returnTime;
         private bool active;
         public bool IsReturning => active && returnTime > 0;
-        public bool VisualVisible => playerVisual != null && playerVisual.activeSelf;
+        public bool VisualVisible => active;
         public GameObject PlayerVisual => playerVisual;
 
         private void Awake()
@@ -40,6 +40,7 @@ namespace HoAndTheBells.NPC
         public void Exit(bool immediately)
         {
             if (!active) return;
+            if (!brain || !dialogueCamera) { Finish(); return; }
             if (immediately)
                 brain.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.Cut, 0);
             dialogueCamera.enabled = false;

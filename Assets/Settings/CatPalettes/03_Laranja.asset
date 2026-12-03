@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa37f375dc5d374fb097d445338437d, type: 3}
+  m_Name: 03_Laranja
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatPalette
+  paletteId: 03_Laranja
+  displayName: Laranja
+  bodies:
+  - {fileID: 2100000, guid: a9294fde073a27249bfb48b8f0d3dd51, type: 2}
+  - {fileID: 2100000, guid: 1c9efe4378c280a408cd2176498692a6, type: 2}
+  - {fileID: 2100000, guid: 199944ca55e8a85498e3b2e0993a54b5, type: 2}
+  - {fileID: 2100000, guid: 9390b0feeee3cdb4395bd1897be491f4, type: 2}
+  backpacks:
+  - {fileID: 2100000, guid: d6bb59d967948bc49acc054ab5d690b2, type: 2}
+  - {fileID: 2100000, guid: 47cbc09a35a961d4d9174975e03ac30b, type: 2}
+  straps:
+  - {fileID: 2100000, guid: ad744c5cb456ca340854f2b64746193a, type: 2}
+  - {fileID: 2100000, guid: 653f740da5b4fde4b97d8a8aaddf9eeb, type: 2}
+  needle: {fileID: 2100000, guid: 41d014e5572ecd74197260674c72c22a, type: 2}

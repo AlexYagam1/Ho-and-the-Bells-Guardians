@@ -24,7 +24,7 @@ namespace HoAndTheBells.UI
         {
             SetPrompt(false); selectionPanel.SetActive(true);
             destinationName.text = destination.displayName;
-            availability.text = currentScene ? "Você está nesta ilha" : destination.CanTravel ? "Destino liberado" : destination.lockedMessage;
+            availability.text = currentScene ? "Você está nesta ilha" : destination.CanTravel ? "Destino liberado" : destination.Status;
             travel.interactable = destination.CanTravel && !currentScene;
             if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null)
                 EventSystem.current.SetSelectedGameObject(next.gameObject);

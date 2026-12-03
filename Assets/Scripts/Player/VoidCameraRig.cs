@@ -36,6 +36,15 @@ namespace HoAndTheBells.Player
         {
             brain = Camera.main.GetComponent<CinemachineBrain>();
             recoveryCamera.enabled = false;
+            CacheRenderers();
+            var appearance=playerVisual.GetComponent<HoAndTheBells.NPC.CatAppearance>();if(appearance)appearance.VisualChanged+=CacheRenderers;
+            tint = new MaterialPropertyBlock();
+            animator = playerVisual.GetComponent<Animator>();
+            motor = GetComponent<AdventurePlayerMotor>();
+            capsule = GetComponent<CharacterController>();
+        }
+        private void CacheRenderers()
+        {
             renderers = playerVisual.GetComponentsInChildren<Renderer>(true);
             originals = new MaterialPropertyBlock[renderers.Length];
             originalMaterials = new Material[renderers.Length][];
@@ -46,10 +55,6 @@ namespace HoAndTheBells.Player
                 renderers[i].GetPropertyBlock(originals[i]);
                 originalMaterials[i] = renderers[i].sharedMaterials;
             }
-            tint = new MaterialPropertyBlock();
-            animator = playerVisual.GetComponent<Animator>();
-            motor = GetComponent<AdventurePlayerMotor>();
-            capsule = GetComponent<CharacterController>();
         }
 
         public void BeginFall(float duration)
@@ -209,6 +214,7 @@ namespace HoAndTheBells.Player
         private void OnDisable() { Cancel(); SetGray(false); }
         private void OnDestroy()
         {
+            if(playerVisual){var appearance=playerVisual.GetComponent<HoAndTheBells.NPC.CatAppearance>();if(appearance)appearance.VisualChanged-=CacheRenderers;}
             foreach (var material in transparentMaterials.Values)
                 if (material != null) Destroy(material);
             transparentMaterials.Clear();

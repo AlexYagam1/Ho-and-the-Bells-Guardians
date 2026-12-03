@@ -1,0 +1,49 @@
+[
+  {
+    "file": "ProtaCat.fbx",
+    "source": "C:\\Users\\alexa\\OneDrive\\Documentos\\1-Projetos Blender\\Projetos-Blender\\Gatos\\ProtaCat_ComMochila.blend",
+    "bones": 23,
+    "actions": [
+      "01_Idle",
+      "02_Walk",
+      "03_Run",
+      "04.0_Jump",
+      "04.1_FallJump",
+      "05.0_DoubleJump",
+      "05.1_FallDoubleJump",
+      "Hit"
+    ],
+    "uv0": "UVMap"
+  },
+  {
+    "file": "ProtaCatNeedle.fbx",
+    "source": "C:\\Users\\alexa\\OneDrive\\Documentos\\1-Projetos Blender\\Projetos-Blender\\Gatos\\ProtaCat_ComAgulha.blend",
+    "bones": 26,
+    "actions": [
+      "01_Idle",
+      "02_Walk",
+      "03_Run",
+      "04.0_Jump",
+      "04.1_FallJump",
+      "05.0_DoubleJump",
+      "05.1_FallDoubleJump",
+      "Hit"
+    ],
+    "uv0": "UVMap"
+  },
+  {
+    "file": "../Combat/Barril.fbx",
+    "source": "Mapa.blend/Barril",
+    "scale": 0.27531956,
+    "size": [
+      0.7225554585456848,
+      0.7225554585456848,
+      0.9772155284881592
+    ],
+    "vertices": 138,
+    "materials": [
+      "Madeira.Itens",
+      "Ferro.Itens"
+    ]
+  }
+]

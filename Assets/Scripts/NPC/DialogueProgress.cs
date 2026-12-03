@@ -41,11 +41,12 @@ namespace HoAndTheBells.NPC
             }
         }
 
-        public bool IsComplete(string catId, string blockId) => Find(catId, blockId)?.completed == true;
+        public bool IsComplete(string catId, string blockId) => HoAndTheBells.World.CampaignStore.Active?HoAndTheBells.World.CampaignStore.HasEvent("dialogue:"+catId+":"+blockId):Find(catId, blockId)?.completed == true;
         public bool IsUnlocked(string catId, string blockId) => Find(catId, blockId)?.unlocked == true;
         public void Unlock(string catId, string blockId) { Get(catId, blockId).unlocked = true; Persist(); }
         public void Complete(string catId, string blockId)
         {
+            if(HoAndTheBells.World.CampaignStore.Active){HoAndTheBells.World.CampaignStore.Mark("dialogue:"+catId+":"+blockId);return;}
             var entry = Get(catId, blockId);
             entry.unlocked = entry.completed = true;
             Persist();
@@ -61,6 +62,7 @@ namespace HoAndTheBells.NPC
         }
         private void Persist()
         {
+            if(HoAndTheBells.World.CampaignStore.Active)return;
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));

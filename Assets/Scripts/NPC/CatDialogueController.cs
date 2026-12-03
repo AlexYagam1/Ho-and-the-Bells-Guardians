@@ -5,7 +5,6 @@ using HoAndTheBells.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-
 namespace HoAndTheBells.NPC
 {
     [DefaultExecutionOrder(-160)]
@@ -31,7 +30,6 @@ namespace HoAndTheBells.NPC
         public bool HasConversation => ActiveActor != null || (cameraRig != null && cameraRig.IsReturning);
         public CatDialogueView View => view;
         public event Action<string, string, bool> DialogueCompleted;
-
         private void Start()
         {
             input = player.GetComponent<AdventurePlayerInput>();
@@ -44,7 +42,7 @@ namespace HoAndTheBells.NPC
         private void Update()
         {
             if (Progress == null) return;
-            if (input.RecoveryActive || input.PortalActive) { view.SetPrompt(null); return; }
+            if (input.CampaignActive || input.RecoveryActive || input.PortalActive) { view.SetPrompt(null); return; }
             bool paused = pause != null && pause.IsPaused;
             view.SetDialoguePaused(paused);
             if (paused || Time.timeScale <= 0) return;
@@ -55,7 +53,8 @@ namespace HoAndTheBells.NPC
                 var facing = Vector3.ProjectOnPlane(ActiveActor.transform.position - player.transform.position, Vector3.up);
                 if (facing.sqrMagnitude > .001f)
                     player.transform.rotation = Quaternion.RotateTowards(player.transform.rotation, Quaternion.LookRotation(facing), 360 * Time.deltaTime);
-                if (Application.isFocused && Keyboard.current?.eKey.wasPressedThisFrame == true) Advance();
+                bool click=Mouse.current?.leftButton.wasPressedThisFrame==true && !PointerOverButton();
+                if (Application.isFocused && (Keyboard.current?.eKey.wasPressedThisFrame == true || click)) Advance();
                 return;
             }
             if (cameraRig.IsReturning) return;
@@ -82,17 +81,8 @@ namespace HoAndTheBells.NPC
         }
         public CatDialogueActor FindTarget()
         {
-            CatDialogueActor best = null;
-            float nearest = interactionDistance;
-            foreach (var cat in cats)
-            {
-                if (cat == null || !cat.CanTalk) continue;
-                float distance = Vector3.Distance(player.transform.position, cat.transform.position);
-                // A head-angle test rejects nearby cats simply because their head is above the camera.
-                if (distance <= nearest && Visible(cat, output.transform.position))
-                { best = cat; nearest = distance; }
-            }
-            return best;
+            var cat=AimQuery.Interaction(output,interactionDistance,player.transform) as CatDialogueActor;
+            return cat && cat.CanTalk?cat:null;
         }
         private bool Visible(CatDialogueActor cat, Vector3 origin)
         {
@@ -101,11 +91,19 @@ namespace HoAndTheBells.NPC
                 if (!hit.transform.IsChildOf(player.transform) && !hit.transform.IsChildOf(cat.transform)) return false;
             return true;
         }
+        private static bool PointerOverButton()
+        {
+            if(!EventSystem.current || Mouse.current==null)return false;
+            var hits=new System.Collections.Generic.List<RaycastResult>();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=Mouse.current.position.ReadValue()},hits);
+            return hits.Any(hit=>hit.gameObject.GetComponentInParent<UnityEngine.UI.Button>());
+        }
         public bool Begin(CatDialogueActor cat)
         {
-            if (input.RecoveryActive || input.PortalActive || HasConversation || cat == null || !cat.CanTalk || !player.IsGrounded || (pause != null && pause.IsPaused)) return false;
+            if (input.CampaignActive || input.RecoveryActive || input.PortalActive || HasConversation || cat == null || !cat.CanTalk || !player.IsGrounded || (pause != null && pause.IsPaused)) return false;
             var data = cat.Personality;
-            block = data.Instructions.FirstOrDefault(b => b != null && !string.IsNullOrEmpty(b.id) &&
+            var reward=cat.GetComponent<RubyNpcReward>();
+            block = reward && reward.Pending?reward.Instruction:data.Instructions.FirstOrDefault(b => b != null && !string.IsNullOrEmpty(b.id) &&
                 (b.initiallyAvailable || Progress.IsUnlocked(data.CatId, b.id)) && !Progress.IsComplete(data.CatId, b.id) &&
                 b.lines.Any(l => !string.IsNullOrWhiteSpace(l)));
             if (block != null) lines = block.lines.Where(l => !string.IsNullOrWhiteSpace(l)).ToArray();

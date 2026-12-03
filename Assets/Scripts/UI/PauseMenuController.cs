@@ -38,6 +38,11 @@ namespace HoAndTheBells.UI
             if (!Application.isFocused || loading) return;
             if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
             {
+                if(HoAndTheBells.World.CampaignBook.Active && HoAndTheBells.World.CampaignBook.Active.TryClose())return;
+                if(SettingsMenu.IsOpen) { SettingsMenu.Active.Close(); return; }
+                if(player.GetComponent<PlayerSlingshotController>()?.TryCancelSelection()==true)return;
+                if(HoAndTheBells.Party.SafeRecruitmentZone.Active){HoAndTheBells.Party.SafeRecruitmentZone.Active.Close();return;}
+                if(HoAndTheBells.NPC.CatShowcase.OpenShowcase) { HoAndTheBells.NPC.CatShowcase.OpenShowcase.Close(); return; }
                 if (IsPaused) Resume();
                 else Pause();
             }
@@ -72,10 +77,12 @@ namespace HoAndTheBells.UI
         public void ReturnToBase()
         {
             if (!IsPaused || loading) return;
+            player.GetComponent<PlayerSlingshotController>()?.Abort();
             FindAnyObjectByType<HoAndTheBells.NPC.CatDialogueController>()?.Abort();
             player.GetComponent<PlayerVoidRecovery>()?.CancelRecovery();
             if (SceneManager.GetActiveScene().path != HoAndTheBells.World.IslandTravel.BaseScene)
             {
+                input.SetSceneTransitionActive();player.GetComponent<CatHealth>().RecoveryProtected=true;
                 RestorePauseState(); input.SetControlEnabled(false);
                 HoAndTheBells.World.IslandTravel.Load(HoAndTheBells.World.IslandTravel.BaseScene, player.GetComponent<CatHealth>().Current);
                 return;
@@ -93,6 +100,7 @@ namespace HoAndTheBells.UI
                 return;
             }
             loading = true;
+            input.SetSceneTransitionActive();
             FindAnyObjectByType<HoAndTheBells.NPC.CatDialogueController>()?.Abort();
             player.GetComponent<PlayerVoidRecovery>()?.CancelRecovery();
             foreach (var button in pausePanel.GetComponentsInChildren<Button>()) button.interactable = false;

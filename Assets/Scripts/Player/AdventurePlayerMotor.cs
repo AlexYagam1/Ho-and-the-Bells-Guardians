@@ -28,6 +28,7 @@ namespace HoAndTheBells.Player
         public bool AirJumpAvailable { get; private set; } = true;
         public bool ExhaustionLocked { get; private set; }
         public event System.Action<MovementState> StateChanged;
+        public event System.Action<HoAndTheBells.Audio.MovementCue> MovementSound;
         private CharacterController controller;
         private AdventurePlayerInput input;
         private PlayerStamina stamina;
@@ -55,7 +56,7 @@ namespace HoAndTheBells.Player
 
         private void Update()
         {
-            if (Time.timeScale > 0f && !input.DialogueActive && !input.RecoverySuspendsMotor && !input.PortalActive)
+            if (Time.timeScale > 0f && !input.CampaignActive && !input.SlingshotActive && !input.SceneTransitionActive && !input.RecruitmentActive && !input.PartySwitchActive && !input.ShowcaseActive && !input.DialogueActive && !input.RecoverySuspendsMotor && !input.PortalActive)
                 Simulate(input.Move, input.Sprint, input.JumpPressed, Time.deltaTime, input.DropPressed, input.HasControl);
         }
 
@@ -90,6 +91,7 @@ namespace HoAndTheBells.Player
                     {
                         verticalSpeed = Mathf.Sqrt(2f * Gravity * JumpHeight);
                         push = away * wallJumpPush; pushTime = pushDuration;
+                        MovementSound?.Invoke(HoAndTheBells.Audio.MovementCue.Jump);
                     }
                     MoveNormally(Vector2.zero, false, deltaTime); return;
                 }
@@ -120,13 +122,15 @@ namespace HoAndTheBells.Player
             if (jumpPressed)
             {
                 if (grounded)
-                { ClearImpulse(); verticalSpeed = Mathf.Sqrt(2f * Gravity * JumpHeight); }
+                { ClearImpulse(); verticalSpeed = Mathf.Sqrt(2f * Gravity * JumpHeight); MovementSound?.Invoke(HoAndTheBells.Audio.MovementCue.Jump); }
                 else if (AirJumpAvailable)
                 {
                     verticalSpeed = Mathf.Sqrt(2f * Gravity * (airSettings ? airSettings.doubleJumpHeight : 0.35f));
                     AirJumpAvailable = false; airImpulse = true; canGrab = false;
                     impulseDirection = Vector3.zero;
                     pushTime = 0f;
+                    MovementSound?.Invoke(HoAndTheBells.Audio.MovementCue.DoubleJump);
+                    MovementSound?.Invoke(HoAndTheBells.Audio.MovementCue.Dash);
                 }
             }
             else if (canGrab)
@@ -263,6 +267,7 @@ namespace HoAndTheBells.Player
             SetState(MovementState.Locomotion);
             stamina.Restore(stamina.Maximum);
             if (TryGetComponent<AdventurePlayerLook>(out var look)) look.ResetLook();
+            if (TryGetComponent<PlayerCameraMotion>(out var motion)) motion.ResetMotion();
             Physics.SyncTransforms();
         }
 
@@ -278,6 +283,14 @@ namespace HoAndTheBells.Player
             ClearImpulse(); AirJumpAvailable = true;
             SetState(MovementState.Locomotion);
         }
+        public MotionSnapshot CaptureMotion()=>new MotionSnapshot {position=transform.position,rotation=transform.rotation,verticalSpeed=verticalSpeed,airJumpAvailable=AirJumpAvailable,airImpulse=airImpulse,impulseDirection=impulseDirection,slideRemaining=slideRemaining};
+        public void RestoreMotion(MotionSnapshot motion)
+        {
+            ResetToPose(motion.position,motion.rotation);verticalSpeed=motion.verticalSpeed;AirJumpAvailable=motion.airJumpAvailable;
+            airImpulse=motion.airImpulse;impulseDirection=motion.impulseDirection;slideRemaining=motion.slideRemaining;
+        }
+        public float ScriptedGravity=>Gravity;
+        public void ClearExternalMotion(){verticalSpeed=pushTime=0;ClearImpulse();SetState(MovementState.Locomotion);}
         private void ClearImpulse() { airImpulse = false; slideRemaining = 0f; impulseDirection = Vector3.zero; }
     }
 }

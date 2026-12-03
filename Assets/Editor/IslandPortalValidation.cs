@@ -84,6 +84,7 @@ namespace HoAndTheBells.Editor
             { IslandTravel.Load(IslandTravel.TestScene); yield return WaitForScene(IslandTravel.TestScene); }
             Bind();
             var destinations = portal.Catalog.destinations;
+            HoAndTheBells.Party.PartySession.HealAll();
             Check(destinations.Length == 6 && destinations.Count(d => d.unlocked) == 2, "Six destinations, only Base and Test unlocked");
             Check(destinations[0].CanTravel && destinations[1].CanTravel, "Both live destinations are available in build");
             Approach(); var before = motor.transform.position;
@@ -108,7 +109,7 @@ namespace HoAndTheBells.Editor
             health.TakeDamage(); Check(health.Current == 6, "Player has six lives before travel");
             Check(portal.Confirm(), "Travel from Test to Base accepted");
             yield return WaitForScene(IslandTravel.BaseScene);
-            Check(health.Current == 7, "Portal arrival restores all seven lives");
+            Check(health.Current == 6, "Portal arrival preserves the controlled cat's six lives");
             var safe = motor.GetComponent<PlayerSafeGround>();
             Check(safe.IsSafe(motor.transform.position,safe.Island), "Base arrival stands on safe ground");
             Check(GameObject.Find("GreatTree") != null && GameObject.Find("Elevated Village").transform.childCount == 18, "Authored tree and six-house village are present");
@@ -128,21 +129,27 @@ namespace HoAndTheBells.Editor
             Check(Vector3.Distance(motor.transform.position,portal.Site.inside.position)<.5f,"Tree opening fits the player capsule");
             Check(portal.Selected==1 && portal.Confirm(),"Base offers return to Test");
             yield return WaitForScene(IslandTravel.TestScene);
-            Check(health.Current==7 && motor.GetComponent<PlayerSafeGround>().Island!=null,"Return to Test arrives with seven lives and island context");
+            Check(health.Current==6 && motor.GetComponent<PlayerSafeGround>().Island!=null,"Return to Test preserves six lives and island context");
             health.TakeDamage();var pause=Object.FindAnyObjectByType<PauseMenuController>();pause.Pause();pause.ReturnToBase();
             yield return WaitForScene(IslandTravel.BaseScene);
-            Check(health.Current==6,"Pause return reaches the real base and preserves lives");
+            Check(health.Current==5,"Pause return reaches the real base and preserves lives");
             var recovery=motor.GetComponent<PlayerVoidRecovery>();
             motor.ResetToPose(new Vector3(160,-33,80),Quaternion.identity);
             yield return Until(()=>recovery.Active);yield return Until(()=>!recovery.Active);
-            Check(health.Current==5,"Base void removes one life after a scene change");
+            Check(health.Current==4,"Base void removes one life after a scene change");
             safe=motor.GetComponent<PlayerSafeGround>();
             Check(safe.IsSafe(motor.transform.position,safe.Island),"Void returns safely on the imported island");
             var actor=Object.FindObjectsByType<CatDialogueActor>().First(c=>c.CanTalk);
             motor.ResetToPose(actor.transform.position+Vector3.right*1.5f+Vector3.up*.3f,Quaternion.identity);
             for(int i=0;i<100;i++)motor.Simulate(Vector2.zero,false,false,1f/60);
             var dialogue=Object.FindAnyObjectByType<CatDialogueController>();
-            Check(dialogue.Begin(actor),"Base NPC dialogue remains available");dialogue.Skip();
+            var originalProgress=dialogue.Progress;
+            try
+            {
+                typeof(CatDialogueController).GetProperty("Progress").SetValue(dialogue,new DialogueProgress("Temp/PresentationValidation/portal-dialogue.json"));
+                Check(dialogue.Begin(actor),"Base NPC dialogue remains available");dialogue.Skip();
+            }
+            finally { typeof(CatDialogueController).GetProperty("Progress").SetValue(dialogue,originalProgress); }
             yield return Until(()=>!dialogue.HasConversation);
             Check(!motor.GetComponent<AdventurePlayerInput>().DialogueActive,"Dialogue returns control after portal travel");
         }

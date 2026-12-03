@@ -14,5 +14,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BaseIsland.unity
     guid: 8f554e6cd0c600740b22066c619b23f0
+  - enabled: 1
+    path: Assets/Scenes/IslandOne.unity
+    guid: 51d921c613372eb4881eb7ad1ee005d2
+  - enabled: 1
+    path: Assets/Scenes/IslandTwo.unity
+    guid: 0775a5226b4ba434f8f3586bfc120f15
+  - enabled: 1
+    path: Assets/Scenes/Temple.unity
+    guid: b6f868fe32442d54a8200b44cc48c5cb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

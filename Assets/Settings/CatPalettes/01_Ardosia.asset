@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa37f375dc5d374fb097d445338437d, type: 3}
+  m_Name: 01_Ardosia
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatPalette
+  paletteId: 01_Ardosia
+  displayName: "Cinza azul-ard\xF3sia"
+  bodies:
+  - {fileID: 2100000, guid: 0d53a8b563b1a1b4a9d5f0b5aa15bfed, type: 2}
+  - {fileID: 2100000, guid: d6595abf39927af47b49df63e148a36b, type: 2}
+  - {fileID: 2100000, guid: 544b26b53787fc34c86d454ba06e4fbb, type: 2}
+  - {fileID: 2100000, guid: 8e625e06a3364b4459bcfcc622debdc9, type: 2}
+  backpacks:
+  - {fileID: 2100000, guid: 4c8f1247c1b1df942989829ea5f060bf, type: 2}
+  - {fileID: 2100000, guid: 0416981c69dbf5949a4985a385278265, type: 2}
+  straps:
+  - {fileID: 2100000, guid: 96a9d508876af5241980c9cbd9c270fe, type: 2}
+  - {fileID: 2100000, guid: 17d1a8e3833bb004d881992a7c01f9c3, type: 2}
+  needle: {fileID: 2100000, guid: 7e7fbc477bac7cf49a33c87ae5f45d6e, type: 2}

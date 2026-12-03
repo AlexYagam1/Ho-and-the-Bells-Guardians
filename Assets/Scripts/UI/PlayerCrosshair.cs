@@ -13,6 +13,9 @@ namespace HoAndTheBells.UI
         [SerializeField] private VoidCameraRig recovery;
         [SerializeField] private bool showCrosshair = true;
         [SerializeField, Min(1)] private float diameter = 5;
+        protected override void OnEnable() { base.OnEnable(); GamePreferences.Changed+=ApplyPreferences; ApplyPreferences(); }
+        protected override void OnDisable() { GamePreferences.Changed-=ApplyPreferences; base.OnDisable(); }
+        private void ApplyPreferences() { color=GamePreferences.Crosshair; SetVerticesDirty(); }
         public void SetAppearance(bool visible, Color tint, float size)
         {
             showCrosshair = visible; color = tint; diameter = Mathf.Max(1, size);

@@ -67,13 +67,13 @@ namespace HoAndTheBells.World
                 }
                 return;
             }
-            bool near = input.HasControl && !input.RecoveryActive && !input.DialogueActive && player.IsGrounded && site.IsNear(player.transform.position);
+            bool near = input.HasControl && !input.RecoveryActive && !input.DialogueActive && player.IsGrounded && site.IsNear(player.transform.position) && AimQuery.IsAimedAt(site,site.interactionDistance+1,player.transform);
             view.SetPrompt(near);
             if (near && Keyboard.current?.eKey.wasPressedThisFrame == true) Begin();
         }
         public bool Begin()
         {
-            if (Active || !player.IsGrounded || input.RecoveryActive || input.DialogueActive || Time.timeScale <= 0 || !site.IsNear(player.transform.position)) return false;
+            if (input.CampaignActive || Active || !player.IsGrounded || input.RecoveryActive || input.DialogueActive || Time.timeScale <= 0 || !site.IsNear(player.transform.position)) return false;
             Active = true; startPose = new Pose(player.transform.position, player.transform.rotation);
             dialogue?.Abort(); input.SetPortalActive(true); view.SetPrompt(false);
             cameraRig.Begin(); StartCoroutine(Enter()); return true;
@@ -94,14 +94,14 @@ namespace HoAndTheBells.World
             cameraRig.ShowSelection();
             yield return new WaitForSeconds(.5f);
             Selecting = true; input.SetPortalActive(true, true);
-            selected = System.Array.FindIndex(catalog.destinations, d => d.unlocked && d.scenePath != SceneManager.GetActiveScene().path);
+            selected = System.Array.FindIndex(catalog.destinations, d => d.Visible && d.IsUnlocked && d.scenePath != SceneManager.GetActiveScene().path);
             if (selected < 0) selected = 0;
             Present();
         }
         public void Select(int direction)
         {
             if (!Selecting || loading) return;
-            selected = (selected + direction + catalog.destinations.Length) % catalog.destinations.Length;
+            for(int i=0;i<catalog.destinations.Length;i++){selected = (selected + direction + catalog.destinations.Length) % catalog.destinations.Length;if(catalog.destinations[selected].Visible)break;}
             Present();
         }
         private void Present()
@@ -121,7 +121,7 @@ namespace HoAndTheBells.World
         private IEnumerator Travel(string path)
         {
             yield return Fade(0, 1);
-            IslandTravel.Load(path);
+            IslandTravel.Load(path,player.GetComponent<CatHealth>().Current);
         }
         private IEnumerator Fade(float from, float to)
         {
