@@ -8,6 +8,7 @@ namespace HoAndTheBells.Player
     public sealed class YarnAnchorFlight : MonoBehaviour
     {
         public bool Active {get;private set;}
+        public event System.Action<YarnAnchor> Landed;
         private SlingshotArc arc;
         private float elapsed,oldStep,cooldown;
         private bool falling;
@@ -50,7 +51,7 @@ namespace HoAndTheBells.Player
             input=GetComponent<AdventurePlayerInput>();anchor=target;elapsed=0;falling=false;velocity=arc.velocity;oldStep=capsule.stepOffset;capsule.stepOffset=0;
             input.SetSlingshotActive(true);motor.ClearExternalMotion();Active=true;
             var visual=new GameObject("Linha de impulso");line=visual.AddComponent<LineRenderer>();line.sharedMaterial=GetComponent<YarnAbility>()?.line?.sharedMaterial;line.startWidth=line.endWidth=.035f;line.positionCount=2;
-            CampaignScene.Instance?.TutorialAction("anchor");return true;
+            return true;
         }
         private void Update()
         {
@@ -64,7 +65,7 @@ namespace HoAndTheBells.Player
                 var goal=falling?transform.position+velocity*dt-Vector3.up*(motor.ScriptedGravity*dt*dt*.5f):arc.Point(Mathf.Min(elapsed,arc.duration));
                 velocity=falling?velocity-Vector3.up*motor.ScriptedGravity*dt:arc.Velocity(elapsed);
                 var flags=capsule.Move(goal-transform.position);
-                if((flags&CollisionFlags.Below)!=0 && velocity.y<=0){Abort();break;}
+                if((flags&CollisionFlags.Below)!=0 && velocity.y<=0){var target=anchor;bool success=Vector3.Distance(transform.position,arc.landing)<1;Abort();if(success)Landed?.Invoke(target);break;}
                 if(Vector3.Distance(goal,transform.position)>.08f || elapsed>=arc.duration){falling=true;velocity=new Vector3(0,Mathf.Min(0,velocity.y),0);}
                 if((flags&CollisionFlags.Above)!=0)velocity.y=Mathf.Min(0,velocity.y);
             }

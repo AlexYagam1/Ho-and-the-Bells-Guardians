@@ -69,3 +69,6 @@ As quatro casas adicionais substituíam a rotação do FBX por uma rotação hor
 Conferência restrita à geometria/apoio, interface e importação; sem repetir as suítes extensas de campanha/modelos.
 
 Conferência final desta correção: dez casas com orientação geométrica vertical, apoio confirmado, base acima do maior ponto de terreno e rampa livre; quatro botões do livro reconhecidos por raycast real da interface. Menu e vila inspecionados visualmente no Unity. Os saves reais mantiveram seus hashes.
+
+## Atualização do tutorial e da vila
+Ver [[22 - Tutorial guiado e colisões]] para o mentor na parte baixa, retomada, nomes e colisões reais das casas. A descrição anterior do treino atrás da colina foi substituída.

@@ -22,10 +22,8 @@ namespace HoAndTheBells.Editor
                 house.transform.position=point;
                 var direction=center-point;direction.y=0;
                 house.transform.Rotate(Vector3.up,Quaternion.LookRotation(direction).eulerAngles.y,Space.World);
-                // The authored house detail is decorative; use one stable collision envelope per building.
-                var bounds=house.GetComponentInChildren<Renderer>().bounds;
-                var blocker=new GameObject("House Collision");blocker.transform.SetParent(village,false);
-                var box=blocker.AddComponent<BoxCollider>();box.center=bounds.center;box.size=bounds.size;
+                BaseIslandImport.MeshColliders(house);
+                var bounds=VillagePlacement.HouseBounds(house);
                 var foundation=GameObject.CreatePrimitive(PrimitiveType.Cube);foundation.name="Stone Foundation "+(i+1);
                 foundation.transform.SetParent(village,false);foundation.transform.position=point+Vector3.down*1.2f;
                 foundation.transform.localScale=new Vector3(bounds.size.x+.2f,2.5f,bounds.size.z+.2f);

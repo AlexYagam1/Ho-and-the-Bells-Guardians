@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Cat0
   m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatPersonality
   catId: cat-0
-  displayName: Gato de cauda fina
+  displayName: Seu Bento
   palette: {fileID: 11400000, guid: d80338f5a5e95be4bafc4627289f0c9d, type: 2}
   instructions:
   - id: introduction

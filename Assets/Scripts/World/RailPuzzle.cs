@@ -17,6 +17,7 @@ namespace HoAndTheBells.World
         public float Distance {get;private set;}
         public float Progress=>travel>0?Distance/travel:1;
         public event Action<RailPuzzle> Solved;
+        public event Action<RailPuzzle,float> Pulled;
         public override CombatFaction Faction=>CombatFaction.Neutral;
         public override bool IsAlive=>!Complete;
         public override bool CanBePulled=>!Complete;
@@ -43,7 +44,9 @@ namespace HoAndTheBells.World
         {
             if(!pulling || Complete)return;
             float forward=Vector3.Dot(destination-handle.position,transform.forward);
+            float before=Distance;
             if(forward>0)Advance(Mathf.Min(pullSpeed*dt,forward));
+            if(Distance>before)Pulled?.Invoke(this,Distance-before);
         }
         public override bool ReceiveHit(AttackImpact impact)
         {
@@ -70,6 +73,10 @@ namespace HoAndTheBells.World
                 if(voice && sounds)voice.PlayOneShot(sounds.pickupClip,.7f);Solved?.Invoke(this);
             }
             return true;
+        }
+        public void ResetForPractice()
+        {
+            Distance=0;Complete=false;pulling=false;lastAttack=0;if(visual)visual.SetPropertyBlock(null);ApplyPose();
         }
         private void ApplyPose(){movingBone.localPosition=restBone+movingBone.parent.InverseTransformVector(transform.forward*Distance);Physics.SyncTransforms();}
         private void LateUpdate()

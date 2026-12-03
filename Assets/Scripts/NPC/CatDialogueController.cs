@@ -102,8 +102,9 @@ namespace HoAndTheBells.NPC
         {
             if (input.CampaignActive || input.RecoveryActive || input.PortalActive || HasConversation || cat == null || !cat.CanTalk || !player.IsGrounded || (pause != null && pause.IsPaused)) return false;
             var data = cat.Personality;
+            var mentor=cat.GetComponent<HoAndTheBells.World.TutorialMentor>();
             var reward=cat.GetComponent<RubyNpcReward>();
-            block = reward && reward.Pending?reward.Instruction:data.Instructions.FirstOrDefault(b => b != null && !string.IsNullOrEmpty(b.id) &&
+            block = mentor?mentor.Instruction:reward && reward.Pending?reward.Instruction:data.Instructions.FirstOrDefault(b => b != null && !string.IsNullOrEmpty(b.id) &&
                 (b.initiallyAvailable || Progress.IsUnlocked(data.CatId, b.id)) && !Progress.IsComplete(data.CatId, b.id) &&
                 b.lines.Any(l => !string.IsNullOrWhiteSpace(l)));
             if (block != null) lines = block.lines.Where(l => !string.IsNullOrWhiteSpace(l)).ToArray();
@@ -122,6 +123,7 @@ namespace HoAndTheBells.NPC
             cat.BeginConversation();
             cameraRig.Begin(player.transform, cat.transform);
             view.ShowLine(data.DisplayName, lines[0]);
+            if(mentor)HoAndTheBells.World.CampaignScene.Instance?.Vocalize();
             EventSystem.current.SetSelectedGameObject(view.SkipButton.gameObject);
             return true;
         }

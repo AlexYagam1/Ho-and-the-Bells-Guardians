@@ -35,10 +35,10 @@ namespace HoAndTheBells.Editor
             var book=Book(root,point+new Vector3(0,0,1),false);book.recruitment=zone;
             var campaign=root.gameObject.AddComponent<CampaignScene>();CampaignAssets.Configure(campaign);campaign.arrival=Object.FindAnyObjectByType<IslandPortalSite>().arrival;
             campaign.stage=Stage(root,point+Vector3.right*5);
-            Tutorial(root,point+Vector3.left*7);
+            GuidedTutorialSetup.Build(root);
             Houses(root);
             // A named resident with editable personality, cloned from an existing villager.
-            var source=Object.FindObjectsByType<CatDialogueActor>().First();var lia=Object.Instantiate(source.gameObject,root);lia.name="Lia";lia.transform.position=BaseIslandSetup.Ground(point.x+5,point.z-5);
+            var source=Object.FindObjectsByType<CatDialogueActor>().First(a=>!a.GetComponent<TutorialMentor>());var lia=Object.Instantiate(source.gameObject,root);lia.name="Lia";lia.transform.position=BaseIslandSetup.Ground(point.x+5,point.z-5);
             var personality=ScriptableObject.CreateInstance<CatPersonality>();string path=CampaignAssets.Root+"/Lia.asset";var existing=AssetDatabase.LoadAssetAtPath<CatPersonality>(path);if(existing){Object.DestroyImmediate(personality);personality=existing;}else AssetDatabase.CreateAsset(personality,path);
             var p=new SerializedObject(personality);p.FindProperty("catId").stringValue="lia";p.FindProperty("displayName").stringValue="Lia";p.FindProperty("palette").objectReferenceValue=AssetDatabase.LoadAssetAtPath<CatPalette>("Assets/Settings/CatPalettes/04_Branco.asset");p.FindProperty("instructions").arraySize=0;p.FindProperty("randomLines").arraySize=1;p.FindProperty("randomLines").GetArrayElementAtIndex(0).stringValue="Ho sempre inventa alguma coisa bonita. Espero que vocês voltem logo!";p.ApplyModifiedPropertiesWithoutUndo();
             var actorData=new SerializedObject(lia.GetComponent<CatDialogueActor>());var personalityField=actorData.FindProperty("personality");if(personalityField!=null){personalityField.objectReferenceValue=personality;actorData.ApplyModifiedPropertiesWithoutUndo();}
@@ -88,15 +88,6 @@ namespace HoAndTheBells.Editor
             }
             var scarf=CampaignAssets.Primitive("Cachecol dourado",PrimitiveType.Cube,root,point+new Vector3(0,.65f,-.5f),new Vector3(1.8f,.06f,.35f),CampaignAssets.Material("GoldenThread",new Color(1,.65f,.08f),true),false);
             root.gameObject.SetActive(false);return root;
-        }
-        private static void Tutorial(Transform parent,Vector3 origin)
-        {
-            origin=BaseIslandSetup.Ground(origin.x,origin.z);
-            CampaignAssets.Label("TRILHA DOS IRMÃOS\nTreine antes de falar com o guardião do rubi",parent,origin+Vector3.up*2.5f,.045f);
-            var dummy=CampaignAssets.Primitive("Boneco de treino",PrimitiveType.Capsule,parent,origin+new Vector3(0,.8f,-3),new Vector3(.65f,.8f,.65f),CampaignAssets.Material("TrainingDummy",new Color(.65f,.38f,.19f)));dummy.AddComponent<TutorialDummy>();
-            LevelOneActors.Puzzle(parent,BaseIslandSetup.Ground(origin.x+4,origin.z-4)+Vector3.up*.09f,"Trilho de treino");
-            var wall=CampaignAssets.Primitive("Painel de escalada",PrimitiveType.Cube,parent,origin+new Vector3(-4,1.5f,-3),new Vector3(4,3,2.5f),CampaignAssets.Material("TrainingWall",new Color(.35f,.43f,.4f)));wall.AddComponent<ClimbableSurface>();
-            Anchor(parent,wall.transform.position+new Vector3(0,.5f,-1.35f),wall.transform.position+new Vector3(0,1.52f,0));
         }
         public static YarnAnchor Anchor(Transform parent,Vector3 point,Vector3 destination)
         {

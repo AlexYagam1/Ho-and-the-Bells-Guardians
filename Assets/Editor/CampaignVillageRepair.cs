@@ -38,8 +38,7 @@ namespace HoAndTheBells.Editor
                         var padded=bounds;padded.Expand(new Vector3(1.2f,0,1.2f));if(placed.Any(b=>Overlap(padded,b)))continue;
                         house.position+=Vector3.up*(high+.03f-bounds.min.y);bounds=VillagePlacement.HouseBounds(house.gameObject);placed.Add(bounds);
                         foreach(var collider in house.GetComponents<Collider>())Object.DestroyImmediate(collider);
-                        var blocker=new GameObject("Colisão da casa "+(i+1));blocker.transform.SetParent(supports,false);
-                        var box=blocker.AddComponent<BoxCollider>();box.center=bounds.center;box.size=bounds.size;
+                        BaseIslandImport.MeshColliders(house.gameObject);
                         float bottom=low-.25f,top=bounds.min.y;
                         CampaignAssets.Primitive("Fundação "+(i+1),PrimitiveType.Cube,supports,new Vector3(bounds.center.x,(bottom+top)*.5f,bounds.center.z),new Vector3(bounds.size.x+.15f,top-bottom,bounds.size.z+.15f),CampaignAssets.Material("VillageFoundation",new Color(.3f,.29f,.23f)));
                         found=true;break;
@@ -59,7 +58,7 @@ namespace HoAndTheBells.Editor
                 {
                     var previous=surface.navMeshData;string path=AssetDatabase.GetAssetPath(previous);surface.collectObjects=Unity.AI.Navigation.CollectObjects.All;surface.BuildNavMesh();
                     var built=surface.navMeshData;
-                    if(previous && !string.IsNullOrEmpty(path)){surface.RemoveData();EditorUtility.CopySerialized(built,previous);surface.navMeshData=previous;surface.AddData();EditorUtility.SetDirty(previous);if(!AssetDatabase.Contains(built))Object.DestroyImmediate(built);}
+                    if(previous && !string.IsNullOrEmpty(path)){surface.RemoveData();EditorUtility.CopySerialized(built,previous);previous.name=System.IO.Path.GetFileNameWithoutExtension(path);surface.navMeshData=previous;surface.AddData();EditorUtility.SetDirty(previous);if(!AssetDatabase.Contains(built))Object.DestroyImmediate(built);}
                     EditorUtility.SetDirty(surface);
                 }
             }

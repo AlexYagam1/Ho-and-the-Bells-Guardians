@@ -10,6 +10,8 @@
 
 ## Conteúdo do jogo
 
+- [[22 - Tutorial guiado e colisões]] — Mestre Linho na parte baixa, reconhecimento por eventos, retomada por estação e colisões reais das dez casas.
+
 - [[21 - Campanha e livro]] — campanha linear, Ho e Grão, tutorial, livro com tinta nas páginas, casas adicionais apoiadas no platô, save/checkpoints, ruínas, âncoras, inimigo range e Desfiador com três etapas; 60 verificações focadas aprovadas.
 
 - [[20 - Fase 1 e joias]] — mecanismos de trilho, escadas emergentes, seis inimigos, estilingues livres e progressão persistente por rubi/safira.

@@ -17,6 +17,7 @@ namespace HoAndTheBells.Party
         public GameObject companionPrefab;
         public CatAppearance appearance;
         public bool Busy=>switching || !initialized || input.CampaignActive || input.SlingshotActive || input.SceneTransitionActive || input.RecruitmentActive || input.PortalActive || input.DialogueActive || input.RecoveryActive || Time.timeScale<=0;
+        public event System.Action<string,string> SwitchCompleted;
         public PartyCharacter ActiveCharacter=>Character(PartySession.ActiveId);
         public IReadOnlyDictionary<string,CompanionFollower> Followers=>followers;
         private readonly Dictionary<string,CompanionFollower> followers=new Dictionary<string,CompanionFollower>();
@@ -82,7 +83,7 @@ namespace HoAndTheBells.Party
             string id=PartySession.Team[slot];
             if(id==PartySession.ActiveId || !PartySession.Member(id).Available || !followers.ContainsKey(id))return false;
             var combat=GetComponent<PlayerCombatController>();if(combat && combat.Busy)return false;
-            StartCoroutine(Switch(id));return true;
+            StartCoroutine(Switch(id,true));return true;
         }
         public bool HandleControlledDefeat()
         {
@@ -93,9 +94,9 @@ namespace HoAndTheBells.Party
             ReconcileFollowers();
             string next=PartySession.Team.FirstOrDefault(id=>id!=PartySession.ActiveId && PartySession.Member(id).Available && followers.ContainsKey(id));
             if(next==null)return false;
-            StartCoroutine(Switch(next));return true;
+            StartCoroutine(Switch(next,false));return true;
         }
-        private IEnumerator Switch(string id)
+        private IEnumerator Switch(string id,bool manual)
         {
             if(!followers.TryGetValue(id,out var chosen) || !chosen)yield break;
             switching=true;input.SetPartySwitchActive(true);
@@ -119,6 +120,7 @@ namespace HoAndTheBells.Party
             }
             GetComponent<PlayerSafeGround>()?.ResetHistory();
             ReconcileFollowers();yield return Fade(1,0);switching=false;input.SetPartySwitchActive(false);
+            if(manual)SwitchCompleted?.Invoke(oldId,id);
         }
         private IEnumerator Fade(float from,float to)
         {

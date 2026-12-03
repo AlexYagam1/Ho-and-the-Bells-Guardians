@@ -46,9 +46,7 @@ namespace HoAndTheBells.Editor
         public static void Arrange(Transform village)
         {
             Undo.RegisterFullObjectHierarchyUndo(village.gameObject,"Move village to hilltop");
-            var collisions = village.GetComponentsInChildren<BoxCollider>().Where(c=>c.name.StartsWith("House Collision"))
-                .OrderBy(c=>c.transform.GetSiblingIndex()).ToArray();
-            if (collisions.Length != 6) throw new InvalidOperationException("Expected six house collision envelopes");
+            foreach(var old in village.Cast<Transform>().Where(t=>t.name.StartsWith("House Collision")).ToArray())UnityEngine.Object.DestroyImmediate(old.gameObject);
             var placed = new List<Bounds>();
             var offsets = (from x in Enumerable.Range(-5,11) from z in Enumerable.Range(-5,11)
                 orderby x*x+z*z select new Vector2(x*2,z*2)).ToArray();
@@ -70,9 +68,7 @@ namespace HoAndTheBells.Editor
                     if (placed.Any(p=>OverlapXZ(separation,p))) continue;
                     house.transform.position += Vector3.up*(high+.03f-bounds.min.y);
                     bounds = HouseBounds(house);
-                    var box = collisions[i]; box.name = "House Collision "+(i+1);
-                    box.transform.SetPositionAndRotation(Vector3.zero,Quaternion.identity); box.transform.localScale=Vector3.one;
-                    box.center=bounds.center;box.size=bounds.size;
+                    BaseIslandImport.MeshColliders(house);
                     var foundation=village.Find("Stone Foundation "+(i+1));
                     float bottom=low-.25f,top=bounds.min.y;
                     foundation.SetPositionAndRotation(new Vector3(bounds.center.x,(bottom+top)*.5f,bounds.center.z),Quaternion.identity);

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Cat2
   m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatPersonality
   catId: cat-2
-  displayName: Gato gordinho
+  displayName: Tobias
   palette: {fileID: 11400000, guid: 0d88c603a5364624396dee96975fbbbe, type: 2}
   instructions:
   - id: introduction

@@ -35,10 +35,7 @@ namespace HoAndTheBells.World
         private AudioSource voice;
         private AudioSource music;
         private int lastLine=-1;
-        private float skipHeld,walked,sprinted,looked;
-        private Vector3 previousPosition;
-        private string previousId;
-        private bool jumped;
+        private float skipHeld;
         private bool pendingSapphire,pendingDeparture;
         private bool skipRequested;
         public void SkipCurrent(){if(Sequencing)skipRequested=true;}
@@ -62,9 +59,6 @@ namespace HoAndTheBells.World
                     party.GetComponent<AdventurePlayerMotor>().ResetToPose(floor.point-Vector3.up*.16f,Quaternion.identity);
                 else if(arrival)party.GetComponent<AdventurePlayerMotor>().ResetToPose(arrival.position,arrival.rotation);
             }
-            previousPosition=party.transform.position;previousId=PartySession.ActiveId;
-            party.GetComponent<AdventurePlayerMotor>().MovementSound+=Movement;
-            party.GetComponent<CatFighter>().HitLanded+=Hit;
             GemProgress.Acquired+=Gem;
             captions=GameUi.Canvas("Narrativa da campanha",165);
             text=GameUi.Label("",captions.transform,new Vector2(.12f,.08f),new Vector2(.88f,.25f),27);text.alignment=TextAnchor.MiddleCenter;text.raycastTarget=false;
@@ -79,12 +73,6 @@ namespace HoAndTheBells.World
             if(ScenePath==IslandTravel.TempleScene && !CampaignStore.HasEvent("boss-defeated"))yield return Play(bossIntro);
             CampaignStore.Checkpoint(ScenePath);
         }
-        private void Movement(HoAndTheBells.Audio.MovementCue cue)
-        {
-            if(cue==HoAndTheBells.Audio.MovementCue.Jump){jumped=true;TutorialAction("jump");}
-            if(cue==HoAndTheBells.Audio.MovementCue.DoubleJump && jumped)TutorialAction("double");
-        }
-        private void Hit(CombatTarget target){if(target is TutorialDummy)TutorialAction("hit");}
         private void Gem(string id)
         {
             if(id=="ruby")pendingDeparture=true;if(id=="sapphire")pendingSapphire=true;
@@ -99,19 +87,8 @@ namespace HoAndTheBells.World
                 if(pendingDeparture){pendingDeparture=false;StartCoroutine(Play(departure));return;}
                 if(pendingSapphire){pendingSapphire=false;StartCoroutine(Play(sapphire));return;}
             }
-            var party=PartyController.Instance;
-            if(ScenePath==IslandTravel.BaseScene && CampaignStore.Data.tutorial<10 && input.HasControl)
-            {
-                var delta=Vector3.Distance(previousPosition,party.transform.position);walked+=delta;if(input.Sprint)sprinted+=delta;looked+=input.Look.magnitude;
-                if(walked>2 && looked>50)TutorialAction("move");if(sprinted>3)TutorialAction("run");
-                if(party.GetComponent<AdventurePlayerMotor>().State==AdventurePlayerMotor.MovementState.Climbing)TutorialAction("climb");
-                if(previousId!=PartySession.ActiveId)TutorialAction("switch");
-                var yarn=party.GetComponent<YarnAbility>();if(yarn && yarn.Pulling && yarn.Target is RailPuzzle)TutorialAction("pull");
-            }
-            previousId=PartySession.ActiveId;previousPosition=party.transform.position;
-            string[] hints={"Olhe com o mouse e ande com WASD","Corra com Shift","Salte com Espaço","Use Espaço de novo no ar: pulo duplo / dash","Salte em direção ao painel e segure W para escalar","Troque entre Ho e Grão com 1 e 2","Clique esquerdo no boneco de treino","Com Ho, carregue o botão direito mirando no prendedor e solte","Com Ho, mire no ponto brilhante, carregue e solte para subir","Procure o livro na bancada e pressione E"};
-            TutorialHint=CampaignStore.Data.tutorial<10?hints[CampaignStore.Data.tutorial]:"";
-            objective.text=CampaignStore.Objective+(TutorialHint.Length>0?"\n"+TutorialHint:"");
+            TutorialHint="";
+            objective.text=ScenePath==IslandTravel.BaseScene && CampaignStore.Data.tutorial<10?"":CampaignStore.Objective;
         }
         private void LateUpdate()
         {
@@ -120,13 +97,7 @@ namespace HoAndTheBells.World
             cinematic.transform.position=stage.TransformPoint(new Vector3(Mathf.Lerp(-3,3,t),2.7f,-6));
             cinematic.transform.LookAt(stage.position+Vector3.up*1.1f);cinematic.PreviousStateIsValid=false;
         }
-        public void TutorialAction(string action)
-        {
-            if(!CampaignStore.Active || ScenePath!=IslandTravel.BaseScene)return;
-            string[] order={"move","run","jump","double","climb","switch","hit","pull","anchor","book"};
-            int index=CampaignStore.Data.tutorial;if(index>=order.Length || order[index]!=action)return;
-            CampaignStore.Data.tutorial++;CampaignStore.Save(false);
-        }
+        public void TutorialAction(string action)=>TutorialMentor.Instance?.Record(action);
         public IEnumerator Play(NarrativeSequence sequence)
         {
             if(!Ready || !sequence || Sequencing || CampaignStore.HasEvent(sequence.id))yield break;
@@ -176,7 +147,7 @@ namespace HoAndTheBells.World
         private void OnDestroy()
         {
             if(Instance==this)Instance=null;GemProgress.Acquired-=Gem;
-            if(input){input.SetCampaignActive(false);var motor=input.GetComponent<AdventurePlayerMotor>();if(motor)motor.MovementSound-=Movement;var fighter=input.GetComponent<CatFighter>();if(fighter)fighter.HitLanded-=Hit;}
+            if(input){input.SetCampaignActive(false);}
             if(captions)Destroy(captions.gameObject);
         }
     }

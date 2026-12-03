@@ -105,3 +105,6 @@ Veja [[20 - Fase 1 e joias]] para a implementação e os resultados focados. A f
 ### Casas adicionais corrigidas
 
 As quatro casas da campanha agora preservam a orientação do FBX e ficam apoiadas no platô com fundações, colisores e navegação atualizados. Veja [[21 - Campanha e livro]] para o procedimento e a correção do menu nas páginas do livro.
+
+## Atualização do tutorial e da vila
+Ver [[22 - Tutorial guiado e colisões]] para o mentor na parte baixa, retomada, nomes e colisões reais das casas. A descrição anterior do treino atrás da colina foi substituída.

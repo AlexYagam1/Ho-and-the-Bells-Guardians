@@ -93,6 +93,7 @@ namespace HoAndTheBells.NPC
 
         private void Update()
         {
+            if(GetComponent<HoAndTheBells.World.TutorialMentor>())return;
             if (dialogue != null && dialogue.IsTalking) return;
             if (air && air.Active) return;
             if (activeParkour && !moving)
