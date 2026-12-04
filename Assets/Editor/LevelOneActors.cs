@@ -56,7 +56,7 @@ namespace HoAndTheBells.Editor
         public static void Gem(Transform parent,Vector3 ground)
         {
             var root=new GameObject("Pedestal da safira");root.transform.SetParent(parent,false);root.transform.position=ground;
-            var baseObject=GameObject.CreatePrimitive(PrimitiveType.Cylinder);baseObject.name="Pedestal";baseObject.transform.SetParent(root.transform,false);baseObject.transform.localPosition=Vector3.up*.2f;baseObject.transform.localScale=new Vector3(1.4f,.2f,1.4f);baseObject.GetComponent<Renderer>().sharedMaterial=LevelOneAssets.Mat("Pedestal",new Color(.48f,.52f,.56f));
+            var baseObject=GameObject.CreatePrimitive(PrimitiveType.Cylinder);baseObject.name="Pedestal";Object.DestroyImmediate(baseObject.GetComponent<Collider>());baseObject.AddComponent<MeshCollider>().sharedMesh=baseObject.GetComponent<MeshFilter>().sharedMesh;baseObject.transform.SetParent(root.transform,false);baseObject.transform.localPosition=Vector3.up*.2f;baseObject.transform.localScale=new Vector3(1.4f,.2f,1.4f);baseObject.GetComponent<Renderer>().sharedMaterial=LevelOneAssets.Mat("Pedestal",new Color(.48f,.52f,.56f));
             var definition=LevelOneAssets.Gem("Sapphire");var visual=Object.Instantiate(definition.model,root.transform);visual.name="Safira";visual.transform.localPosition=Vector3.up*1.25f;
             var glow=visual.AddComponent<Light>();glow.color=definition.color;glow.range=3;glow.intensity=.8f;glow.shadows=LightShadows.None;
             var pickup=root.AddComponent<GemPickup>();pickup.gem=definition;pickup.visual=visual.transform;

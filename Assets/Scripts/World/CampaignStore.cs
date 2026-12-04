@@ -59,7 +59,7 @@ namespace HoAndTheBells.World
         private static SaveData Latest()=>new[]{"campaign-manual.json","campaign-auto.json"}.SelectMany(p=>new[]{Read(Path.Combine(Root,p)),Read(Path.Combine(Root,p+".bak"))}).Where(d=>d!=null).OrderByDescending(d=>d.savedAt).FirstOrDefault();
         public static void EnsureSession()
         {
-            if(Active)return;Data=Latest()??ImportLegacy();Active=true;
+            if(Active)return;Data=Latest()??ImportLegacy();HoAndTheBells.Party.RecruitmentContracts.Migrate(Data);Active=true;
         }
         private static SaveData ImportLegacy()
         {
@@ -74,12 +74,12 @@ namespace HoAndTheBells.World
             catch(Exception e) when(e is IOException || e is ArgumentException || e is UnauthorizedAccessException){LastError=e.Message;}
             return d;
         }
-        public static void NewGame(){Data=new SaveData();Active=true;RestorePending=true;Save(false);Save(true);}
-        public static bool Continue(){var d=Latest();if(d==null && LegacyAvailable())d=ImportLegacy();if(d==null)return false;Data=d;Active=true;RestorePending=true;return true;}
+        public static void NewGame(){Data=new SaveData();HoAndTheBells.Party.RecruitmentContracts.Migrate(Data);Active=true;RestorePending=true;Save(false);Save(true);}
+        public static bool Continue(){var d=Latest();if(d==null && LegacyAvailable())d=ImportLegacy();if(d==null)return false;Data=d;HoAndTheBells.Party.RecruitmentContracts.Migrate(Data);Active=true;RestorePending=true;return true;}
         public static bool HasEvent(string id)=>Active && Data.events.Contains(id);
         public static bool Mark(string id){if(!Active || Data.events.Contains(id))return false;Data.events.Add(id);Changed?.Invoke();return true;}
         public static void Notify()=>Changed?.Invoke();
-        public static string Objective=>!Active?"Abra o livro para começar":Data.finished?"O cachecol perfeito · Explore as ilhas":Data.tutorial<10?"Aprenda com Grão na trilha da vila":!Data.gems.Contains("ruby")?"Converse com o morador que guarda o rubi":!Data.gems.Contains("sapphire")?"Encontre a safira na Ilha dos mecanismos":!Data.gems.Contains("emerald")?"Recupere a esmeralda nas Ruínas dos fios":"Entre no templo e enfrente O Desfiador";
+        public static string Objective=>!Active?"Abra o livro para começar":Data.finished?"O cachecol perfeito · Explore as ilhas":Data.tutorial<10?"Aprenda com Mestre Linho na parte baixa da ilha":!Data.gems.Contains("ruby")?"Converse com Seu Bento sobre o rubi":!Data.gems.Contains("sapphire")?"Encontre a safira na Ilha dos mecanismos":!Data.gems.Contains("emerald")?"Recupere a esmeralda nas Ruínas dos fios":"Entre no templo e enfrente O Desfiador";
         public static bool Save(bool manual)
         {
             if(!Active)return false;

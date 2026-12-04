@@ -105,14 +105,12 @@ namespace HoAndTheBells.Editor
             var party=PresentationSetup.Ensure<PartyController>(player);party.roster=Roster;party.companionPrefab=companion;party.appearance=appearance;
             PresentationSetup.Ensure<PartyTarget>(player);
             var body=PresentationSetup.Ensure<FirstPersonBody>(player);body.appearance=appearance;body.backpackMeshes=BackpackMeshes;body.needleMeshes=NeedleMeshes;
-            var existing=player.GetComponentInChildren<AttackTrailGraphic>(true);
-            if(!existing)
+            foreach(var legacy in player.GetComponentsInChildren<AttackTrailGraphic>(true))Object.DestroyImmediate(legacy.gameObject);
+            if(!yarn.aimLabel)
             {
                 var canvas=GameUi.Canvas("Combat Feedback",45);canvas.transform.SetParent(player.transform,false);
-                var rect=GameUi.Node("Rastro de ataque",canvas.transform,Vector2.zero,Vector2.one);existing=rect.gameObject.AddComponent<AttackTrailGraphic>();existing.raycastTarget=false;
                 yarn.aimLabel=GameUi.Label("",canvas.transform,new Vector2(.32f,.40f),new Vector2(.68f,.46f),22);yarn.aimLabel.alignment=TextAnchor.MiddleCenter;
             }
-            existing.fighter=fighter;
             if(!yarn.line)
             {
                 var line=new GameObject("Linha de lã").AddComponent<LineRenderer>();line.transform.SetParent(player.transform,false);

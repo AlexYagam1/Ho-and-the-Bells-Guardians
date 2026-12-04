@@ -23,7 +23,7 @@ namespace HoAndTheBells.UI
             if (root != null) return;
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             root = GetComponent<RectTransform>();
-            foreach (var actor in FindObjectsByType<CatDialogueActor>()) Register(actor);
+            foreach (var actor in FindObjectsByType<CatDialogueActor>(FindObjectsInactive.Include)) Register(actor);
             speakerBox = Box("Current Speaker", root, new Vector2(420, 58));
             speakerBox.anchorMin = speakerBox.anchorMax = Vector2.up;
             speakerBox.pivot = Vector2.up;

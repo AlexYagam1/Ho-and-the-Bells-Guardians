@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86dc64ed071f8ab44a0d84bddc111745, type: 3}
+  m_Name: Baltazar
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.NPC.CatPersonality
+  catId: baltazar
+  displayName: Baltazar
+  palette: {fileID: 11400000, guid: d80338f5a5e95be4bafc4627289f0c9d, type: 2}
+  instructions:
+  - id: welcome
+    initiallyAvailable: 1
+    lines:
+    - Eu sou Baltazar. Ainda estou me acostumando a ouvir meu nome sem medo na voz dos outros.
+    - "Fazia guizos para reunir os gatos. Quando tentei guardar tudo s\xF3 para mim, esqueci de cuidar de quem estava por perto."
+    - Obrigado por me trazerem de volta. Estas patas grandes ainda podem fazer coisas delicadas.
+  randomLines:
+  - "Estou consertando os guizos da vila. Agora eles v\xE3o chamar para a festa, n\xE3o para a luta."
+  - "Ho me mostrou como deixar o ponto mais leve. N\xE3o \xE9 for\xE7a que mant\xE9m um fio inteiro."
+  - "Gr\xE3o disse que posso ajudar com o cachecol\u2026 desde que eu n\xE3o use a agulha do tamanho da casa."
+  - "Ainda tenho muito a reparar. Mas hoje eu j\xE1 consegui descansar e ouvir meus vizinhos."

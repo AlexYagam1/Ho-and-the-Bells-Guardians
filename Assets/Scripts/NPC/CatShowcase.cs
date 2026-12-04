@@ -50,7 +50,7 @@ namespace HoAndTheBells.NPC
             appearance.palette=palettes[color];appearance.Apply();
             modelLabel.text="Formato: "+new[]{"Cauda fina","Cauda grossa","Gordinho","Cauda reta"}[appearance.model]+"  ›";
             paletteLabel.text="Cor: "+palettes[color].displayName+"  ›";
-            equipmentLabel.text=appearance.needle?"Equipamento: agulha  ›":"Equipamento: mochila  ›";
+            equipmentLabel.text="Tipo: "+HoAndTheBells.Party.PartyCharacter.TypeName(appearance.needle)+"  ›";
         }
         private void Update()
         {

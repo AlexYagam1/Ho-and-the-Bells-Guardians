@@ -42,7 +42,7 @@ namespace HoAndTheBells.Editor
                 site.approach.position-=Vector3.up*footOffset;site.launch.position-=Vector3.up*footOffset;
                 var sign=new GameObject("Instruções do estilingue",typeof(TextMesh));sign.transform.SetParent(area,false);
                 sign.transform.position=site.transform.position+new Vector3(-3.5f,2,-2);
-                var text=sign.GetComponent<TextMesh>();text.text="ESTILINGUE · GATO COM AGULHA\nMire na corda e clique com o botão direito";text.fontSize=42;text.characterSize=.045f;text.anchor=TextAnchor.MiddleCenter;text.color=new Color(.98f,.92f,.72f);
+                var text=sign.GetComponent<TextMesh>();text.text="ESTILINGUE · GATO TRICOTEIRO\nMire na corda e clique com o botão direito";text.fontSize=42;text.characterSize=.045f;text.anchor=TextAnchor.MiddleCenter;text.color=new Color(.98f,.92f,.72f);
                 var island=Object.FindAnyObjectByType<VoidIsland>();var data=new SerializedObject(island);var surfaces=data.FindProperty("surfaces");
                 var keep=Enumerable.Range(0,surfaces.arraySize).Select(i=>surfaces.GetArrayElementAtIndex(i).objectReferenceValue).Where(c=>c).Cast<Collider>().ToList();
                 keep.AddRange(area.GetComponentsInChildren<Collider>().Where(c=>!c.isTrigger));keep=keep.Distinct().ToList();

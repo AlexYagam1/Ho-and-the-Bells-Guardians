@@ -1,0 +1,9 @@
+{
+  "author": "Original synthesis for this project",
+  "source": "Tools/Tribute/create_music.py",
+  "bpm": 64,
+  "durationSeconds": 30.0,
+  "sampleRate": 32000,
+  "peakDbFS": -1.9382002601611268,
+  "rmsDbFS": -13.812695450267816
+}

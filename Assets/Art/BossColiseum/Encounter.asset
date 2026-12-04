@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f4d385bc5d8d3e44b3ef89f9f71ae8a, type: 3}
+  m_Name: Encounter
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.Combat.BossEncounterSettings
+  arenaRadius: 24
+  speed: 3.5
+  needleWindup: 1.5
+  needleLength: 8
+  needleWidth: 3
+  needleRecovery: 1.5
+  roarWindup: 5
+  roarRadius: 11
+  roarRecovery: 2
+  roarDamage: 2
+  summonLimit: 5
+  fuseSeconds: 1.5
+  blastRadius: 7
+  reloadSeconds: 12
+  bombRecovery: 2.5
+  minionDamage: 6

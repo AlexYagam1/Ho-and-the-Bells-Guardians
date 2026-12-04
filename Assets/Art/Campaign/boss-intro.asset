@@ -14,12 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.World.NarrativeSequence
   id: boss-intro
   title: O Desfiador
-  seconds: 30
+  seconds: 32
   lines:
   - speaker: Desfiador
     text: "Tr\xEAs guizos. Nenhum rival. Tudo preso ao meu fio."
-  - speaker: Ho
-    text: "Voc\xEA guardou tudo\u2026 e ficou sem ningu\xE9m."
   - speaker: "Gr\xE3o"
-    text: Ho, conversa depois. Olha o tamanho da agulha!
+    text: "Olha a gaiola no teto\u2026 Tem um barril l\xE1 dentro!"
+  - speaker: Ho
+    text: "As alavancas t\xEAm prendedores. Posso pux\xE1-las com a l\xE3!"
+  - speaker: "Gr\xE3o"
+    text: "Ent\xE3o atra\xEDmos ele para o centro. Cuidado com as marcas vermelhas!"
   timeline: {fileID: 11400000, guid: c60ee2998b533884ba62e44bdb3fddcc, type: 2}

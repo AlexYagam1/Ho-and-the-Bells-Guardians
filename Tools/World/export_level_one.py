@@ -1,5 +1,5 @@
 """Export authored level pieces; create low-poly bonus island/gems without saving Mapa.blend."""
-import bpy,json,sys,math
+import bpy,json,sys,math,bmesh
 from pathlib import Path
 from mathutils import Vector
 
@@ -66,8 +66,18 @@ def island(name,rx,ry,height,center=(0,0,0),n=20):
     for i in range(n):faces.append((2*n+i,2*n+(i+1)%n,3*n));indices.append(1)
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(vertices,[],faces);mesh.materials.append(grass);mesh.materials.append(dirt)
     for p,index in zip(mesh.polygons,indices):p.material_index=index
+    bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()
     obj=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(obj);return obj
-bonus=island('BonusIsland',11,10,12);plateau=island('BonusPlateau',3.5,3,2,(-2,2,2),12)
+bonus=island('BonusIsland',11,10,12)
+# A grounded rock plinth, not a second floating island balanced on its tip.
+n=12;verts=[]
+for z,rx,ry in [(2,3.5,3),(-.2,4,3.5)]:
+    verts.extend((-2+math.cos(i*2*math.pi/n)*rx,2+math.sin(i*2*math.pi/n)*ry,z)for i in range(n))
+faces=[tuple(range(n)),tuple(reversed(range(n,2*n)))];faces.extend((i,(i+1)%n,(i+1)%n+n,i+n)for i in range(n))
+mesh=bpy.data.meshes.new('BonusPlateau');mesh.from_pydata(verts,[],faces);mesh.materials.append(grass);mesh.materials.append(dirt)
+for p in mesh.polygons:p.material_index=0 if p.index==0 else 1
+bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()
+plateau=bpy.data.objects.new('BonusPlateau',mesh);bpy.context.scene.collection.objects.link(plateau)
 export([bonus,plateau],'BonusIsland')
 manifest['assets'].append({'name':'BonusIsland','materials':['BonusGrass','BonusEarth'],'gemLocalUnity':[-2,2,-2]})
 for name,sides,color,elongation in [('Ruby',8,(.9,.035,.12),1),('Sapphire',10,(.04,.25,.95),1),('Emerald',6,(.03,.82,.35),1.3)]:

@@ -120,7 +120,7 @@ namespace HoAndTheBells.Editor
             }
             foreach(var renderer in Object.FindObjectsByType<MeshRenderer>())
             {
-                if(renderer.GetComponentInParent<HoAndTheBells.World.CampaignPropMotion>() || renderer.GetComponentInParent<HoAndTheBells.World.CampaignBook>() || renderer.GetComponentInParent<HoAndTheBells.Combat.DesfiadorBoss>() || renderer.GetComponentInParent<HoAndTheBells.World.RaisingPuzzleStairs>() || renderer.GetComponentInParent<HoAndTheBells.World.GemPickup>() || renderer.GetComponentInParent<HoAndTheBells.World.GemPortalRelic>())
+                if(renderer.GetComponentInParent<HoAndTheBells.Combat.BossMovingPart>() || renderer.GetComponentInParent<HoAndTheBells.Combat.BossBombDispenser>() || renderer.GetComponentInParent<HoAndTheBells.World.CampaignPropMotion>() || renderer.GetComponentInParent<HoAndTheBells.World.CampaignBook>() || renderer.GetComponentInParent<HoAndTheBells.Combat.DesfiadorBoss>() || renderer.GetComponentInParent<HoAndTheBells.World.RaisingPuzzleStairs>() || renderer.GetComponentInParent<HoAndTheBells.World.GemPickup>() || renderer.GetComponentInParent<HoAndTheBells.World.GemPortalRelic>())
                 {GameObjectUtility.SetStaticEditorFlags(renderer.gameObject,GameObjectUtility.GetStaticEditorFlags(renderer.gameObject)&~(StaticEditorFlags.OccluderStatic|StaticEditorFlags.OccludeeStatic));continue;}
                 var sling=renderer.GetComponentInParent<HoAndTheBells.World.SlingshotSite>();
                 if(sling && sling.rope && renderer.gameObject==sling.rope.gameObject)

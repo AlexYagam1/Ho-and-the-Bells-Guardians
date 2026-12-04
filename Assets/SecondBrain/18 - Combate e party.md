@@ -101,3 +101,14 @@ Veja [[20 - Fase 1 e joias]] para a implementação e os resultados focados. A f
 ## Integração da campanha
 
 Veja [[21 - Campanha e livro]] para o fluxo atual de Ho/Grão, livro, tutorial, save de campanha, âncoras, range e chefe. A nota registra a integração posterior e os resultados verificados; detalhes anteriores desta página podem descrever o modo de testes.
+
+## Mercador e correção do arraste
+Ver [[24 - Mercador e contratos]]: representação única de arraste, contratos permanentes para seis gatos, Tobias como mercador e barris nas três fases.
+
+## Impactos e travessia atualizados
+Ver [[25 - Impactos e subida vertical]]. Os tipos exibidos agora são tricoteiro/utilitário. Barris admitem críticos; as âncoras passaram a exigir círculo amarelo e transporte vertical; Ruínas e sequências narrativas foram revisadas.
+
+
+## Atualização do Desfiador
+
+A luta anterior do templo foi substituída pelo [[26 - Coliseu e batalha dos três guizos|coliseu dos três guizos]]: dano exclusivo por bombas, sem puxada do chefe e sem argola. A nova arena substitui também as quatro âncoras antigas do templo. Dano de área da party agora aceita dois corações como um único impacto, com resolução coletiva antes da troca de controle.

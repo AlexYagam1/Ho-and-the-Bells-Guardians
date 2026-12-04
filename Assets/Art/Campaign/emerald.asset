@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fded1c8d426cef541bb6b63dc09ae2bf, type: 3}
+  m_Name: emerald
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.World.NarrativeSequence
+  id: emerald
+  title: "O \xFAltimo fio"
+  seconds: 18
+  lines:
+  - speaker: Ho
+    text: "A esmeralda\u2026 O \xFAltimo fio do caminho."
+  - speaker: "Gr\xE3o"
+    text: "Ent\xE3o chegamos juntos at\xE9 aqui. Vamos terminar juntos."
+  - speaker: Ho
+    text: "O templo dos guizos est\xE1 esperando."
+  timeline: {fileID: 11400000, guid: b13d15ae819612b4c9b63f81e855f36b, type: 2}

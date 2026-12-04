@@ -18,3 +18,4 @@ MonoBehaviour:
   palette: {fileID: 11400000, guid: 0d88c603a5364624396dee96975fbbbe, type: 2}
   needle: 1
   portrait: {fileID: -6778912789859462150, guid: 62c7699bb917b8746b9a3965f2640d8f, type: 3}
+  contractPrice: 0

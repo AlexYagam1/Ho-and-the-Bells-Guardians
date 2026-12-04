@@ -110,8 +110,8 @@ namespace HoAndTheBells.Combat
             if(!aimLabel)return;aimLabel.gameObject.SetActive(true);
             aimLabel.color=Ready?new Color(.5f,1,.65f):new Color(1,.85f,.4f);
             string range="Alcance: "+AvailableRange.ToString("0.0")+" / "+settings.yarnMaxRange.ToString("0")+" m";
-            aimLabel.text=Target?(Ready?(Target is HoAndTheBells.World.YarnAnchor?"Solte para se impulsionar":"Solte para puxar"):"Alvo fora do alcance carregado")+" · "+range:
-                range+" · Mire em um inimigo ou prendedor";
+            aimLabel.text=Target?(Ready?(Target is HoAndTheBells.World.YarnAnchor?"Solte para subir pelo brilho":"Solte para puxar"):"Alvo fora do alcance carregado")+" · "+range:
+                range+" · Mire em inimigo ou prendedor; para o brilho, entre no círculo amarelo";
         }
         private void CancelCharge()
         {GetComponent<HoAndTheBells.Player.YarnAnchorFlight>()?.HidePreview();Charging=false;heldTime=chargeTime=0;if(!Pulling)Target=null;Focus(0);if(aimLabel)aimLabel.gameObject.SetActive(false);}

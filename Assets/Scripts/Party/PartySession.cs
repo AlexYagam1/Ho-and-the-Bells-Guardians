@@ -62,7 +62,7 @@ namespace HoAndTheBells.Party
         public static bool SetTeam(IEnumerable<string> team)
         {
             var ids=team?.ToArray();
-            if(ids==null || ids.Length<2 || ids.Length>4 || ids.Distinct().Count()!=ids.Length || ids.Any(id=>!roster.Contains(id)))return false;
+            if(ids==null || ids.Length<2 || ids.Length>4 || ids.Distinct().Count()!=ids.Length || ids.Any(id=>!roster.Contains(id) || !RecruitmentContracts.IsUnlocked(id)))return false;
             if(HoAndTheBells.World.CampaignStore.Active && (!ids.Contains("ho") || !ids.Contains("grao")))return false;
             profile.team=ids;if(!ids.Contains(ActiveId))ActiveId=ids[0];Save();Changed?.Invoke();return true;
         }
@@ -104,8 +104,9 @@ namespace HoAndTheBells.Party
             foreach(string id in Team){var member=Member(id);member.lives=7;member.unavailable=0;member.bankedHearts=0;}
             Changed?.Invoke();
         }
-        public static void AddCoin()
-        {if(profile==null)return;profile.coins=Math.Min(int.MaxValue-1,profile.coins)+1;Save();Changed?.Invoke();}
+        public static void AddCoin()=>AddCoins(1);
+        public static void AddCoins(int amount){if(profile==null || amount<=0)return;profile.coins=(int)Math.Min(int.MaxValue,(long)profile.coins+amount);Save();Changed?.Invoke();}
+        public static bool TrySpendCoins(int amount){if(profile==null || amount<0 || profile.coins<amount)return false;profile.coins-=amount;Save();Changed?.Invoke();return true;}
         public static void Save()
         {
             if(HoAndTheBells.World.CampaignStore.Active && profile!=null){HoAndTheBells.World.CampaignStore.Data.team=profile.team;HoAndTheBells.World.CampaignStore.Data.coins=profile.coins;return;}

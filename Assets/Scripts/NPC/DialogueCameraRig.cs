@@ -66,10 +66,12 @@ namespace HoAndTheBells.NPC
         }
         private void PositionCamera()
         {
-            var focus = (player.position + npc.position) * .5f + Vector3.up * 1.05f;
+            var actor=npc.GetComponent<CatDialogueActor>();
+            float extra=actor?Mathf.Max(0,actor.HeadPosition.y-npc.position.y-1.5f):0;
+            var focus = (player.position + npc.position) * .5f + Vector3.up * (1.05f+extra*.55f);
             var direction = Vector3.ProjectOnPlane(npc.position - player.position, Vector3.up).normalized;
             if (direction.sqrMagnitude < .1f) direction = player.forward;
-            var desired = player.position + Quaternion.LookRotation(direction) * shoulderOffset;
+            var desired = player.position + Quaternion.LookRotation(direction) * (shoulderOffset+new Vector3(0,extra*.4f,-extra*.7f));
             var delta = desired - focus;
             float distance = delta.magnitude;
             foreach (var hit in Physics.SphereCastAll(focus, .18f, delta.normalized, distance,

@@ -13,6 +13,8 @@ namespace HoAndTheBells.Player
     [DefaultExecutionOrder(-180)]
     public sealed class PlayerSlingshotController : MonoBehaviour
     {
+        public event System.Action<SlingshotSite> Landed;
+        private SlingshotSite landedSite;
         public enum Stage {Idle,Preparing,Selecting,Flying,Falling,Returning}
         public Stage Phase {get;private set;}
         public bool Active=>Phase!=Stage.Idle;
@@ -43,6 +45,7 @@ namespace HoAndTheBells.Player
         {
             input=GetComponent<AdventurePlayerInput>();motor=GetComponent<AdventurePlayerMotor>();capsule=GetComponent<CharacterController>();
             fighter=GetComponent<CatFighter>();health=GetComponent<CatHealth>();party=GetComponent<PartyController>();
+            if(!GetComponent<FlightYarnTrail>())gameObject.AddComponent<FlightYarnTrail>();
             tip=gameObject.AddComponent<NeedleTipAnchor>();tip.Configure(party.appearance);
             cameraRig=gameObject.AddComponent<SlingshotCameraRig>();
             var root=new GameObject("Guias do estilingue");guides=root.AddComponent<SlingshotGuides>();root.SetActive(false);
@@ -135,13 +138,13 @@ namespace HoAndTheBells.Player
                 }
                 else {destination=before+flightVelocity*step-Vector3.up*(motor.ScriptedGravity*step*step*.5f);flightVelocity-=Vector3.up*(motor.ScriptedGravity*step);}
                 var flags=capsule.Move(destination-before);
-                if((flags&CollisionFlags.Below)!=0 && flightVelocity.y<=0){BeginReturn();break;}
+                if((flags&CollisionFlags.Below)!=0 && flightVelocity.y<=0){if(Phase==Stage.Flying && Vector3.Distance(transform.position,Preview.landing)<1.5f)landedSite=Site;BeginReturn();break;}
                 if(Phase==Stage.Flying && ((transform.position-destination).sqrMagnitude>.0064f || flightTime>=Preview.duration))
                 {SetPhase(Stage.Falling);flightVelocity=new Vector3(0,Mathf.Min(0,flightVelocity.y),0);}
                 if((flags&CollisionFlags.Above)!=0)flightVelocity.y=Mathf.Min(0,flightVelocity.y);
                 if((flags&CollisionFlags.Sides)!=0)flightVelocity=new Vector3(0,flightVelocity.y,0);
             }
-            if(Phase==Stage.Flying || Phase==Stage.Falling)Animate(flightVelocity.y>0?"Jump":"FallJump");
+            if(Phase==Stage.Flying || Phase==Stage.Falling)Animate(flightVelocity.y>0?"Jump":"FallDoubleJump");
             var island=GetComponent<PlayerSafeGround>()?.Island;
             if(island && transform.position.y<island.VoidHeight)Abort();
         }
@@ -163,11 +166,11 @@ namespace HoAndTheBells.Player
             foreach(var follower in party.Followers.Values)
                 if(follower && Vector3.Distance(follower.transform.position,transform.position)>7 && PartyController.TryPlaceNear(transform.position,out var safe))
                     follower.RestoreMotion(new MotionSnapshot {position=safe,rotation=transform.rotation,verticalSpeed=-2,airJumpAvailable=true});
-            cameraRig.Finish();capsule.stepOffset=stepOffset;IgnoreCompanions(false);motor.ClearExternalMotion();input.SetSlingshotActive(false);Site=null;SetPhase(Stage.Idle);
+            cameraRig.Finish();capsule.stepOffset=stepOffset;IgnoreCompanions(false);motor.ClearExternalMotion();input.SetSlingshotActive(false);Site=null;SetPhase(Stage.Idle);if(landedSite){var completed=landedSite;landedSite=null;Landed?.Invoke(completed);}
         }
         public void Abort()
         {
-            if(!Active)return;
+            landedSite=null;if(!Active)return;
             if(Site)Site.Release();if(guides)guides.Hide();if(label)label.text="";
             if(cameraRig)cameraRig.Finish();capsule.stepOffset=stepOffset;IgnoreCompanions(false);motor.ClearExternalMotion();
             input.SetSlingshotActive(false);Site=null;SetPhase(Stage.Idle);

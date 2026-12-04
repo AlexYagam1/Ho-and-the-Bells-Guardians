@@ -48,12 +48,20 @@ namespace HoAndTheBells.Party
             {if(flying)Fly(Time.deltaTime);else Stop();lastProgress=Time.time;return;}
             if(controller.Busy){Stop();return;}
             if(flying){Fly(Time.deltaTime);return;}
+            var boss=FindAnyObjectByType<DesfiadorBoss>();
+            if(boss && boss.Threatens(transform.position))
+            {
+                fighter.Cancel();lastProgress=Time.time;
+                if(agent.enabled && agent.isOnNavMesh && boss.TryEscape(transform.position,out var escape))
+                {agent.isStopped=false;agent.speed=ForwardSpeed;agent.SetDestination(escape);Animate(agent.velocity.magnitude,false);}
+                return;
+            }
             float separation=Vector3.Distance(transform.position,controller.transform.position);
             if((separation>25 || Time.time-lastProgress>4) && PartyController.TryPlaceNear(controller.transform.position,out var safe))
             {Teleport(safe);return;}
             if((transform.position-lastPosition).sqrMagnitude>.04f){lastPosition=transform.position;lastProgress=Time.time;}
-            var victim=CombatTarget.All.Where(t=>t && t.IsAlive && t.Faction==CombatFaction.Enemy &&
-                Vector3.Distance(t.transform.position,transform.position)<7 && Vector3.Distance(t.transform.position,controller.transform.position)<10)
+            var victim=CombatTarget.All.Where(t=>t && t.IsAlive && t.ReceivesBasicDamage && t.Faction==CombatFaction.Enemy &&
+                Vector3.Distance(t.transform.position,transform.position)<7 && Vector3.Distance(t.transform.position,controller.transform.position)<10 && (!boss || !boss.Threatens(t.transform.position)))
                 .OrderBy(t=>(t.transform.position-transform.position).sqrMagnitude).FirstOrDefault();
             if(PartyController.SafeAt(transform.position))victim=null;
             Vector3 destination;
@@ -69,6 +77,8 @@ namespace HoAndTheBells.Party
             {
                 int index=System.Array.IndexOf(PartySession.Team,character.id);
                 destination=controller.transform.TransformPoint(new Vector3(index%2==0?-2:2,0,-2.5f-index*.25f));
+                if(boss && boss.Threatens(destination))
+                {if(boss.TryEscape(destination,out var outside))destination=outside;else{Stop();lastProgress=Time.time;return;}}
                 if(separation<4 && Vector3.Distance(transform.position,destination)<1.5f){Stop();lastProgress=Time.time;return;}
             }
             if(!agent.enabled || !agent.isOnNavMesh)

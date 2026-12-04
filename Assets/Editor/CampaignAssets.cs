@@ -45,9 +45,9 @@ namespace HoAndTheBells.Editor
             Sequence("opening","O presente",40,new[]{"Ho|Queria dar à Lia uma coisa que durasse mais que um buquê.","Grão|Você já desmanchou esse cachecol três vezes.","Ho|Então ele já tem bastante história.","Morador|Seu antepassado deixou um novelo dourado. Mas o templo só desperta ao ouvir os três guizos."});
             Sequence("departure","O fio da aventura",20,new[]{"Grão|Primeiro aprendemos a voltar inteiros. Depois viramos lenda.","Ho|Combinado. Você abre caminho, eu seguro a ponta.","Morador|O rubi abrirá a primeira ilha. Os mecanismos respondem à lã e à força. Procurem a safira!"});
             Sequence("sapphire","A safira e a ameaça",20,new[]{"Ho|Um caminho escondido atrás de outro…","Grão|E marcas de lã negra. Alguém chegou antes.","Ho|Vamos voltar à vila. Precisamos saber quem deixou isso aqui."});
-            Sequence("boss-intro","O Desfiador",30,new[]{"Desfiador|Três guizos. Nenhum rival. Tudo preso ao meu fio.","Ho|Você guardou tudo… e ficou sem ninguém.","Grão|Ho, conversa depois. Olha o tamanho da agulha!"});
+            Sequence("boss-intro","O Desfiador",32,new[]{"Desfiador|Três guizos. Nenhum rival. Tudo preso ao meu fio.","Grão|Olha a gaiola no teto… Tem um barril lá dentro!","Ho|As alavancas têm prendedores. Posso puxá-las com a lã!","Grão|Então atraímos ele para o centro. Cuidado com as marcas vermelhas!"});
             Sequence("temple-victory","O novelo dourado",16,new[]{"Desfiador|Eu… ainda consigo ouvir os guizos. Há quanto tempo não descansava?","Ho|Os fios escuros se foram. Você está livre.","Grão|Os três guizos abriram o templo!","Ho|O novelo dourado… Vamos levá-lo para casa."});
-            Sequence("ending","O cachecol perfeito",60,new[]{"Desfiador|Eu… ainda consigo ouvir os guizos. Há quanto tempo não descansava?","Ho|Venha ouvir a vila com a gente.","Grão|Três guizos. Uma porta. Vamos buscar esse novelo!","Ho|Pensei que o fio perfeito faria o presente perfeito.","Lia|Você voltou com uma história. E trouxe todo mundo com você.","Grão|Ótimo. Agora alguém me ensina a tricotar sem furar o sofá?","Ho|Este cachecol tem um pedaço de cada um de nós.","Todos|Ho & Grão e os Guardiões dos Guizos · Obrigado por jogar!"});
+            BaltazarSetup.Definitions();
             Portraits();AssetDatabase.SaveAssets();
         }
         public static void Portraits()
@@ -76,7 +76,7 @@ namespace HoAndTheBells.Editor
             }
             EditorUtility.SetDirty(c);
         }
-        private static void Sequence(string id,string title,float seconds,string[] lines)
+        public static void Sequence(string id,string title,float seconds,string[] lines)
         {
             var sequence=Asset<NarrativeSequence>(id+".asset");if(!sequence){sequence=ScriptableObject.CreateInstance<NarrativeSequence>();AssetDatabase.CreateAsset(sequence,Root+"/"+id+".asset");}
             sequence.id=id;sequence.title=title;sequence.seconds=seconds;sequence.lines=lines.Select(l=>{var a=l.Split('|');return new NarrativeSequence.Line{speaker=a[0],text=a[1]};}).ToArray();
@@ -89,8 +89,8 @@ namespace HoAndTheBells.Editor
         public static PartyCharacter[] Roster()=>new[]{Asset<PartyCharacter>("grao.asset"),Asset<PartyCharacter>("ho.asset")}.Concat(AssetDatabase.FindAssets("t:PartyCharacter",new[]{"Assets/Settings/PartyCharacters"}).Select(g=>AssetDatabase.LoadAssetAtPath<PartyCharacter>(AssetDatabase.GUIDToAssetPath(g)))).ToArray();
         public static void Configure(CampaignScene c)
         {
-            c.opening=Asset<NarrativeSequence>("opening.asset");c.departure=Asset<NarrativeSequence>("departure.asset");c.sapphire=Asset<NarrativeSequence>("sapphire.asset");c.bossIntro=Asset<NarrativeSequence>("boss-intro.asset");c.ending=Asset<NarrativeSequence>("ending.asset");
-            c.templeVictory=Asset<NarrativeSequence>("temple-victory.asset");
+            c.opening=Asset<NarrativeSequence>("opening.asset");c.departure=Asset<NarrativeSequence>("departure.asset");c.sapphire=Asset<NarrativeSequence>("sapphire.asset");c.emerald=Asset<NarrativeSequence>("emerald.asset");c.bossIntro=Asset<NarrativeSequence>("boss-intro.asset");c.ending=Asset<NarrativeSequence>("ending.asset");
+            c.templeVictory=Asset<NarrativeSequence>("temple-victory.asset");c.redeemedBoss=BaltazarSetup.Identity;
             c.voices=Enumerable.Range(0,6).Select(i=>Asset<AudioClip>("Meow"+i+".wav")).ToArray();c.gameplay=AssetDatabase.LoadAssetAtPath<CombatSettings>("Assets/Art/Combat/CombatSettings.asset").audioOutput;
             c.calmMusic=Asset<AudioClip>("Calm.wav");c.bossMusic=Asset<AudioClip>("Tension.wav");c.finalMusic=Asset<AudioClip>("Finale.wav");
             c.ambience=AssetDatabase.LoadAssetAtPath<UnityEngine.Audio.AudioMixer>("Assets/Audio/IslandAudio.mixer").FindMatchingGroups("Ambience").FirstOrDefault();

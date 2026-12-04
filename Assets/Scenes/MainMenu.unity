@@ -338,7 +338,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &41001770
 Transform:
   m_ObjectHideFlags: 0
@@ -2629,6 +2629,7 @@ GameObject:
   - component: {fileID: 859687444}
   - component: {fileID: 859687446}
   - component: {fileID: 859687445}
+  - component: {fileID: 859687447}
   m_Layer: 0
   m_Name: Livro de aventuras
   m_TagString: Untagged
@@ -2646,7 +2647,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 442950458}
@@ -2672,6 +2673,7 @@ MonoBehaviour:
   view: {fileID: 1264244215}
   recruitment: {fileID: 0}
   canvas: {fileID: 0}
+  creditsDefinition: {fileID: 11400000, guid: 0d82bb75e5d2a8043b791a8329864ec4, type: 2}
 --- !u!65 &859687446
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2693,6 +2695,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.8, y: 2.2350965, z: 1.1}
   m_Center: {x: 0, y: 1.1175482, z: 0}
+--- !u!114 &859687447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859687443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57a3aa8892829c947943c02a728aa0fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoAndTheBells.World.PolishMarker
 --- !u!1 &880371264
 GameObject:
   m_ObjectHideFlags: 0
@@ -3780,9 +3794,11 @@ MonoBehaviour:
   opening: {fileID: 0}
   departure: {fileID: 0}
   sapphire: {fileID: 0}
+  emerald: {fileID: 0}
   bossIntro: {fileID: 0}
   templeVictory: {fileID: 0}
   ending: {fileID: 0}
+  redeemedBoss: {fileID: 0}
   voices: []
   gameplay: {fileID: 0}
   calmMusic: {fileID: 0}

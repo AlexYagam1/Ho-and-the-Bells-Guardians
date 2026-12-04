@@ -61,3 +61,8 @@ Diálogo e seleção do portal reduzem as camadas ambientais gradualmente a 45% 
 ## Integração da campanha
 
 Veja [[21 - Campanha e livro]] para o fluxo atual de Ho/Grão, livro, tutorial, save de campanha, âncoras, range e chefe. A nota registra a integração posterior e os resultados verificados; detalhes anteriores desta página podem descrever o modo de testes.
+
+
+## Créditos de homenagem
+
+O livro inicial inclui a opção Créditos. Ver [[28 - Créditos e homenagem a Ho e Granulado]] para depoimento, fotografias, melodia no grupo Ambiente, controles e tempos. A homenagem não altera o progresso da campanha.

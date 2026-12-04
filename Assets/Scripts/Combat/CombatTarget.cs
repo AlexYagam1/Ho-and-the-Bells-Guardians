@@ -19,6 +19,7 @@ namespace HoAndTheBells.Combat
         public abstract CombatFaction Faction {get;}
         public abstract bool IsAlive {get;}
         public virtual Vector3 AimPoint=>transform.position+Vector3.up*.8f;
+        public virtual bool ReceivesBasicDamage=>true;
         public abstract bool ReceiveHit(AttackImpact impact);
         public virtual bool CanBePulled=>false;
         public virtual bool CanStartPull(Transform source)=>CanBePulled;

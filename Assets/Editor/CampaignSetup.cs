@@ -44,7 +44,7 @@ namespace HoAndTheBells.Editor
             var actorData=new SerializedObject(lia.GetComponent<CatDialogueActor>());var personalityField=actorData.FindProperty("personality");if(personalityField!=null){personalityField.objectReferenceValue=personality;actorData.ApplyModifiedPropertiesWithoutUndo();}
             var reward=lia.GetComponent<RubyNpcReward>();if(reward)Object.DestroyImmediate(reward);
             var appearance=lia.GetComponentInChildren<CatAppearance>();if(appearance){appearance.personality=personality;appearance.Apply();}
-            ConfigureWorld(root);SaveNavigation("VillageCampaignNavigation");CampaignVillageRepair.RebuildNavigation();EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
+            CampaignPolishSetup.Apply();ConfigureWorld(root);SaveNavigation("VillageCampaignNavigation");CampaignVillageRepair.RebuildNavigation();EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
             ConfigureFirstIsland();ConfigureCatalog();
         }
         public static void ConfigureParty(SafeRecruitmentZone zone=null)
@@ -70,7 +70,7 @@ namespace HoAndTheBells.Editor
             float scale=2.8f/Mathf.Max(bounds.size.x,bounds.size.z);model.transform.localScale=Vector3.one*scale;
             bounds=model.GetComponentsInChildren<Renderer>().Aggregate(new Bounds(point,Vector3.zero),(b,r)=>{b.Encapsulate(r.bounds);return b;});
             var blocker=root.gameObject.AddComponent<BoxCollider>();blocker.center=new Vector3(0,bounds.size.y*.5f,0);blocker.size=new Vector3(2.8f,bounds.size.y,1.1f);
-            var book=root.gameObject.AddComponent<CampaignBook>();book.titleScreen=menu;
+            var book=root.gameObject.AddComponent<CampaignBook>();book.titleScreen=menu;if(menu)book.creditsDefinition=TributeCreditsSetup.Definition;
             book.pages=new GameObject("Superfície do livro").transform;book.pages.SetParent(root,false);book.pages.localPosition=new Vector3(0,bounds.size.y+.035f,0);book.pages.localRotation=Quaternion.Euler(90,0,0);
             book.view=new GameObject("Vista superior").transform;book.view.SetParent(root,false);book.view.position=book.pages.position+Vector3.up*2.75f;book.view.rotation=Quaternion.Euler(90,0,0);
             var aim=book.pages.gameObject.AddComponent<BoxCollider>();aim.isTrigger=true;aim.size=new Vector3(1.55f,1,.12f);book.pages.gameObject.AddComponent<AimInteractionSurface>().target=book;
@@ -105,7 +105,7 @@ namespace HoAndTheBells.Editor
             var scene=EditorSceneManager.OpenScene(IslandTravel.LevelOneScene);ConfigureParty();
             var campaign=Object.FindAnyObjectByType<CampaignScene>();if(!campaign)campaign=new GameObject("Campanha · Ilha dos mecanismos").AddComponent<CampaignScene>();CampaignAssets.Configure(campaign);campaign.arrival=Object.FindAnyObjectByType<IslandPortalSite>().arrival;if(campaign.stage)Object.DestroyImmediate(campaign.stage.gameObject);campaign.stage=Stage(campaign.transform,campaign.arrival.position+Vector3.right*6);
             var enemies=Object.FindObjectsByType<EnemyBrain>().OrderBy(e=>e.name).ToArray();for(int i=0;i<enemies.Length;i++){enemies[i].ranged=i==0 || i==4;enemies[i].projectileMaterial=CampaignAssets.Material("DarkYarn",new Color(.18f,.06f,.25f),true);EditorUtility.SetDirty(enemies[i]);}
-            EditorSceneManager.SaveScene(scene);
+            CampaignPolishSetup.Apply();EditorSceneManager.SaveScene(scene);
         }
         public static void ConfigureCatalog()
         {

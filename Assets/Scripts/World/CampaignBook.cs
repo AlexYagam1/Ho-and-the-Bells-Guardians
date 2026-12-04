@@ -15,6 +15,8 @@ namespace HoAndTheBells.World
         public Transform pages,view;
         public SafeRecruitmentZone recruitment;
         public Canvas canvas;
+        public TributeCreditsDefinition creditsDefinition;
+        public TributeCreditsController Credits {get;private set;}
         private CinemachineCamera camera;
         private CinemachineBrain brain;
         private CinemachineBlendDefinition previousBlend;
@@ -27,7 +29,7 @@ namespace HoAndTheBells.World
         public bool IsOpen=>Active==this;
         private void Start()
         {
-            Build();if(titleScreen)Open();else canvas.gameObject.SetActive(false);
+            Build();if(titleScreen){if(creditsDefinition){Credits=gameObject.AddComponent<TributeCreditsController>();Credits.definition=creditsDefinition;}Open();}else canvas.gameObject.SetActive(false);
         }
         private const float InkScale=.0024f;
         private static readonly Color Ink=new Color(.22f,.12f,.055f);
@@ -65,20 +67,22 @@ namespace HoAndTheBells.World
             status=InkLabel("",right,new Vector2(.04f,.08f),new Vector2(.98f,.72f),27);status.resizeTextForBestFit=true;status.resizeTextMinSize=18;status.resizeTextMaxSize=27;
             if(titleScreen)
             {
-                newButton=InkButton("Nova aventura",left,.48f,.61f,NewGame);
-                continueButton=InkButton("Continuar",left,.32f,.45f,Continue);
-                InkButton("Configurações",left,.16f,.29f,()=>FindAnyObjectByType<SettingsMenu>()?.Open());
-                InkButton("Sair",left,0,.13f,()=>Application.Quit());
+                newButton=InkButton("Nova aventura",left,.50f,.61f,NewGame);
+                continueButton=InkButton("Continuar",left,.375f,.485f,Continue);
+                InkButton("Configurações",left,.25f,.36f,()=>FindAnyObjectByType<SettingsMenu>()?.Open());
+                InkButton("Créditos",left,.125f,.235f,ShowCredits);
+                InkButton("Sair",left,0,.11f,()=>Application.Quit());
                 continueButton.interactable=CampaignStore.CanContinue;
             }
             else
             {
                 InkButton("Salvar jogo",left,.43f,.59f,Save);
-                InkButton("Editar equipe",left,.22f,.38f,Edit);
+                InkLabel("Organize seus companheiros no Quadro da vila.",left,new Vector2(.01f,.22f),new Vector2(.99f,.38f),22);
                 InkButton("Fechar livro",left,.01f,.17f,()=>TryClose());
             }
             Refresh();
         }
+        public void ShowCredits(){if(Credits)Credits.Open(this);}
         private void Refresh()
         {
             status.text=titleScreen?"Uma história tecida a muitas patas.\n\nNova aventura ou continue sua jornada.":CampaignStore.Objective+"\n\nJoias: "+string.Join(", ",CampaignStore.Data.gems)+"\nGuizos: "+CampaignStore.Data.bells+" / 3";
@@ -125,6 +129,7 @@ namespace HoAndTheBells.World
         private void Continue(){if(!CampaignStore.Continue())return;PartySession.ReloadProfile();IslandTravel.Load(CampaignStore.Data.scene);}
         private void Update()
         {
+            if(Credits && Credits.IsOpen)return;
             if(IsOpen)
             {
                 if(editing && (!recruitment || !recruitment.IsOpen)){editing=false;input.SetCampaignActive(true,true);canvas.gameObject.SetActive(true);if(camera)camera.Priority=210;Refresh();}

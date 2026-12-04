@@ -25,14 +25,14 @@ namespace HoAndTheBells.Player
         public event Action<int> LivesChanged;
         public event Action Depleted;
 
-        public bool TakeDamage(DamageCause cause = DamageCause.Common)
+        public bool TakeDamage(DamageCause cause = DamageCause.Common, int amount = 1)
         {
             if (Invulnerable || current <= 0) return false;
-            var damage = new CatDamage(current, current - 1, cause);
+            if(amount<=0)return false;
+            var damage = new CatDamage(current, Mathf.Max(0,current - amount), cause);
             current = damage.After;
             LivesChanged?.Invoke(current);
-            Damaged?.Invoke(damage);
-            if (current == 0) Depleted?.Invoke();
+            HoAndTheBells.Combat.PartyDamageBatch.Notify(()=>{Damaged?.Invoke(damage);if(damage.After==0)Depleted?.Invoke();});
             return true;
         }
         public void RestoreAll()

@@ -47,3 +47,9 @@ Veja [[20 - Fase 1 e joias]] para a implementação e os resultados focados. A f
 ## Integração da campanha
 
 Veja [[21 - Campanha e livro]] para o fluxo atual de Ho/Grão, livro, tutorial, save de campanha, âncoras, range e chefe. A nota registra a integração posterior e os resultados verificados; detalhes anteriores desta página podem descrever o modo de testes.
+
+## Acabamento e edição de equipe atualizados
+Ver [[23 - Acabamento visual e Quadro]]. A edição saiu do livro e agora acontece somente no Quadro da vila. A lição adicional de estilingue preserva os índices antigos do tutorial; apresentações e geometria também foram revisadas.
+
+## Impactos e travessia atualizados
+Ver [[25 - Impactos e subida vertical]]. Os tipos exibidos agora são tricoteiro/utilitário. Barris admitem críticos; as âncoras passaram a exigir círculo amarelo e transporte vertical; Ruínas e sequências narrativas foram revisadas.

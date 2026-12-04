@@ -36,7 +36,7 @@ namespace HoAndTheBells.Party
         private void Update()
         {
             if(!canvas || !controller)return;
-            canvas.enabled=!controller.GetComponent<HoAndTheBells.Player.AdventurePlayerInput>().RecruitmentActive;
+            canvas.enabled=!controller.GetComponent<HoAndTheBells.Player.AdventurePlayerInput>().RecruitmentActive && !(HoAndTheBells.World.CampaignScene.Instance?.Sequencing??false);
             for(int i=0;i<4;i++)
             {
                 if(i>=PartySession.Team.Length){faces[i].enabled=false;labels[i].text="—";lives[i].text="";timers[i].text="";backgrounds[i].color=new Color(.05f,.1f,.12f,.35f);continue;}

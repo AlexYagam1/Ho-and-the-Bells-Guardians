@@ -1,0 +1,71 @@
+{
+  "photos": [
+    {
+      "file": "Granulado_01.png",
+      "order": 1,
+      "label": "Granulado",
+      "dimensions": [
+        446,
+        569
+      ],
+      "sha256": "8c03bb79e263b31f4838891e6123f1371c1a8050b9c63e923ead8d61c8827fdd",
+      "provenance": "User-provided photograph, copied byte-for-byte; no image editing"
+    },
+    {
+      "file": "Granulado_02.png",
+      "order": 2,
+      "label": "Granulado",
+      "dimensions": [
+        438,
+        462
+      ],
+      "sha256": "2bc01c5da374344d1032195fbe6061afd0c431fce4497409679e0e14222a64e2",
+      "provenance": "User-provided photograph, copied byte-for-byte; no image editing"
+    },
+    {
+      "file": "Ho_01.png",
+      "order": 3,
+      "label": "Ho",
+      "dimensions": [
+        736,
+        598
+      ],
+      "sha256": "0b8cdfe26fe3ba6dd479d72d0f2d83790eb15e886042fdcdb8ce154dde83fbfe",
+      "provenance": "User-provided photograph, copied byte-for-byte; no image editing"
+    },
+    {
+      "file": "Ho_02.png",
+      "order": 4,
+      "label": "Ho",
+      "dimensions": [
+        227,
+        229
+      ],
+      "sha256": "ebc901cd3047d5114deaa680185b45827e8c68d3ed4965598dfbe28ad266307f",
+      "provenance": "User-provided photograph, copied byte-for-byte; no image editing"
+    },
+    {
+      "file": "Ho_03.png",
+      "order": 5,
+      "label": "Ho",
+      "dimensions": [
+        504,
+        465
+      ],
+      "sha256": "58f98671bec1fbe848ccaaae3686b8faf21733f64e0caa0d5be0955e51e73393",
+      "provenance": "User-provided photograph, copied byte-for-byte; no image editing"
+    },
+    {
+      "file": "Ho_Granulado.png",
+      "order": 6,
+      "label": "",
+      "dimensions": [
+        651,
+        567
+      ],
+      "sha256": "6c80eeeb2ca66dd2e330dfb2dbaa31d5d93beec218a602ea2b0bb41a7989dd1a",
+      "provenance": "User-provided photograph, copied byte-for-byte; no image editing"
+    }
+  ],
+  "music": "Original synthesized piano melody by Tools/Tribute/create_music.py"
+}

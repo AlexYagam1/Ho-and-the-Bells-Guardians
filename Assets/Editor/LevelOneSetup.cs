@@ -69,7 +69,7 @@ namespace HoAndTheBells.Editor
             LevelOneTerrain.Enemies(environment);LevelOneTerrain.Decorate(environment);
             var surfaces=environment.GetComponentsInChildren<Collider>(true).Where(c=>!c.isTrigger).ToArray();var list=fields.FindProperty("surfaces");list.arraySize=surfaces.Length;for(int i=0;i<surfaces.Length;i++)list.GetArrayElementAtIndex(i).objectReferenceValue=surfaces[i];fields.ApplyModifiedPropertiesWithoutUndo();
             stairs.navigation=LevelOneTerrain.Navigation(environment,player);
-            PresentationEnvironment.Culling();EditorSceneManager.SaveScene(scene);
+            CampaignPolishSetup.Apply();PresentationEnvironment.Culling();EditorSceneManager.SaveScene(scene);
             if(!EditorBuildSettings.scenes.Any(s=>s.path==IslandTravel.LevelOneScene))EditorBuildSettings.scenes=EditorBuildSettings.scenes.Append(new EditorBuildSettingsScene(IslandTravel.LevelOneScene,true)).ToArray();
         }
         private static void RegroundRocks()

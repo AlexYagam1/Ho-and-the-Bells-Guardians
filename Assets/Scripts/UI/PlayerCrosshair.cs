@@ -13,7 +13,9 @@ namespace HoAndTheBells.UI
         [SerializeField] private VoidCameraRig recovery;
         [SerializeField] private bool showCrosshair = true;
         [SerializeField, Min(1)] private float diameter = 5;
-        protected override void OnEnable() { base.OnEnable(); GamePreferences.Changed+=ApplyPreferences; ApplyPreferences(); }
+        private CanvasGroup visibility;
+        public bool Visible {get;private set;}
+        protected override void OnEnable() { base.OnEnable();visibility=GetComponent<CanvasGroup>();if(!visibility)visibility=gameObject.AddComponent<CanvasGroup>();visibility.blocksRaycasts=false; GamePreferences.Changed+=ApplyPreferences; ApplyPreferences(); }
         protected override void OnDisable() { GamePreferences.Changed-=ApplyPreferences; base.OnDisable(); }
         private void ApplyPreferences() { color=GamePreferences.Crosshair; SetVerticesDirty(); }
         public void SetAppearance(bool visible, Color tint, float size)
@@ -21,24 +23,31 @@ namespace HoAndTheBells.UI
             showCrosshair = visible; color = tint; diameter = Mathf.Max(1, size);
             SetVerticesDirty();
         }
-        private void Update()
+        private void LateUpdate()
         {
-            canvasRenderer.cull = !showCrosshair || input == null || !input.HasControl || Time.timeScale <= 0 ||
-                (dialogue != null && dialogue.VisualVisible) || (recovery != null && recovery.Active);
-            if (rectTransform.sizeDelta != Vector2.one * diameter)
-                rectTransform.sizeDelta = Vector2.one * diameter;
+            Visible = !(!showCrosshair || input == null || !input.HasControl || Time.timeScale <= 0 ||
+                (dialogue != null && dialogue.VisualVisible) || (recovery != null && recovery.Active));
+            visibility.alpha=Visible?1:0;canvasRenderer.cull=false;
+            if (rectTransform.sizeDelta != Vector2.one * (diameter+3))
+                rectTransform.sizeDelta = Vector2.one * (diameter+3);
         }
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();
             var rect = rectTransform.rect;
-            vh.AddVert(rect.center, color, Vector2.zero);
+            DrawDisc(vh,rect.center,diameter*.5f+1.4f,new Color(0,0,0,.85f));
+            DrawDisc(vh,rect.center,diameter*.5f,color);
+        }
+        private void DrawDisc(VertexHelper vh,Vector2 center,float radius,Color tint)
+        {
+            int start=vh.currentVertCount;
+            vh.AddVert(center, tint, Vector2.zero);
             const int segments = 24;
             for (int i = 0; i <= segments; i++)
             {
                 float angle = i * 2 * Mathf.PI / segments;
-                vh.AddVert(rect.center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * rect.width * .5f, color, Vector2.zero);
-                if (i > 0) vh.AddTriangle(0, i, i + 1);
+                vh.AddVert(center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius, tint, Vector2.zero);
+                if (i > 0) vh.AddTriangle(start, start+i, start+i+1);
             }
         }
     }

@@ -38,6 +38,7 @@ namespace HoAndTheBells.UI
             if (!Application.isFocused || loading) return;
             if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
             {
+                if(HoAndTheBells.World.VillageMerchant.Active){HoAndTheBells.World.VillageMerchant.Active.Close();return;}
                 if(HoAndTheBells.World.CampaignBook.Active && HoAndTheBells.World.CampaignBook.Active.TryClose())return;
                 if(SettingsMenu.IsOpen) { SettingsMenu.Active.Close(); return; }
                 if(player.GetComponent<PlayerSlingshotController>()?.TryCancelSelection()==true)return;

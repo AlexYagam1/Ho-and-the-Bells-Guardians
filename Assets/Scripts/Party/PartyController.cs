@@ -73,7 +73,7 @@ namespace HoAndTheBells.Party
         }
         public bool CommitTeam(string[] ids)
         {
-            if(HoAndTheBells.World.CampaignStore.Active && (UnityEngine.SceneManagement.SceneManager.GetActiveScene().path!=HoAndTheBells.World.IslandTravel.BaseScene || !HoAndTheBells.World.CampaignBook.Active))return false;
+            if(HoAndTheBells.World.CampaignStore.Active && (UnityEngine.SceneManagement.SceneManager.GetActiveScene().path!=HoAndTheBells.World.IslandTravel.BaseScene || (!SafeRecruitmentZone.Active || !SafeRecruitmentZone.Active.boardSurface)))return false;
             if(!SafeAt(transform.position) || !PartySession.SetTeam(ids))return false;
             PartySession.HealAll();ApplyActive();ReconcileFollowers();return true;
         }

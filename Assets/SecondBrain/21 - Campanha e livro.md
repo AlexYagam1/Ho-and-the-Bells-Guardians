@@ -72,3 +72,21 @@ Conferência final desta correção: dez casas com orientação geométrica vert
 
 ## Atualização do tutorial e da vila
 Ver [[22 - Tutorial guiado e colisões]] para o mentor na parte baixa, retomada, nomes e colisões reais das casas. A descrição anterior do treino atrás da colina foi substituída.
+
+## Acabamento e edição de equipe atualizados
+Ver [[23 - Acabamento visual e Quadro]]. A edição saiu do livro e agora acontece somente no Quadro da vila. A lição adicional de estilingue preserva os índices antigos do tutorial; apresentações e geometria também foram revisadas.
+
+
+## Atualização do Desfiador
+
+A luta anterior do templo foi substituída pelo [[26 - Coliseu e batalha dos três guizos|coliseu dos três guizos]]: dano exclusivo por bombas, sem puxada do chefe e sem argola. A nova arena substitui também as quatro âncoras antigas do templo. Dano de área da party agora aceita dois corações como um único impacto, com resolução coletiva antes da troca de controle.
+
+
+## Baltazar e marcas de encenação
+
+Ver [[27 - Baltazar e encenação no piso da arena]]: o Templo usa posições de atores autoradas no piso; o gigante redimido revela seu nome na vila e fica disponível para conversar após os créditos. A identidade do ator é independente do nome mostrado na legenda.
+
+
+## Créditos de homenagem
+
+O livro inicial inclui a opção Créditos. Ver [[28 - Créditos e homenagem a Ho e Granulado]] para depoimento, fotografias, melodia no grupo Ambiente, controles e tempos. A homenagem não altera o progresso da campanha.

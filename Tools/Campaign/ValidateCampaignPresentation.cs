@@ -53,7 +53,7 @@ public sealed class ValidateCampaignPresentation
      cover=GameObject.CreatePrimitive(PrimitiveType.Cube);cover.transform.position=boss.transform.position+new Vector3(0,1.5f,-2);cover.transform.localScale=new Vector3(3,3,.5f);Physics.SyncTransforms();Next(6);break;
     case 6:
      if(Time.time-clock<4.5f)return;Check(party.GetComponent<CatHealth>().Current==7,"cobertura bloqueia golpe do chefe");Object.Destroy(cover);
-     typeof(DesfiadorBoss).GetProperty("State").GetSetMethod(true).Invoke(boss,new object[]{DesfiadorBoss.BossState.Recover});boss.Stun();Check(boss.State==DesfiadorBoss.BossState.Stunned,"argola permite atordoar na recuperação");Check(!boss.VulnerableRing,"argola entra em recuperação sem repetição imediata");
+     Check(!boss.VulnerableRing && Object.FindAnyObjectByType<BossYarnRing>()==null,"argola antiga removida do encontro");Check(boss.ReceiveBomb(633001,boss.transform.position,7) && boss.State==DesfiadorBoss.BossState.Stunned,"bomba interrompe chefe na recuperação");Check(!boss.ReceiveBomb(633001,boss.transform.position,7),"mesma explosão não retira outro guizo");
      Finish(null);break;
    }
   }catch(Exception e){Finish(e.ToString());}

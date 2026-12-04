@@ -35,7 +35,7 @@ namespace HoAndTheBells.NPC
             input = player.GetComponent<AdventurePlayerInput>();
             pause = FindAnyObjectByType<PauseMenuController>();
             output = Camera.main;
-            cats = FindObjectsByType<CatDialogueActor>();
+            cats = FindObjectsByType<CatDialogueActor>(FindObjectsInactive.Include);
             Progress = new DialogueProgress();
             view.Initialize(Skip);
         }
@@ -75,7 +75,7 @@ namespace HoAndTheBells.NPC
                 if (cat.isActiveAndEnabled && cat != ActiveActor && screen.z > 0 && Visible(cat, output.transform.position))
                     alpha = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(tagHiddenDistance, tagFullDistance,
                         Vector3.Distance(player.transform.position, cat.transform.position)));
-                view.PresentTag(cat, screen, alpha);
+                view.PresentTag(cat, screen, (input.CampaignActive || input.RecruitmentActive)?0:alpha);
             }
             if (ActiveActor != null) view.PositionBubble(output.WorldToScreenPoint(ActiveActor.HeadPosition));
         }

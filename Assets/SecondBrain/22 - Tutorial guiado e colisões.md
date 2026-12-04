@@ -24,3 +24,9 @@ Resultados em Temp/GuidedTutorial (artefatos locais):
 - Nove arquivos de saves reais mantiveram os hashes; testes usaram perfil temporário.
 
 Não foi repetida a suíte extensa da campanha ou dos modelos. A entrega completa do rubi já existente não foi reexecutada: nesta tarefa foi conferida sua disponibilidade após o livro. A duração do novo tutorial ainda depende de uma partida humana.
+
+## Acabamento e edição de equipe atualizados
+Ver [[23 - Acabamento visual e Quadro]]. A edição saiu do livro e agora acontece somente no Quadro da vila. A lição adicional de estilingue preserva os índices antigos do tutorial; apresentações e geometria também foram revisadas.
+
+## Impactos e travessia atualizados
+Ver [[25 - Impactos e subida vertical]]. Os tipos exibidos agora são tricoteiro/utilitário. Barris admitem críticos; as âncoras passaram a exigir círculo amarelo e transporte vertical; Ruínas e sequências narrativas foram revisadas.

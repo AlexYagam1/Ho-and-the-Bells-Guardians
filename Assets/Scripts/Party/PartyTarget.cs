@@ -19,9 +19,9 @@ namespace HoAndTheBells.Party
             if(source && source.Faction!=CombatFaction.Enemy)return false;
             if(controller && controller.gameObject==gameObject)
             {
-                var health=GetComponent<CatHealth>();if(!health || !health.TakeDamage())return false;
+                var health=GetComponent<CatHealth>();if(!health || !health.TakeDamage(DamageCause.Common,Mathf.Max(1,Mathf.CeilToInt(impact.damage))))return false;
             }
-            else PartySession.SetLives(characterId,PartySession.Member(characterId).lives-1);
+            else PartySession.SetLives(characterId,PartySession.Member(characterId).lives-Mathf.Max(1,Mathf.CeilToInt(impact.damage)));
             lastAttack=impact.id;protectedUntil=Time.time+.7f;
             if(!IsAlive && !(controller && controller.gameObject==gameObject))
             {

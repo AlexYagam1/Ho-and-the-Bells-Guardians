@@ -106,10 +106,10 @@ public sealed class ValidateCampaign
                 case 7:
                     if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path!=IslandTravel.TempleScene || Age<2)return;
                     scene=CampaignScene.Instance;if(scene.Sequencing){scene.SkipCurrent();return;}
-                    party=PartyController.Instance;var boss=Object.FindAnyObjectByType<DesfiadorBoss>();Check(boss.Health==36 && boss.Phase==1,"chefe inicia com 36 pontos e fase agulha");
-                    Check(!boss.CanBePulled,"chefe não deslocável pela lã");boss.ReceiveHit(new AttackImpact(30001,12,party.transform,boss.AimPoint));Check(boss.Phase==2,"segunda fase bolsa em 24 pontos");
-                    boss.ReceiveHit(new AttackImpact(30002,12,party.transform,boss.AimPoint));Check(boss.Phase==3,"terceira fase alternada em 12 pontos");
-                    boss.ReceiveHit(new AttackImpact(30003,12,party.transform,boss.AimPoint));Check(CampaignStore.HasEvent("boss-defeated") && CampaignStore.Data.bells==3,"vitória libera três guizos uma vez");Next(8);break;
+                    party=PartyController.Instance;var boss=Object.FindAnyObjectByType<DesfiadorBoss>();Check(boss.BellsRemaining==3 && boss.Phase==1,"chefe inicia com três guizos");
+                    Check(!boss.CanBePulled,"chefe não deslocável pela lã");Check(!boss.ReceiveHit(new AttackImpact(30000,12,party.transform,boss.AimPoint)),"hits não removem guizos");boss.ReceiveBomb(30001,boss.transform.position,7);Check(boss.BellsRemaining==2,"primeira bomba remove um guizo");
+                    boss.ReceiveBomb(30002,boss.transform.position,7);Check(boss.BellsRemaining==1,"segunda bomba remove um guizo");
+                    boss.ReceiveBomb(30003,boss.transform.position,7);Check(CampaignStore.HasEvent("boss-defeated") && CampaignStore.Data.bells==3,"vitória libera três guizos uma vez");Next(8);break;
                 case 8:
                     scene=CampaignScene.Instance;if(scene && scene.Sequencing)scene.SkipCurrent();
                     if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path!=IslandTravel.BaseScene || !CampaignStore.Data.finished)return;

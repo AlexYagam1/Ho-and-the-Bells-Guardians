@@ -24,7 +24,7 @@ namespace HoAndTheBells.Editor
             if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path==IslandTravel.BaseScene)EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
             Directory.CreateDirectory("Temp/GuidedTutorial");string backup="Temp/GuidedTutorial/BaseIsland-before.unity";if(!File.Exists(backup))File.Copy(IslandTravel.BaseScene,backup);
             var scene=EditorSceneManager.OpenScene(IslandTravel.BaseScene);var root=GameObject.Find("Campanha · Vila").transform;
-            Build(root);FixHouses(root);RenameResidents();CampaignSetup.ConfigureWorld(root);CampaignVillageRepair.RebuildNavigation();PresentationEnvironment.Culling();
+            Build(root);CampaignPolishSetup.Apply();FixHouses(root);RenameResidents();CampaignSetup.ConfigureWorld(root);CampaignVillageRepair.RebuildNavigation();PresentationEnvironment.Culling();
             EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
         }
         public static void Build(Transform parent)

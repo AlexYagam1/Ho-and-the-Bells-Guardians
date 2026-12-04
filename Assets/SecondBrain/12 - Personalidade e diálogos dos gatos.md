@@ -84,3 +84,8 @@ Veja [[21 - Campanha e livro]] para o fluxo atual de Ho/Grão, livro, tutorial, 
 
 ## Atualização do tutorial e da vila
 Ver [[22 - Tutorial guiado e colisões]] para o mentor na parte baixa, retomada, nomes e colisões reais das casas. A descrição anterior do treino atrás da colina foi substituída.
+
+
+## Baltazar e marcas de encenação
+
+Ver [[27 - Baltazar e encenação no piso da arena]]: o Templo usa posições de atores autoradas no piso; o gigante redimido revela seu nome na vila e fica disponível para conversar após os créditos. A identidade do ator é independente do nome mostrado na legenda.

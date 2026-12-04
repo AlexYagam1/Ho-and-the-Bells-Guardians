@@ -23,7 +23,7 @@ namespace HoAndTheBells.World
             label.text=id=="ruby"?"RUBI RECEBIDO · Fase 1 liberada":id=="sapphire"?"SAFIRA COLETADA · Requisito da fase 2 obtido":"ESMERALDA COLETADA";
             label.color=id=="ruby"?new Color(1,.35f,.4f):id=="sapphire"?new Color(.35f,.75f,1):new Color(.3f,1,.6f);until=Time.unscaledTime+5;
         }
-        private void Update(){if(label)label.enabled=Time.unscaledTime<until;}
+        private void Update(){if(label)label.enabled=Time.unscaledTime<until && !(CampaignScene.Instance?.Sequencing??false);}
         private void OnDestroy(){GemProgress.Acquired-=Show;if(instance==this)instance=null;}
     }
 }

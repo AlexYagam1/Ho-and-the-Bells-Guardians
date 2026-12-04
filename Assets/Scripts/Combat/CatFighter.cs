@@ -13,6 +13,8 @@ namespace HoAndTheBells.Combat
         public float damageOverride=-1,reachOverride=-1,minimumInterval;
         public AudioSource voice;
         public Animator Animator=>appearance?appearance.GetComponent<Animator>():null;
+        private void Awake(){if(!GetComponent<CatCombatJuice>())gameObject.AddComponent<CatCombatJuice>();}
+        public Vector3 AttackDirection=>useRay?attackRay.direction:transform.forward;
         public bool IsNeedle=>appearance && appearance.needle;
         public bool Busy {get;private set;}
         public float Damage=>damageOverride>=0?damageOverride:IsNeedle?settings.needleDamage:settings.bagDamage;

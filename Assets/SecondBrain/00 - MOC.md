@@ -10,6 +10,18 @@
 
 ## Conteúdo do jogo
 
+- [[28 - Créditos e homenagem a Ho e Granulado]] — depoimento em letreiro, seis fotos, melodia original e acesso pelo livro do menu inicial.
+
+- [[27 - Baltazar e encenação no piso da arena]] — marcas de encenação independentes da gaiola, nome do gigante redimido e morador permanente após os créditos.
+
+- [[26 - Coliseu e batalha dos três guizos]] — arena circular, alavancas de lã, gaiola de bombas, agulhada marcada, invocações e supergrito; vitória por três explosões.
+
+- [[25 - Impactos e subida vertical]] — tricoteiros/utilitários, críticos e arco da direita para a esquerda sem rastro 2D, círculos amarelos, Ruínas com acesso único e novas transições narrativas.
+
+- [[24 - Mercador e contratos]] — correção do arraste, Tobias com contratos permanentes, gatos bloqueados e 40 barris nas fases.
+
+- [[23 - Acabamento visual e Quadro]] — edição por cartazes, apresentações das ilhas, cutscenes encenadas, estilingue com Linho e geometria corrigida.
+
 - [[22 - Tutorial guiado e colisões]] — Mestre Linho na parte baixa, reconhecimento por eventos, retomada por estação e colisões reais das dez casas.
 
 - [[21 - Campanha e livro]] — campanha linear, Ho e Grão, tutorial, livro com tinta nas páginas, casas adicionais apoiadas no platô, save/checkpoints, ruínas, âncoras, inimigo range e Desfiador com três etapas; 60 verificações focadas aprovadas.

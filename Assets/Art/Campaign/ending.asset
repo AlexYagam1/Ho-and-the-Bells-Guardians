@@ -16,20 +16,31 @@ MonoBehaviour:
   title: O cachecol perfeito
   seconds: 60
   lines:
-  - speaker: Desfiador
-    text: "Eu\u2026 ainda consigo ouvir os guizos. H\xE1 quanto tempo n\xE3o descansava?"
   - speaker: Ho
-    text: Venha ouvir a vila com a gente.
+    actorId: 
+    text: "Voc\xEA ainda n\xE3o nos disse seu nome."
+  - speaker: Baltazar
+    actorId: Desfiador
+    text: "Baltazar. Eu fazia guizos para reunir os gatos\u2026 Depois esqueci por que eles precisavam tocar."
   - speaker: "Gr\xE3o"
-    text: "Tr\xEAs guizos. Uma porta. Vamos buscar esse novelo!"
+    actorId: 
+    text: "Ent\xE3o chegou na hora certa. Estamos precisando de mais um par de patas."
+  - speaker: Baltazar
+    actorId: Desfiador
+    text: Posso ajudar com o cachecol? Quero voltar a fazer coisas que aproximem os outros.
   - speaker: Ho
+    actorId: 
     text: Pensei que o fio perfeito faria o presente perfeito.
   - speaker: Lia
+    actorId: 
     text: "Voc\xEA voltou com uma hist\xF3ria. E trouxe todo mundo com voc\xEA."
   - speaker: "Gr\xE3o"
+    actorId: 
     text: "\xD3timo. Agora algu\xE9m me ensina a tricotar sem furar o sof\xE1?"
   - speaker: Ho
+    actorId: 
     text: "Este cachecol tem um peda\xE7o de cada um de n\xF3s."
   - speaker: Todos
+    actorId: 
     text: "Ho & Gr\xE3o e os Guardi\xF5es dos Guizos \xB7 Obrigado por jogar!"
   timeline: {fileID: 11400000, guid: 8305aff06a5ee4348b9c64460a516f04, type: 2}

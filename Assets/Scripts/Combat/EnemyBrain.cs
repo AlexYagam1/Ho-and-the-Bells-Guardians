@@ -8,6 +8,8 @@ namespace HoAndTheBells.Combat
     public sealed class EnemyBrain : CombatTarget
     {
         public Bounds arena;
+        public bool circularArena;
+        public float arenaRadius=23;
         public Vector3 home;
         public CatFighter fighter;
         public NavMeshAgent agent;
@@ -52,7 +54,7 @@ namespace HoAndTheBells.Combat
             if(fighter && fighter.appearance)visualScale=fighter.appearance.transform.localScale;
         }
         public bool Inside(Vector3 point)
-        {point.y=arena.center.y;return arena.Contains(point);}
+        {if(circularArena)return Vector3.ProjectOnPlane(point-arena.center,Vector3.up).sqrMagnitude<=arenaRadius*arenaRadius;point.y=arena.center.y;return arena.Contains(point);}
         private void Update()
         {
             if(Time.timeScale<=0)return;
