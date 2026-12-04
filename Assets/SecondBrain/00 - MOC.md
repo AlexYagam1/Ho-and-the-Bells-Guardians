@@ -4,11 +4,17 @@
 
 ## Visão geral
 
+- [[31 - Build Windows]] — executável Windows x64 em Builds/Windows; compilação concluída sem executar jogo ou testes.
+
 - [[01 - Visão geral do projeto]] — identidade do projeto e estado atual.
 - [[04 - Base técnica]] — versão do Unity, renderização, pacotes e organização.
 - [[05 - Skills de desenvolvimento]] — skills de agente disponíveis e compatibilidade.
 
 ## Conteúdo do jogo
+
+- [[30 - Capturas de gameplay]] — gravações Radeon, 12 GIFs curtos e clipes pela câmera normal do jogo, com índice e originais separados.
+
+- [[29 - GDD resumido]] — GDD não comercial em Markdown para Notion e High Concept no modelo Word UNICAP, com referências visuais em aberto.
 
 - [[28 - Créditos e homenagem a Ho e Granulado]] — depoimento em letreiro, seis fotos, melodia original e acesso pelo livro do menu inicial.
 
